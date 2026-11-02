@@ -7,6 +7,8 @@ extends Control
 @onready var buy: TextureButton = $VBoxContainer/Buying/Buy
 @onready var price: Label = $VBoxContainer/Buying/MarginContainer2/MarginContainer2/HBoxContainer/Price
 
+@onready var key: HBoxContainer = $Key
+
 var selected_node: StonehouseNode
 
 func _ready() -> void:
@@ -30,13 +32,14 @@ func _ready() -> void:
 	update_description(tree.root)
 
 func buy_selected() -> void:
-	#if !GameManager.can_afford(int(ceil(selected_node.price)), Enums.Mineral.BIOTITE):
-		#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE)
-		#return
+	if !GameManager.can_afford(int(ceil(selected_node.price)), Enums.Mineral.BIOTITE):
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ERROR)
+		return
 	
 	selected_node.unlock()
 	GameManager.add_mineral.emit(Enums.Mineral.BIOTITE, -selected_node.price)
 	update_description(selected_node)
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUY)
 
 func update_description(node: StonehouseNode) -> void:
 	selected_node = node
@@ -46,6 +49,13 @@ func update_description(node: StonehouseNode) -> void:
 		selected_node.stat_type,
 		selected_node.amount
 	)
+	
+	key.update_key(node.effect_type)
+	
+	if !node.can_unlock:
+		description.text += "[br][br][color=#FFFFFF49][i]PATH LOCKED[/i]"
+		buying.hide()
+		return
 	
 	if node.unlocked:
 		description.text += "[br][br][color=#FFFFFF49][i]UNLOCKED[/i]"

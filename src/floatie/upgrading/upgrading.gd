@@ -2,6 +2,8 @@ extends Control
 
 const DRAGGING_OFFSET := Vector2(-1, 2)
 const DRAGGING_DRONE = preload("uid://76qblayn7iji")
+const EXPEDITE_PRICE = 2000
+const BORDER_COLOUR := Color(0.18, 0.133, 0.184, 1.0)
 
 @export var merging_offsets: Array[Vector2]
 
@@ -21,11 +23,16 @@ const DRAGGING_DRONE = preload("uid://76qblayn7iji")
 @onready var stat_details: RichTextLabel = $Drones/Stats/MarginContainer2/MarginContainer/RichTextLabel
 
 @onready var start: TextureButton = $StartUpgrade/Start
-@onready var progress: Panel = $StartUpgrade/Progress
-@onready var progress_bar: Panel = $StartUpgrade/Progress/Progress
+@onready var progress: Control = $StartUpgrade/Progress
+@onready var progress_bar: Panel = $StartUpgrade/Progress/Progress/Progress
+@onready var progress_panel: Panel = $StartUpgrade/Progress/Progress
 
 @onready var ready_in: Control = $StartUpgrade/ReadyIn
 @onready var ready_in_days: Label = $StartUpgrade/ReadyIn/TextureRect/Days
+
+# expedite merge
+@onready var expedite_label: RichTextLabel = $StartUpgrade/Progress/Label
+@onready var expedite_button: Button = $StartUpgrade/Progress/Button
 
 var seen_today: float = false
 var active_upgrade: bool = false
@@ -44,6 +51,8 @@ var merging: Dictionary[int, DraggingDrone] = {
 var hovering: Control
 
 func _ready() -> void:
+	expedite_label.text = "expedite for " + str(EXPEDITE_PRICE) + " [img]res://common/minerals/chromium.png[/img]"
+	
 	drone_grid.drag_started.connect(start_drag)
 	
 	setup_slots()
@@ -67,6 +76,7 @@ func _ready() -> void:
 	
 	GameManager.day_changed.connect(
 		func (_d):
+			hide()
 			if !active_upgrade: return
 			#print_debug('what')
 			upgrading_days_left -= 1
@@ -87,28 +97,69 @@ func _ready() -> void:
 				locked_slots[s.level - 2].visible = false
 	)
 	
-	
-	$Button2.pressed.connect(
-		func ():
-			DroneManager.add_new_drone(DroneEnums.DroneType.GUNNER)
-	)
-	$Button3.pressed.connect(
-		func ():
-			DroneManager.add_new_drone(DroneEnums.DroneType.SHOTGUNNER)
-	)
-	$Button.pressed.connect(
-		func ():
-			if !active_upgrade: return
-			#print_debug('what')
-			upgrading_days_left -= 1
-			seen_today = false
-			if upgrading_days_left <= 0:
-				end_upgrade()
-	)
-	
 	visibility_changed.connect(update_upgrade_progress)
 	
 	SaveManager.loaded_save.connect(resume_merging)
+	
+	expedite_button.mouse_entered.connect(expedite_redirect.bind(hover_expedite))
+	expedite_button.mouse_exited.connect(expedite_redirect.bind(off_hover_expedite))
+	expedite_button.pressed.connect(expedite_redirect.bind(expedite))
+
+func hover_expedite() -> void:
+	set_progress_outline(Color.WHITE)
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
+	GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
+	
+	expedite_label.show()
+	
+	if DroneManager.expedited_today:
+		expedite_label.text = "already expedited today!"
+	else:
+		expedite_label.text = "expedite for " + str(EXPEDITE_PRICE) + " [img]res://common/minerals/chromium.png[/img]"
+
+func off_hover_expedite() -> void:
+	GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
+	
+	set_progress_outline(BORDER_COLOUR)
+	expedite_label.hide()
+
+func expedite() -> void:
+	if !GameManager.can_afford(EXPEDITE_PRICE, Enums.Mineral.CHROMIUM) || DroneManager.expedited_today:
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ERROR)
+		
+		var c = create_tween()
+		c.tween_method(set_progress_outline, Color.RED, BORDER_COLOUR, 0.5)
+		return
+	
+	var t = create_tween()
+	t.tween_method(update_progress_bar, 0.5, 1., 0.5)
+	t.finished.connect(
+		func ():
+			GameManager.add_mineral.emit(Enums.Mineral.CHROMIUM, -EXPEDITE_PRICE)
+			end_upgrade()
+			DroneManager.expedited.emit()
+	)
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXPEDITE)
+
+func set_progress_outline(c: Color) -> void:
+	var s = progress_panel.get_theme_stylebox("panel").duplicate()
+	s.border_color = c
+	
+	progress_panel.add_theme_stylebox_override("panel", s)
+
+func expedite_redirect(f: Callable) -> void:
+	if !can_expedite(): 
+		return
+	f.call()
+
+func can_expedite() -> bool:
+	return StatManager.get_stat("pickaxe_damage").is_max() && \
+		StatManager.get_stat("pickaxe_durability").is_max() && \
+		StatManager.get_stat("scavenge_rarity").is_max() && \
+		StatManager.get_stat("merge_slots").is_max() && \
+		StatManager.get_stat("scavenge_grid").is_max()
 
 func resume_merging() -> void:
 	if SaveManager.save.merging_days_left <= 0:
@@ -149,6 +200,8 @@ func resume_merging() -> void:
 	
 	drone_grid.disable_drones()
 	hide()
+	
+	expedite_button.visible = can_expedite()
 
 func make_dragging(drone_stats: DroneStats) -> DraggingDrone:
 	var new_dragging = DRAGGING_DRONE.instantiate() as DraggingDrone
@@ -180,12 +233,9 @@ func update_upgrade_progress() -> void:
 	seen_today = true
 	
 	var t = create_tween()
-	t.tween_method(
-		update_progress_bar, 
-		.9 - float(upgrading_days_left + 1) / total_upgrade_duration,
-		.9 - float(upgrading_days_left) / total_upgrade_duration,
-		1.
-	)
+	t.tween_method(update_progress_bar, 0., 0.5, 1.)
+			#.9 - float(upgrading_days_left + 1) / total_upgrade_duration,
+		#.9 - float(upgrading_days_left) / total_upgrade_duration,
 	ready_in_days.text = str(upgrading_days_left)
 
 func update_progress_bar(p: float) -> void:
@@ -254,6 +304,7 @@ func start_drag(drone: DisplayedDrone) -> void:
 
 func end_drag() -> void:
 	calculate_output()
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_UP)
 	
 	## if we're not hovering over a valid drop location
 	if hovering == null:
@@ -393,6 +444,8 @@ func start_upgrade() -> void:
 	progress_bar.material.set_shader_parameter("progress", 0.)
 	update_upgrade_progress()
 	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.SCAVENGING)
+	
 	# lock dragging drones
 	
 	merging.values().map(func (x): 
@@ -407,6 +460,12 @@ func start_upgrade() -> void:
 	drone_grid.merging_drones.clear()
 	drone_grid.disable_drones()
 	drone_grid.arrange_drones()
+	
+	if can_expedite():
+		expedite_label.show()
+		expedite_button.show()
+		if !StatManager.get_stat("floatie_max_level").is_max():
+			StatManager.upgrade_stat("floatie_max_level")
 
 func end_upgrade() -> void:
 	active_upgrade = false
@@ -422,6 +481,8 @@ func end_upgrade() -> void:
 	drone_grid.enable_drones()
 	drone_grid.arrange_drones()
 	progress.hide()
+	expedite_label.hide()
+	expedite_button.hide()
 	merging.values().map(func (x): if x != null: x.queue_free())
 	merging = {
 		0: null,

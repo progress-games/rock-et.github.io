@@ -31,7 +31,10 @@ func get_tooltip() -> String:
 	return DroneEnums.DroneType.find_key(drone_type).to_lower() + "\n" + DESCRIPTIONS[drone_type]
 
 func get_stat(stat: DroneEnums.StatType) -> float:
-	return stats.get(stat, 0.)
+	if stat == DroneEnums.StatType.HOMING_STRENGTH:
+		return stats.get(stat, 0.)
+	else:
+		return snappedf(stats.get(stat, 0.), .1)
 
 func n(a: float) -> String:
 	return str(snappedf(a, 0.01)).rstrip("0").rstrip(".")
@@ -59,5 +62,8 @@ func get_upgrade_details(levels: int) -> String:
 		output += "[cell][img color=" + UPGRADE_COLOUR.to_html(false) + "]"
 		output += "res://common/ui/upgrades/upgrade_arrow.png[/img][/cell]"
 		output += "[cell]" + colour_text(n(temp.get_stat(stat)), UPGRADE_COLOUR) + "[/cell][/color]"
+	
+	output = output.replace("explosion", "[img tooltip='explosion']res://shikoba/assets/powerups/explosion.png[/img]")
+	output = output.replace("homing strength", "[img tooltip='homing strength']res://amy/symbols/homing_strength.png[/img]")
 	
 	return output + "[/table]"

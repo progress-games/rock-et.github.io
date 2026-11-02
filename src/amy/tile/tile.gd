@@ -74,7 +74,7 @@ func set_state(new_state: State, hide_symbol: bool = false) -> void:
 			shown = true
 			unlocked = true
 			modulate = Color(1, 1, 1)
-			custom_minimum_size = MINIMUM_SIZE * 3
+			custom_minimum_size = MINIMUM_SIZE * 2
 			huh.hide()
 			symbol.show()
 			var t = create_tween()

@@ -231,15 +231,20 @@ func _set_base_stats() -> void:
 				u.cost = (u.cost + 5) * 1.1
 				u.value -= 0.5,
 		"scavenge_rarity": func (u):
-				u.cost = (u.cost + 7) * 1.2
-				u.value = (u.level - 1) / float(u.max_level),
+				u.cost = (u.cost + 7) * 1.15
+				if u.level > 15:
+					u.cost *= 1.2
+				u.value = (u.level - 1) / float(u.max_level - 1),
 		"daily_scavenges": func (u):
 				u.cost = (u.cost + 100) * 1.5
 				u.value += 1,
 		
 		"ship_health": func (u):
-				u.cost = (u.cost + 200) * 2.
-				u.value += 5,
+				u.cost = [5, 153, 478, 1280, 3470, 7540, 14240, 22290, 100020, 30620, 999999][u.level - 1]
+				u.value = (u.value + 30) * 1.5
+				if u.is_max():
+					u.value = 999999
+					StatManager.get_stat("vulcan_thruster_speed").value += 20,
 		
 		"floatie_level": func (u):
 				u.cost = (u.cost + 15) * 1.2
@@ -248,16 +253,16 @@ func _set_base_stats() -> void:
 				u.cost = (u.cost + 7) * 1.1
 				u.value += 1,
 		"scavenge_grid": func (u):
-				u.cost = (u.cost + 150) * 2.5
+				u.cost = (u.cost + 250) * 2.5
 				u.value += 1,
 		"pickaxe_damage": func (u):
-				u.cost = (u.cost + 60) * 1.7
+				u.cost = (u.cost + 45) * 2.
 				u.value += 1,
 		"merge_duration": func (u):
 				u.cost = (u.cost + 4) * 1.8
 				u.value -= 0.5,
 		"merge_slots": func (u):
-				u.cost = (u.cost + 70) * 1.7
+				u.cost = (u.cost + 70) * 1.6
 				u.value += 1,
 		
 		# basic drone upgrades
@@ -268,7 +273,7 @@ func _set_base_stats() -> void:
 		"dp_pierce": func (u):
 				u.value += 1,
 		"dp_ammo_capacity": func (u):
-				u.value += 10,
+				u.value += 20,
 		
 		# advanced drone upgrades
 		"dp_bauxite_chance": func (u):
@@ -280,7 +285,7 @@ func _set_base_stats() -> void:
 		"dp_double_shot_chance": func (u):
 				u.value += 0.05,
 		"dp_extra_levels": func (u):
-				u.value += 2,
+				u.value += 1,
 		"dp_freeze_chance": func (u):
 				u.value += 0.05,
 		"dp_hitbar_mult": func (u):

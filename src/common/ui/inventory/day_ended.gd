@@ -78,6 +78,7 @@ func write_values() -> void:
 
 func day_ended() -> void:
 	bg.show()
+	
 	amounts_text.text = ""
 	consolidated_values.clear()
 	

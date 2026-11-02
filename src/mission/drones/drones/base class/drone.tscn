@@ -15,9 +15,12 @@ shader_parameter/dash_color = Color(0.9764706, 0.7607843, 0.16862746, 1)
 shader_parameter/fill_color = Color(0.9843137, 1, 0.5254902, 0.27450982)
 
 [node name="Drone" type="Node2D" unique_id=1328882139]
+process_mode = 1
+use_parent_material = true
 script = ExtResource("2_o2xlc")
 
 [node name="Drone" type="Sprite2D" parent="." unique_id=259074502]
+use_parent_material = true
 position = Vector2(4, 0)
 texture = ExtResource("2_qydlk")
 
@@ -30,6 +33,7 @@ offset_top = 5.0
 offset_right = -2.0
 offset_bottom = 16.0
 rotation = 3.1415927
+mouse_filter = 2
 color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Ammo" unique_id=609658790]
@@ -38,6 +42,7 @@ offset_left = 1.0
 offset_top = 1.0
 offset_right = 2.0
 offset_bottom = 10.0
+mouse_filter = 2
 
 [node name="Progress" type="ColorRect" parent="Ammo" unique_id=1907601892]
 layout_mode = 0
@@ -45,6 +50,7 @@ offset_left = 1.0
 offset_top = 1.0
 offset_right = 2.0
 offset_bottom = 10.0
+mouse_filter = 2
 color = Color(0.9764706, 0.7607843, 0.16862746, 1)
 
 [node name="Reload" type="ColorRect" parent="." unique_id=1426789267]
@@ -53,6 +59,7 @@ offset_top = 5.0
 offset_right = 2.0
 offset_bottom = 16.0
 rotation = 3.1415927
+mouse_filter = 2
 color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 
 [node name="ColorRect" type="ColorRect" parent="Reload" unique_id=596414894]
@@ -61,6 +68,7 @@ offset_left = 1.0
 offset_top = 1.0
 offset_right = 2.0
 offset_bottom = 10.0
+mouse_filter = 2
 
 [node name="Progress" type="ColorRect" parent="Reload" unique_id=141934602]
 layout_mode = 0
@@ -68,6 +76,7 @@ offset_left = 1.0
 offset_top = 1.0
 offset_right = 2.0
 offset_bottom = 10.0
+mouse_filter = 2
 color = Color(0.13725491, 0.5647059, 0.3882353, 1)
 
 [node name="Range" type="ColorRect" parent="." unique_id=1136197281]
@@ -78,9 +87,11 @@ offset_left = -86.0
 offset_top = -90.0
 offset_right = 94.0
 offset_bottom = 90.0
+mouse_filter = 2
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1952255996]
 offset_left = -8.0
 offset_top = -8.0
 offset_right = 8.0
 offset_bottom = 8.0
+mouse_filter = 2

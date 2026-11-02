@@ -176,13 +176,25 @@ script = ExtResource("6_yg63u")
 layout_mode = 2
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Settings/MarginContainer/Display/VBoxContainer" unique_id=1185382841]
-custom_minimum_size = Vector2(120, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings/MarginContainer/Display/VBoxContainer" unique_id=1978255259]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_right = 20
 
-[node name="OptionButton" type="OptionButton" parent="Settings/MarginContainer/Display/VBoxContainer/MarginContainer" unique_id=103185531]
+[node name="Label" type="Label" parent="Settings/MarginContainer/Display/VBoxContainer/HBoxContainer" unique_id=865469988]
+layout_mode = 2
+text = "eruption size"
+
+[node name="HSlider" type="HSlider" parent="Settings/MarginContainer/Display/VBoxContainer/HBoxContainer" unique_id=1458839050]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 0.999999999999997
+step = 0.0999999999999997
+
+[node name="Label2" type="Label" parent="Settings/MarginContainer/Display/VBoxContainer/HBoxContainer" unique_id=805922755]
+layout_mode = 2
+text = "0.9x"
+
+[node name="OptionButton" type="OptionButton" parent="Settings/MarginContainer/Display/VBoxContainer" unique_id=103185531]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_yg63u")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ueay6")

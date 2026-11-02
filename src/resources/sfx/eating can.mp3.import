@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cyacjp085fc5w"
+path="res://.godot/imported/eating can.mp3-a332fec299383ec8dfae8330a2bafe00.mp3str"
+
+[deps]
+
+source_file="res://resources/sfx/eating can.mp3"
+dest_files=["res://.godot/imported/eating can.mp3-a332fec299383ec8dfae8330a2bafe00.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

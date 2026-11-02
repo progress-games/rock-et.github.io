@@ -1,6 +1,6 @@
 extends Control
 
-const CHAR_SECS = 0.03
+const CHAR_SECS = 0.015
 
 @onready var open: TextureButton = $"../ClosedBoards/Open"
 
@@ -28,6 +28,8 @@ var current_idx: int = 0
 
 @onready var amethyst: Button = $"Dialogue/7/Button"
 @onready var olivine: Button = $"Dialogue/7/Button2"
+
+var text_tween: Tween
 
 func _ready() -> void:
 	GameManager.tutorial_read.connect(
@@ -119,7 +121,13 @@ func show_text(idx: int) -> void:
 		8: 
 			clock.z_index = 0
 	
+	if text_tween: text_tween.kill()
 	
-	var t = create_tween()
-	t.tween_property(l, "text", full_dialogue[idx], full_dialogue[idx].length() * CHAR_SECS)
-	t.finished.connect(next.show)
+	text_tween = create_tween()
+	text_tween.tween_property(l, "text", full_dialogue[idx], full_dialogue[idx].length() * CHAR_SECS)
+	text_tween.finished.connect(next.show)
+	text_tween.set_speed_scale(1.)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("hit") && text_tween:
+		text_tween.set_speed_scale(2.)

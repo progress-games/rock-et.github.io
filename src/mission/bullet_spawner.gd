@@ -7,6 +7,7 @@ const TEPHRA_DAMAGE = 3.
 @onready var asteroids: Node2D = $"../AsteroidSpawner/Asteroids"
 
 const BULLET = preload("uid://8wr24u7nbwu4")
+const TEPHRA = preload("uid://bo1lp8qmrahro")
 
 var homing_bullets: Array[Bullet]
 
@@ -38,9 +39,11 @@ func _process(delta: float) -> void:
 				closest_distance = bullet.global_position.distance_squared_to(asteroid.global_position)
 		
 		if closest != null:
-			bullet.rotation = bullet.global_position.angle_to_point(closest.global_position)
-			bullet.global_position = bullet.global_position.move_toward(
-				closest.global_position, bullet.homing_strength * delta)
+			bullet.rotation = lerp(
+				bullet.rotation,
+				bullet.global_position.angle_to_point(closest.global_position),
+				delta * (bullet.homing_strength * 100.)
+			)
 
 func spawn_bullet_from_bullet(b: Bullet, pos: Vector2, dir: float, homing: float = 0.) -> void:
 	b.position = pos
@@ -64,24 +67,32 @@ func spawn_tephra(asteroid: Asteroid) -> void:
 	
 	for i in range(TEPHRA_AMOUNT):
 		var b = spawn_bullet(asteroid.position, i * segment)
+		b.set_texture(TEPHRA)
 		b.hit_data.burn_damage = 0.5
 
 func spawn_frags(asteroid: Asteroid) -> void:
 	var amount = BounceEffectManager.get_stat(
 		BounceEffectManager.BounceEffect.FRAGS,
 		BounceEffectManager.StatType.FRAG_AMOUNT)
+	
+	var burn_chance = BounceEffectManager.get_stat(BounceEffectManager.BounceEffect.BURN,
+				BounceEffectManager.StatType.CHANCE)
+	
+	var burn_dmg = BounceEffectManager.get_stat(BounceEffectManager.BounceEffect.BURN,
+				BounceEffectManager.StatType.DAMAGE)
+	
+	var frag_dmg = BounceEffectManager.get_stat(
+			BounceEffectManager.BounceEffect.FRAGS,
+			BounceEffectManager.StatType.DAMAGE)
+	
 	var segment = 2 * PI / amount
 	
 	for i in range(amount):
 		var b = spawn_bullet(asteroid.position, i * segment)
-		b.hit_data.damage_mult = BounceEffectManager.get_stat(
-			BounceEffectManager.BounceEffect.FRAGS,
-			BounceEffectManager.StatType.DAMAGE)
+		b.hit_data.damage_mult = frag_dmg
+		b.set_texture(TEPHRA)
 		
-		# yea...
 		if BounceEffectManager.BounceEffect.BURN in BounceEffectManager.unlocked_effects and\
-				randf() <= BounceEffectManager.get_stat(BounceEffectManager.BounceEffect.BURN,
-				BounceEffectManager.StatType.CHANCE):
+				randf() <= burn_chance:
 			
-			b.hit_data.burn_damage = BounceEffectManager.get_stat(BounceEffectManager.BounceEffect.BURN,
-				BounceEffectManager.StatType.DAMAGE)
+			b.hit_data.burn_damage = burn_dmg

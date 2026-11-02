@@ -28,7 +28,7 @@ func _ready() -> void:
 		GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
 		quit.material.set_shader_parameter("width", 0))
 	
-	quit.pressed.connect(get_tree().quit)
+	quit.pressed.connect(GameManager.exit_game.emit)
 	
 	visibility_changed.connect(reveal)
 	

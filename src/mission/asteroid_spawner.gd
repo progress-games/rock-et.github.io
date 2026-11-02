@@ -80,7 +80,7 @@ func despawn_asteroid() -> void:
 	var new_particles = ParticleManager.get_particles(ParticleManager.ParticleType.ROCK_HIT)
 	
 	new_particles.global_position = asteroid.global_position
-	get_tree().current_scene.add_child(new_particles)
+	get_parent().get_parent().get_parent().add_child(new_particles)
 	new_particles.emitting = true
 	
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BREAK_ROCK)
@@ -181,16 +181,26 @@ get the asteroid type at spawn.order[i] and use level to get level in spawn.spaw
 """
 
 ## get the spawn rates for this progress
-func get_asteroid_spawns_progress(start: float, end: float, _progress: float) -> Array: # Array[float]
+func get_asteroid_spawns_progress(start: float, end: float, _progress: float, chromium: bool = false) -> Array: # Array[float]
 	# deviation params for each level of asteroid (1-5)
 	# https://www.desmos.com/calculator/7oi6klwo2i
-	const params := [
+	var params := [
 		[0., 0.2, 0], # mean, sd, cutoff
 		[0.3, 0.3, 0.01],
 		[0.5, 0.3, 0.05],
 		[0.7, 0.3, 0.3],
 		[1.3, 0.2, 0.8]
 	]
+	
+	if chromium:
+		params = [
+			[0., 0.2, 0], # mean, sd, cutoff
+			[0.5, 0.3, 0.05],
+			[0.8, 0.3, 0.2],
+			[0.7, 0.3, 0.5],
+			[1.3, 0.2, 0.8]
+		]
+	
 	var width := end - start
 	var x = (_progress - start) / width
 	var sum = 0.
@@ -209,13 +219,13 @@ func get_asteroid_spawns_progress(start: float, end: float, _progress: float) ->
 	return spawns
 
 ## gets asteroid spawn rates for every progress incremented by 0.01 for 1 asteroid type
-func get_asteroid_spawns(start: float, end: float) -> Array: # Array[Array]
+func get_asteroid_spawns(start: float, end: float, chromium: bool = false) -> Array: # Array[Array]
 	var _progress := start
 	var spawns = []
 	var width := end - start
 	
 	for i in range(width / increment + 1):
-		spawns.append(get_asteroid_spawns_progress(start, end, _progress))
+		spawns.append(get_asteroid_spawns_progress(start, end, _progress, chromium))
 		_progress += increment
 	
 	return spawns
@@ -231,7 +241,11 @@ func get_asteroids_spawns() -> Array: # Array[Dictionary]
 	for asteroid in asteroids:
 		temp_spawns.append({
 			"data": asteroid as AsteroidData,
-			"levels": get_asteroid_spawns(snapped(asteroid.start, increment), snapped(asteroid.end, increment))
+			"levels": get_asteroid_spawns(
+				snapped(asteroid.start, increment), 
+				snapped(asteroid.end, increment),
+				asteroid.asteroid_type == Enums.Asteroid.CHROMIUM
+			)
 		})
 	
 	var spawns := []

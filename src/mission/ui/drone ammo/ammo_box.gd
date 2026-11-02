@@ -27,6 +27,8 @@ func start_opening() -> void:
 	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	t.tween_property(opening, "position:y", SHOW_OPENING, 0.2)
 	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.RELOADING)
+	
 	box.material.set_shader_parameter("width", 1)
 
 func end_opening() -> void:
@@ -44,7 +46,7 @@ func _process(delta: float) -> void:
 		opening_progress.size.x = progress * OPENING_WIDTH
 	
 	if currently_opening:
-		progress += delta
+		progress += delta * 1.5
 		if progress >= 1:
 			opened.emit()
 	elif !progress_hidden:

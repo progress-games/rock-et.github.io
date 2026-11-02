@@ -19,6 +19,8 @@ func shoot() -> void:
 	
 	current_ammo -= 1
 	shot.emit(create_bullet())
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.SNIPER)
 
 func _process(delta: float) -> void:
 	super._process(delta)

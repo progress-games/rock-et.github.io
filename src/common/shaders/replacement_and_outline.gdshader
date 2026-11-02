@@ -62,7 +62,7 @@ void fragment() {
 			COLOR = texture(TEXTURE, uv) * vertex_color;
 		}
 	} else {
-		COLOR = texture(TEXTURE, uv);
+		COLOR = texture(TEXTURE, uv) * vertex_color;
 	}
 
 	// Step 1: Apply color replacement

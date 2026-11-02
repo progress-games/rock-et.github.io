@@ -3,11 +3,7 @@
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_p15ha"]
 [ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="2_acu8j"]
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="2_eqvs2"]
-[ext_resource type="Texture2D" uid="uid://dq1y4mlkwaxao" path="res://repairs/blueprint.png" id="3_c8br8"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="4_v3ef2"]
-[ext_resource type="Texture2D" uid="uid://db66aid67t7t8" path="res://cutscenes/opening/ship_sprite_sheet.png" id="5_svntw"]
-[ext_resource type="Texture2D" uid="uid://bhok4h0qrjis" path="res://repairs/repair_button.png" id="6_c26f6"]
-[ext_resource type="Texture2D" uid="uid://bfiac52fkaf30" path="res://repairs/hammer.png" id="7_53igx"]
 [ext_resource type="Script" uid="uid://ci4u82q2m1n3p" path="res://stonehouse/tree.gd" id="8_0mjgm"]
 [ext_resource type="Texture2D" uid="uid://8v181ar3l56" path="res://clicky/border.png" id="8_svntw"]
 [ext_resource type="PackedScene" uid="uid://etd3dm8yyoq4" path="res://stonehouse/tree/stonehouse_skill_tree.tscn" id="9_53igx"]
@@ -15,33 +11,15 @@
 [ext_resource type="Texture2D" uid="uid://c6qosmgk1j0d5" path="res://merchant/assets/price_panel.png" id="10_53igx"]
 [ext_resource type="Texture2D" uid="uid://bva8heos0ofqv" path="res://common/minerals/biotite.png" id="11_0mjgm"]
 [ext_resource type="Texture2D" uid="uid://bcxm4uytfx5xq" path="res://stonehouse/tree/buy.png" id="11_53igx"]
+[ext_resource type="PackedScene" uid="uid://boextoi3git5n" path="res://common/ui/position_manager/dialogue_manager.tscn" id="16_hnewc"]
 [ext_resource type="Texture2D" uid="uid://2m4rbof4i8y2" path="res://stonehouse/satoshi.png" id="16_jsqr7"]
+[ext_resource type="Script" uid="uid://b7stbnudt8tpk" path="res://common/ui/position_manager/detail_node.gd" id="17_16xd2"]
 [ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="17_be0wh"]
+[ext_resource type="Script" uid="uid://dxvlwhfmcaghh" path="res://stonehouse/key.gd" id="18_38jvm"]
 [ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="18_fokix"]
 [ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="19_38jvm"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0mjgm"]
-shader = ExtResource("4_v3ef2")
-shader_parameter/color = Color(0.56078434, 0.827451, 1, 1)
-shader_parameter/width = 2.000000095
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_acu8j"]
-atlas = ExtResource("5_svntw")
-region = Rect2(576, 0, 64, 64)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jsqr7"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hnewc"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_16xd2"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_be0wh"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fokix"]
+[ext_resource type="Texture2D" uid="uid://b1es3xxu6yyie" path="res://launch/assets/locked_panel.png" id="19_thh3o"]
+[ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="20_heq6p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_acu8j"]
 shader = ExtResource("4_v3ef2")
@@ -51,6 +29,12 @@ shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xv6uc"]
+shader = ExtResource("20_heq6p")
+shader_parameter/original_colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0.92156863, 0.34901962, 0.25882354, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
 
 [sub_resource type="Resource" id="Resource_thh3o"]
 script = ExtResource("19_38jvm")
@@ -95,7 +79,15 @@ script = ExtResource("18_fokix")
 text = "what a waste..."
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[node name="Stonehouse" type="Control" unique_id=68292985]
+[sub_resource type="Resource" id="Resource_be0wh"]
+script = ExtResource("17_16xd2")
+speech_bubble = NodePath("../SpeechBubble")
+show_nodes = Array[NodePath]([NodePath("../Tree")])
+listening_state = 18
+state_amount = 1
+metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+
+[node name="Spire" type="Control" unique_id=68292985]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,86 +105,6 @@ offset_left = 285.0
 offset_top = 0.0
 offset_right = 317.0
 offset_bottom = 32.0
-
-[node name="Repair" type="Control" parent="." unique_id=571502839]
-visible = false
-anchors_preset = 0
-offset_left = 50.0
-offset_top = -1.0
-offset_right = 50.0
-offset_bottom = -1.0
-
-[node name="Blueprint" type="TextureRect" parent="Repair" unique_id=1738448121]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 11.0
-offset_right = 107.0
-offset_bottom = 93.0
-texture = ExtResource("3_c8br8")
-
-[node name="Ship" type="TextureRect" parent="Repair/Blueprint" unique_id=319399678]
-material = SubResource("ShaderMaterial_0mjgm")
-layout_mode = 0
-offset_left = 12.0
-offset_top = 8.0
-offset_right = 76.0
-offset_bottom = 72.0
-texture = SubResource("AtlasTexture_acu8j")
-stretch_mode = 3
-
-[node name="RepairPanel" type="NinePatchRect" parent="Repair" unique_id=20409631]
-layout_mode = 0
-offset_left = 116.0
-offset_top = 23.0
-offset_right = 199.0
-offset_bottom = 77.0
-texture = ExtResource("6_c26f6")
-patch_margin_left = 5
-patch_margin_top = 5
-patch_margin_right = 5
-patch_margin_bottom = 5
-
-[node name="Repair" type="Button" parent="Repair/RepairPanel" unique_id=1365291551]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_jsqr7")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_hnewc")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_16xd2")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_be0wh")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_fokix")
-
-[node name="Label" type="Label" parent="Repair/RepairPanel" unique_id=986125806]
-layout_mode = 0
-offset_left = 9.0
-offset_top = 9.0
-offset_right = 42.0
-offset_bottom = 25.0
-theme_override_colors/font_color = Color(0.68235296, 0.13725491, 0.20392157, 1)
-text = "repair"
-
-[node name="Hammer" type="TextureRect" parent="Repair/RepairPanel" unique_id=1362372228]
-layout_mode = 0
-offset_left = 47.0
-offset_top = 7.0
-offset_right = 71.0
-offset_bottom = 27.0
-texture = ExtResource("7_53igx")
-stretch_mode = 3
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Repair/RepairPanel" unique_id=897428961]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 29.0
-offset_right = 71.0
-offset_bottom = 45.0
-bbcode_enabled = true
-text = "2.22m [img]res://common/minerals/biotite.png[/img]"
-fit_content = true
-autowrap_mode = 0
 
 [node name="Tree" type="Control" parent="." unique_id=2140949284]
 anchors_preset = 0
@@ -314,6 +226,42 @@ layout_mode = 2
 texture = ExtResource("11_0mjgm")
 stretch_mode = 3
 
+[node name="Key" type="HBoxContainer" parent="Tree" unique_id=1607308774]
+visible = false
+layout_mode = 0
+offset_left = 70.0
+offset_top = 215.0
+offset_right = 314.0
+offset_bottom = 244.0
+alignment = 1
+script = ExtResource("18_38jvm")
+
+[node name="MarginContainer" type="MarginContainer" parent="Tree/Key" unique_id=740473127]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Tree/Key/MarginContainer" unique_id=1094537234]
+layout_mode = 2
+texture = ExtResource("19_thh3o")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Tree/Key/MarginContainer" unique_id=616315343]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tree/Key/MarginContainer/MarginContainer" unique_id=960725550]
+material = SubResource("ShaderMaterial_xv6uc")
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+
 [node name="Satoshi" type="TextureRect" parent="." unique_id=1445383668]
 layout_mode = 0
 offset_left = 10.0
@@ -331,4 +279,9 @@ offset_right = 295.0
 offset_bottom = 84.0
 text_lines = Array[ExtResource("18_fokix")]([SubResource("Resource_heq6p"), SubResource("Resource_5k7ji"), SubResource("Resource_x43b6"), SubResource("Resource_tox6f"), SubResource("Resource_ubi8e")])
 flipped = true
-person = 5
+person = 10
+
+[node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("16_hnewc")]
+position = Vector2(25, 28)
+details = Array[ExtResource("17_16xd2")]([SubResource("Resource_be0wh")])
+state = 18

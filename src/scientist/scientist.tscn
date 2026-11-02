@@ -167,7 +167,7 @@ metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_csls2"]
 script = ExtResource("9_epx1j")
-text = "did you see the little red hitbar?"
+text = "did you see the hitbar above your cursor?"
 options = Array[ExtResource("10_bmi18")]([SubResource("Resource_n8kbn")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
@@ -181,47 +181,43 @@ script = ExtResource("9_epx1j")
 text = "but each time you click, it shrinks"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_av1dy"]
+[sub_resource type="Resource" id="Resource_d4la0"]
 script = ExtResource("10_bmi18")
-player = "yeah"
+player = "yeah, what does it do?"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
-[sub_resource type="Resource" id="Resource_fcvnd"]
+[sub_resource type="Resource" id="Resource_1e8hg"]
 script = ExtResource("9_epx1j")
-text = "i don't believe you..."
+text = "you also got some olivine"
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_d4la0")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_eaxw1"]
+[sub_resource type="Resource" id="Resource_7ufg2"]
 script = ExtResource("10_bmi18")
-player = "no"
-response = SubResource("Resource_fcvnd")
+player = "nice"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
-[sub_resource type="Resource" id="Resource_6ret2"]
+[sub_resource type="Resource" id="Resource_2tbd8"]
+script = ExtResource("10_bmi18")
+player = "cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_wig7y"]
 script = ExtResource("9_epx1j")
-text = "did you also get some olivine?"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_av1dy"), SubResource("Resource_eaxw1")])
+text = "yeah."
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_2tbd8")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_5r4ec"]
+[sub_resource type="Resource" id="Resource_8n20e"]
 script = ExtResource("10_bmi18")
 player = "power level?"
+response = SubResource("Resource_wig7y")
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_4udyw"]
 script = ExtResource("9_epx1j")
 text = "use that to upgrade the power level of the hit bar"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_5r4ec")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_3fjoi"]
-script = ExtResource("9_epx1j")
-text = "a higher power level grants more damage..."
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_gpp2m"]
-script = ExtResource("9_epx1j")
-text = "...as well as a bigger hitbox and more minerals"
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_7ufg2"), SubResource("Resource_8n20e")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_naaar"]
@@ -271,48 +267,50 @@ script = ExtResource("9_epx1j")
 text = "try upgrading that stat too..."
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
+[sub_resource type="Resource" id="Resource_5oblf"]
+script = ExtResource("9_epx1j")
+text = "what should we name it?"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_oca6a"]
+script = ExtResource("10_bmi18")
+player = "weird..."
+response = SubResource("Resource_5oblf")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_cp3ln"]
+script = ExtResource("9_epx1j")
+text = "looked like a planet or something. looked cold..."
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_oca6a")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_p7qk3"]
+script = ExtResource("10_bmi18")
+player = "what was it?"
+response = SubResource("Resource_cp3ln")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_u7i1c"]
+script = ExtResource("9_epx1j")
+text = "we were using the telescope and we saw something in the sky..."
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_p7qk3")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
 [sub_resource type="Resource" id="Resource_gv7fr"]
 script = ExtResource("10_bmi18")
-player = "oh?"
+player = "what happened?"
+response = SubResource("Resource_u7i1c")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_wgb1c"]
+script = ExtResource("10_bmi18")
+player = "cool"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_u5vli"]
 script = ExtResource("9_epx1j")
 text = "hey again. crazy day in the lab today"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_gv7fr")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_wgb1c"]
-script = ExtResource("10_bmi18")
-player = "what was it?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_3twrg"]
-script = ExtResource("9_epx1j")
-text = "we were using the telescope and we saw something in the sky......"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_wgb1c")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_718em"]
-script = ExtResource("10_bmi18")
-player = "weird..."
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_4qp5g"]
-script = ExtResource("9_epx1j")
-text = "dunno. looked icy though. my friend said he saw a mole"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_718em")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_lrqer"]
-script = ExtResource("10_bmi18")
-player = "ok cool"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_h3170"]
-script = ExtResource("9_epx1j")
-text = "ok i got one last thing to teach you about my invention"
-options = Array[ExtResource("10_bmi18")]([SubResource("Resource_lrqer")])
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_gv7fr"), SubResource("Resource_wgb1c")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_jbiwf"]
@@ -322,23 +320,19 @@ metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_eprhi"]
 script = ExtResource("9_epx1j")
-text = "so far you've only had the red and orange portion unlocked"
+text = "so far you've only had the red and orange portions unlocked"
 options = Array[ExtResource("10_bmi18")]([SubResource("Resource_jbiwf")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
+[sub_resource type="Resource" id="Resource_3twrg"]
+script = ExtResource("10_bmi18")
+player = "nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
 [sub_resource type="Resource" id="Resource_fwfcy"]
 script = ExtResource("9_epx1j")
-text = "now there'll be a green plus sign to unlock new colours"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_680q0"]
-script = ExtResource("9_epx1j")
-text = "the hitbar will change colours as it fills up..."
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_q8mdl"]
-script = ExtResource("9_epx1j")
-text = "...and use the power of the current colour"
+text = "now there'll be a button to unlock a new colour"
+options = Array[ExtResource("10_bmi18")]([SubResource("Resource_3twrg")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_caw18"]
@@ -429,7 +423,7 @@ offset_left = 29.0
 offset_top = 19.0
 offset_right = 259.0
 offset_bottom = 83.0
-text_lines = Array[ExtResource("9_epx1j")]([SubResource("Resource_3j553"), SubResource("Resource_csls2"), SubResource("Resource_12p2c"), SubResource("Resource_7ugtw"), SubResource("Resource_6ret2"), SubResource("Resource_4udyw"), SubResource("Resource_3fjoi"), SubResource("Resource_gpp2m"), SubResource("Resource_naaar")])
+text_lines = Array[ExtResource("9_epx1j")]([SubResource("Resource_3j553"), SubResource("Resource_csls2"), SubResource("Resource_12p2c"), SubResource("Resource_7ugtw"), SubResource("Resource_1e8hg"), SubResource("Resource_4udyw"), SubResource("Resource_naaar")])
 person = 1
 
 [node name="Third" parent="." unique_id=345305868 instance=ExtResource("8_1gt0o")]
@@ -445,7 +439,7 @@ offset_left = 28.0
 offset_top = 16.0
 offset_right = 258.0
 offset_bottom = 80.0
-text_lines = Array[ExtResource("9_epx1j")]([SubResource("Resource_u5vli"), SubResource("Resource_3twrg"), SubResource("Resource_4qp5g"), SubResource("Resource_h3170"), SubResource("Resource_eprhi"), SubResource("Resource_fwfcy"), SubResource("Resource_680q0"), SubResource("Resource_q8mdl"), SubResource("Resource_t4xqd"), SubResource("Resource_862me")])
+text_lines = Array[ExtResource("9_epx1j")]([SubResource("Resource_u5vli"), SubResource("Resource_eprhi"), SubResource("Resource_fwfcy"), SubResource("Resource_t4xqd"), SubResource("Resource_862me")])
 person = 1
 
 [node name="BarUpgrades" type="Node2D" parent="." unique_id=580384093]
@@ -604,6 +598,7 @@ text_offset = Vector2(-5, 0)
 mineral_enabled = ExtResource("13_kuv6f")
 mineral_disabled = ExtResource("14_rrjuj")
 show_upgrade_name = false
+hide_tooltip = false
 disables = true
 metadata/_edit_use_anchors_ = true
 

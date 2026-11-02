@@ -19,6 +19,8 @@ var current_idx: int = 0
 
 var triggered_tut := false
 
+var text_tween: Tween
+
 func _ready() -> void:
 	SaveManager.loaded_save.connect(
 		func ():
@@ -75,8 +77,10 @@ func next_line(idx: int) -> void:
 	var label = text.get_child(current_idx)
 	label.show()
 	
-	var t = create_tween()
-	t.tween_property(label, "text", full_dialogues[current_idx], 0.03 * full_dialogues[current_idx].length())
+	if text_tween: text_tween.kill()
+	
+	text_tween = create_tween()
+	text_tween.tween_property(label, "text", full_dialogues[current_idx], 0.015 * full_dialogues[current_idx].length())
 	
 	match idx:
 		0:
@@ -115,7 +119,7 @@ func next_line(idx: int) -> void:
 			fake_button.mouse_exited.connect(off_hover_power_level)
 		2:
 			# player can read stats. once text is finished, player can click next
-			t.finished.connect(func (): next.show())
+			text_tween.finished.connect(func (): next.show(), CONNECT_ONE_SHOT)
 		3: 
 			# put red at front
 			power_upgrades.z_index = 0
@@ -158,7 +162,7 @@ func next_line(idx: int) -> void:
 			fake_button.mouse_exited.connect(off_hover_power_level)
 		5:
 			# read text and can click next
-			t.finished.connect(func (): next.show())
+			text_tween.finished.connect(func (): next.show(), CONNECT_ONE_SHOT)
 		6:
 			# hide everything
 			fake_button.queue_free()
@@ -166,12 +170,10 @@ func next_line(idx: int) -> void:
 			power_level.z_index = 0
 			
 			# read text
-			t.finished.connect(func (): next.show())
+			text_tween.finished.connect(func (): next.show(), CONNECT_ONE_SHOT)
 		7:
 			# last
-			t.finished.connect(func (): next.show())
+			text_tween.finished.connect(func (): next.show(), CONNECT_ONE_SHOT)
 		8:
-			t.finished.connect(func (): next.show())
+			text_tween.finished.connect(func (): next.show(), CONNECT_ONE_SHOT)
 			next.text = "done!"
-			
-			

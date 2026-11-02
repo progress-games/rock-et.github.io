@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bvauyy1gmkio2"]
+
+[ext_resource type="Texture2D" uid="uid://ctp0u7d2j72xr" path="res://launch/assets/circle.png" id="1_sibx0"]
+
+[sub_resource type="Gradient" id="Gradient_c15hl"]
+offsets = PackedFloat32Array(0, 0.5953757, 1)
+colors = PackedColorArray(0.37413937, 0.37413925, 0.37413907, 1, 0.8156863, 0.8156863, 0.8156863, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_7jdl0"]
+colors = PackedColorArray(0.39942783, 0.3994278, 0.39942777, 1, 1, 1, 1, 1)
+
+[node name="CPUParticles2D2" type="CPUParticles2D" unique_id=316724846]
+amount = 4
+texture = ExtResource("1_sibx0")
+speed_scale = 0.3
+gravity = Vector2(0, -20)
+initial_velocity_min = 5.0
+initial_velocity_max = 8.0
+angular_velocity_max = 113.5
+linear_accel_min = -8.0
+linear_accel_max = -5.0
+damping_max = 2.0
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_c15hl")
+color_initial_ramp = SubResource("Gradient_7jdl0")

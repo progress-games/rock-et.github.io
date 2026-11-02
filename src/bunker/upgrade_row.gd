@@ -1,4 +1,4 @@
 extends Resource
 class_name UpgradeRow
 
-@export var upgrades: Array[TempestUpgrade]
+@export var upgrades: Array[HotspotUpgrade]

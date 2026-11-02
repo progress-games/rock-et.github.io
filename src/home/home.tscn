@@ -64,7 +64,6 @@
 [ext_resource type="Texture2D" uid="uid://dybd5cb6xgerw" path="res://home/flying_spritesheet.png" id="41_extap"]
 [ext_resource type="PackedScene" uid="uid://eog1jc22fc4s" path="res://home/bg/kruos/blizzard_blur.tscn" id="41_rf0c6"]
 [ext_resource type="Texture2D" uid="uid://cb1sopesjd6gn" path="res://home/bg/kruos/yeti/bottom_hand.png" id="41_skscp"]
-[ext_resource type="Texture2D" uid="uid://bnohsrgyma587" path="res://home/state button/bunker.png" id="41_xxnhe"]
 [ext_resource type="Texture2D" uid="uid://cl8h35rpv7bo7" path="res://home/bg/kruos/yeti/top_hand.png" id="42_2uwvr"]
 [ext_resource type="Texture2D" uid="uid://dt501pcvxbn2d" path="res://home/bg/endless_bg.png" id="42_trt8x"]
 [ext_resource type="BitMap" uid="uid://k7cxonekvrbw" path="res://home/bg/dyrt/water_clickarea.png" id="42_ub4s1"]
@@ -79,6 +78,7 @@
 [ext_resource type="AudioStream" uid="uid://bpo8crbov3ce0" path="res://resources/music/kruos.mp3" id="44_qq6fy"]
 [ext_resource type="Script" uid="uid://kisi5ufm7nrw" path="res://home/feedback.gd" id="45_b3h7h"]
 [ext_resource type="Texture2D" uid="uid://c8wptc4tg1du1" path="res://home/bg/kruos/yeti/exclamation_mark.png" id="45_c5fs0"]
+[ext_resource type="Texture2D" uid="uid://ccu7rqcdtf0qx" path="res://home/bg/kruos/kruos water.png" id="45_nfjx3"]
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="45_shcta"]
 [ext_resource type="PackedScene" uid="uid://b2xggdn7qkr86" path="res://clicky/clicky.tscn" id="47_dwb1f"]
 [ext_resource type="Texture2D" uid="uid://d3aodmtn6cjsr" path="res://home/bg/kruos/ski lift.png" id="48_cbgn4"]
@@ -91,24 +91,31 @@
 [ext_resource type="Texture2D" uid="uid://e30i2yrmdibs" path="res://home/state button/amy.png" id="59_dx78i"]
 [ext_resource type="PackedScene" uid="uid://ctwc6uj5yietb" path="res://amy/amy.tscn" id="60_dnytk"]
 [ext_resource type="AudioStream" uid="uid://5irysxo8b1hm" path="res://resources/ambience/running_water.mp3" id="61_kidah"]
+[ext_resource type="Script" uid="uid://cceq6ltsfd1cv" path="res://home/houses.gd" id="62_hftu6"]
+[ext_resource type="PackedScene" uid="uid://bvauyy1gmkio2" path="res://home/bg/kruos/smoke.tscn" id="64_hftu6"]
+[ext_resource type="Script" uid="uid://dc2kqyal5oyhi" path="res://home/bg/vulcan/eruption.gd" id="67_002lo"]
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="67_dnytk"]
+[ext_resource type="Script" uid="uid://b153m77obmyn6" path="res://home/vulcan_embark.gd" id="67_vo624"]
 [ext_resource type="PackedScene" uid="uid://d2wpmoov7h8xi" path="res://alfheim/alfheim.tscn" id="68_ifpeg"]
 [ext_resource type="Texture2D" uid="uid://dwft7cqtj2gxr" path="res://home/state button/spire.png" id="68_ub4s1"]
 [ext_resource type="PackedScene" uid="uid://ovysvsra6u38" path="res://cutscenes/opening/opening.tscn" id="69_c15hl"]
 [ext_resource type="Texture2D" uid="uid://crcernrtfsjlm" path="res://home/state button/repairs.png" id="69_uknij"]
 [ext_resource type="PackedScene" uid="uid://dn32wtt5xmmuk" path="res://bunker/bunker.tscn" id="70_kslfk"]
 [ext_resource type="PackedScene" uid="uid://cpstjciclc214" path="res://common/ui/paused/pause_menu.tscn" id="72_q0qpd"]
-[ext_resource type="Script" uid="uid://dcjaoljfpwhrh" path="res://home/kruos_popup.gd" id="74_busxs"]
-[ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="75_q0qpd"]
-[ext_resource type="Texture2D" uid="uid://hqpuwsrmnsif" path="res://bleeg/new/panel.png" id="76_7osjk"]
+[ext_resource type="Texture2D" uid="uid://wiexjldhkc23" path="res://home/state button/bunker.png" id="73_koscc"]
+[ext_resource type="Texture2D" uid="uid://vtpruia6v4ta" path="res://home/bg/vulcan/volcano_top.png" id="73_vo624"]
+[ext_resource type="Shader" uid="uid://cdmcopg8wt56w" path="res://common/shaders/pulsating_ring.gdshader" id="75_bq8os"]
 [ext_resource type="Texture2D" uid="uid://cn8vcrxj14whs" path="res://common/camera/discord.png" id="78_kx1t8"]
 [ext_resource type="Texture2D" uid="uid://djl5yai72p1cw" path="res://common/camera/steam.png" id="78_qaylb"]
 [ext_resource type="Texture2D" uid="uid://c3lgy1qvp1vwh" path="res://common/camera/steam_outline.png" id="79_4c3x1"]
 [ext_resource type="Texture2D" uid="uid://dubwyemah2lmi" path="res://common/camera/discord_outline.png" id="79_eyjtd"]
 [ext_resource type="PackedScene" uid="uid://b84qd8gcgncry" path="res://floatie/floatie.tscn" id="80_5xksc"]
 [ext_resource type="AudioStream" uid="uid://dc11knm7fg488" path="res://resources/music/thirdplanet.mp3" id="88_skscp"]
+[ext_resource type="PackedScene" uid="uid://nd1exx4ojrsv" path="res://cutscenes/ending/ending.tscn" id="94_xsgnt"]
 [ext_resource type="PackedScene" uid="uid://cfib0kvpw2v4q" path="res://home/bg/kruos/skiier.tscn" id="97_hrt0p"]
 [ext_resource type="PackedScene" uid="uid://dspvu71sbkkgc" path="res://stonehouse/stonehouse.tscn" id="97_uu66a"]
+[ext_resource type="PackedScene" uid="uid://dcmmvxkccix07" path="res://repairs/repairs.tscn" id="103_4c3x1"]
+[ext_resource type="AudioStream" uid="uid://ccupma0sn28x1" path="res://resources/music/thanks.mp3" id="119_wfv2r"]
 
 [sub_resource type="Resource" id="Resource_kbb8m"]
 script = ExtResource("3_dwb1f")
@@ -301,20 +308,6 @@ state = 9
 popup = NodePath("Popups/Settings")
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
-[sub_resource type="Resource" id="Resource_nqlk1"]
-script = ExtResource("3_dwb1f")
-requirement_type = 2
-metadata/_custom_type_script = "uid://bt4osawyjbmwf"
-
-[sub_resource type="Resource" id="Resource_tsrl5"]
-script = ExtResource("2_3fn5m")
-state_button = NodePath("Background/Kruos/StateButtons/Bunker")
-state = 15
-mineral = 10
-show_requirement = SubResource("Resource_nqlk1")
-popup = NodePath("Popups/Bunker")
-metadata/_custom_type_script = "uid://6b5b7sasy01d"
-
 [sub_resource type="Resource" id="Resource_2uwvr"]
 script = ExtResource("3_dwb1f")
 requirement_type = 2
@@ -368,12 +361,48 @@ fade_inventory = true
 popup = NodePath("Popups/Settings")
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
+[sub_resource type="Resource" id="Resource_iudsh"]
+script = ExtResource("3_dwb1f")
+requirement_type = 1
+mineral = 14
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
 [sub_resource type="Resource" id="Resource_uknij"]
 script = ExtResource("2_3fn5m")
 state_button = NodePath("Background/Vulcan/StateButtons/Spire")
 state = 18
 mineral = 14
+show_requirement = SubResource("Resource_iudsh")
 popup = NodePath("Popups/Stonehouse")
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_nfjx3"]
+script = ExtResource("3_dwb1f")
+requirement_type = 1
+mineral = 15
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
+[sub_resource type="Resource" id="Resource_hftu6"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Vulcan/StateButtons/Repairs")
+state = 19
+mineral = 15
+show_requirement = SubResource("Resource_nfjx3")
+popup = NodePath("Popups/Repairs")
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_002lo"]
+script = ExtResource("3_dwb1f")
+requirement_type = 2
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
+[sub_resource type="Resource" id="Resource_bq8os"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Vulcan/StateButtons/Bunker")
+state = 15
+mineral = 10
+show_requirement = SubResource("Resource_002lo")
+popup = NodePath("Popups/Bunker")
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vy7jp"]
@@ -1058,9 +1087,41 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7ug2"]
+atlas = ExtResource("45_nfjx3")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb4i0"]
+atlas = ExtResource("45_nfjx3")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7gmb"]
+atlas = ExtResource("45_nfjx3")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_60pte"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7ug2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb4i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7gmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb4i0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
 [sub_resource type="Gradient" id="Gradient_txunx"]
 offsets = PackedFloat32Array(0.0011160715, 1)
-colors = PackedColorArray(0.77168405, 0.77168405, 0.7716839, 1, 0.9471994, 0.9471994, 0.9471994, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.9471994, 0.9471994, 0.9471994, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70x0i"]
 
@@ -1333,6 +1394,100 @@ _data = {
 &"go down the mountain": SubResource("Animation_7osjk")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_un3v5"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(9, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix4l8"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(13, 5, 5, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvi1a"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(23, 10, 5, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qbvf"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(18, 17, 6, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5egjt"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(9, 25, 6, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nak2"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(28, 23, 7, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5ta3"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(17, 32, 8, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hl48"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(5, 40, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ixg7"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(18, 43, 10, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igcx0"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(34, 33, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa16t"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(47, 33, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4e2t"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(33, 44, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oc82m"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(0, 56, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8f3d"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(18, 54, 11, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neb3f"]
+atlas = ExtResource("37_ifpeg")
+region = Rect2(10, 13, 6, 8)
+
+[sub_resource type="Gradient" id="Gradient_002lo"]
+colors = PackedColorArray(0.54178685, 0.5417869, 0.54178685, 1, 0.16062862, 0.16062862, 0.16062862, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bq8os"]
+gradient = SubResource("Gradient_002lo")
+
+[sub_resource type="Gradient" id="Gradient_xsgnt"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wfv2r"]
+gradient = SubResource("Gradient_xsgnt")
+
+[sub_resource type="Curve" id="Curve_koscc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.6988419, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vo624"]
+curve = SubResource("Curve_koscc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3fwns"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 1, 1)
+direction = Vector3(0, -2, 0)
+spread = 60.0
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+gravity = Vector3(0, 1, 0)
+scale_min = 3.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_vo624")
+color_ramp = SubResource("GradientTexture1D_wfv2r")
+color_initial_ramp = SubResource("GradientTexture1D_bq8os")
+
 [sub_resource type="Gradient" id="Gradient_uu66a"]
 colors = PackedColorArray(0.9098039, 0.23137255, 0.23137255, 1, 0, 0, 0, 1)
 
@@ -1352,16 +1507,44 @@ emission_shape = 3
 emission_box_extents = Vector3(10, 1, 1)
 angle_min = 1.0728835e-05
 angle_max = 360.00003
-direction = Vector3(0, -1, 0)
-initial_velocity_min = 15.0
-initial_velocity_max = 25.0
-gravity = Vector3(0, 1, 0)
-scale_min = 4.0
-scale_max = 10.0
+direction = Vector3(-3, -8, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 60, 0)
+scale_min = 0.099999994
+scale_max = 1.5
 scale_curve = SubResource("CurveTexture_kx1t8")
 color_ramp = SubResource("GradientTexture1D_uknij")
-hue_variation_min = 0.019999977
-hue_variation_max = 0.019999977
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_koscc"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 1, 1)
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(3, -2, 0)
+spread = 30.0
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = -2.2351742e-05
+gravity = Vector3(0, 60, 0)
+scale_min = 0.099999994
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_kx1t8")
+color_ramp = SubResource("GradientTexture1D_uknij")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.049999975
+
+[sub_resource type="Gradient" id="Gradient_koscc"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_vo624"]
+colors = PackedColorArray(0.17211533, 0.1721153, 0.1721153, 1, 0.8192276, 0.81922776, 0.8192277, 1)
 
 [sub_resource type="Animation" id="Animation_c5fs0"]
 length = 0.001
@@ -1425,6 +1608,47 @@ _data = {
 &"floatin": SubResource("Animation_jp1cr")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xsgnt"]
+shader = ExtResource("75_bq8os")
+shader_parameter/progress = 0.0
+
+[sub_resource type="Animation" id="Animation_wfv2r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_3fwns"]
+resource_name = "pulse"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.20000001788160005, 0.5999999865888]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c8plj"]
+_data = {
+&"RESET": SubResource("Animation_wfv2r"),
+&"pulse": SubResource("Animation_3fwns")
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w81oj"]
 shader = ExtResource("15_vwkex")
 shader_parameter/color = Color(0.180392, 0.133333, 0.184314, 1)
@@ -1455,9 +1679,11 @@ band_db/10000_hz = -30.0
 [node name="Home" type="Node2D" unique_id=1286417507]
 process_mode = 3
 script = ExtResource("1_j7a05")
+default_planet = 2
 clicky_positions = Array[Vector2]([Vector2(122, 1431), Vector2(42, 1481), Vector2(7, 1469), Vector2(6, 1427), Vector2(214, 1397), Vector2(305, 1426), Vector2(122, 1431), Vector2(122, 1431)])
+skip_opening = true
 demo_mode = true
-managed_states = Array[ExtResource("2_3fn5m")]([SubResource("Resource_w81oj"), SubResource("Resource_vwkex"), SubResource("Resource_3fn5m"), SubResource("Resource_ua3a1"), SubResource("Resource_hqhiy"), SubResource("Resource_c53dv"), SubResource("Resource_cop0e"), SubResource("Resource_x1dwa"), SubResource("Resource_j36fg"), SubResource("Resource_6x0py"), SubResource("Resource_xmvcx"), SubResource("Resource_k6pjq"), SubResource("Resource_kslfk"), SubResource("Resource_shcta"), SubResource("Resource_tsrl5"), SubResource("Resource_skscp"), SubResource("Resource_c5fs0"), SubResource("Resource_cbgn4"), SubResource("Resource_7osjk"), SubResource("Resource_uknij")])
+managed_states = Array[ExtResource("2_3fn5m")]([SubResource("Resource_w81oj"), SubResource("Resource_vwkex"), SubResource("Resource_3fn5m"), SubResource("Resource_ua3a1"), SubResource("Resource_hqhiy"), SubResource("Resource_c53dv"), SubResource("Resource_cop0e"), SubResource("Resource_x1dwa"), SubResource("Resource_j36fg"), SubResource("Resource_6x0py"), SubResource("Resource_xmvcx"), SubResource("Resource_k6pjq"), SubResource("Resource_kslfk"), SubResource("Resource_shcta"), SubResource("Resource_skscp"), SubResource("Resource_c5fs0"), SubResource("Resource_cbgn4"), SubResource("Resource_7osjk"), SubResource("Resource_uknij"), SubResource("Resource_hftu6"), SubResource("Resource_bq8os")])
 
 [node name="Lazy" type="Node2D" parent="." unique_id=1111754405]
 visible = false
@@ -1529,7 +1755,7 @@ planet_positions = Dictionary[int, Vector2]({
 transition_positions = Dictionary[int, Vector2]({
 1: Vector2(0, 3066),
 2: Vector2(0, 7047),
-3: Vector2(0, 15000)
+3: Vector2(0, 10000)
 })
 
 [node name="Opening" parent="Background" unique_id=1196627514 instance=ExtResource("69_c15hl")]
@@ -1780,6 +2006,12 @@ z_index = -1
 texture = ExtResource("6_qq6fy")
 centered = false
 
+[node name="Home" type="AnimatedSprite2D" parent="Background/Kruos/Kruos" unique_id=1796433224]
+position = Vector2(160, 3406)
+sprite_frames = SubResource("SpriteFrames_60pte")
+autoplay = "default"
+frame_progress = 0.3736575
+
 [node name="KruosBlizzard" type="Sprite2D" parent="Background/Kruos/Kruos" unique_id=531889558]
 visible = false
 position = Vector2(162, 3404)
@@ -1967,138 +2199,188 @@ offset_bottom = 25.0
 texture = ExtResource("36_k6pjq")
 stretch_mode = 3
 
-[node name="Houses" type="TextureRect" parent="Background/Kruos/StateButtons/Alfheim" unique_id=1719169116]
+[node name="Houses" type="Control" parent="Background/Kruos/StateButtons/Alfheim" unique_id=966949189]
+anchors_preset = 0
+script = ExtResource("62_hftu6")
+
+[node name="TextureButton" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=51000698]
+layout_mode = 0
+offset_left = -86.0
+offset_top = -43.0
+offset_right = -80.0
+offset_bottom = -35.0
+texture_normal = SubResource("AtlasTexture_un3v5")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton" unique_id=316724846 instance=ExtResource("64_hftu6")]
+position = Vector2(4, 1)
+emitting = false
+
+[node name="TextureButton3" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=942964173]
+layout_mode = 0
+offset_left = -82.0
+offset_top = -38.0
+offset_right = -76.0
+offset_bottom = -30.0
+texture_normal = SubResource("AtlasTexture_ix4l8")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton3" unique_id=1626581221 instance=ExtResource("64_hftu6")]
+position = Vector2(3, 0)
+emitting = false
+
+[node name="TextureButton4" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=132102030]
+layout_mode = 0
+offset_left = -72.0
+offset_top = -33.0
+offset_right = -66.0
+offset_bottom = -25.0
+texture_normal = SubResource("AtlasTexture_cvi1a")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton4" unique_id=1719890469 instance=ExtResource("64_hftu6")]
+position = Vector2(3, 0)
+emitting = false
+
+[node name="TextureButton5" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=2056180070]
+layout_mode = 0
+offset_left = -77.0
+offset_top = -26.0
+offset_right = -71.0
+offset_bottom = -21.0
+texture_normal = SubResource("AtlasTexture_2qbvf")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton5" unique_id=1135975073 instance=ExtResource("64_hftu6")]
+position = Vector2(3, 0)
+emitting = false
+
+[node name="TextureButton6" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=1589350638]
+layout_mode = 0
+offset_left = -86.0
+offset_top = -18.0
+offset_right = -80.0
+offset_bottom = -11.0
+texture_normal = SubResource("AtlasTexture_5egjt")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton6" unique_id=164134207 instance=ExtResource("64_hftu6")]
+position = Vector2(3, 0)
+emitting = false
+
+[node name="TextureButton7" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=1455956930]
+layout_mode = 0
+offset_left = -67.0
+offset_top = -20.0
+offset_right = -60.0
+offset_bottom = -12.0
+texture_normal = SubResource("AtlasTexture_6nak2")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton7" unique_id=1986639834 instance=ExtResource("64_hftu6")]
+position = Vector2(4, 0)
+emitting = false
+
+[node name="TextureButton8" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=348052463]
+layout_mode = 0
+offset_left = -78.0
+offset_top = -11.0
+offset_right = -70.0
+offset_bottom = -3.0
+texture_normal = SubResource("AtlasTexture_d5ta3")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton8" unique_id=2128073895 instance=ExtResource("64_hftu6")]
+position = Vector2(3, 0)
+emitting = false
+
+[node name="TextureButton9" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=482251598]
+layout_mode = 0
+offset_left = -90.0
+offset_top = -3.0
+offset_right = -82.0
+offset_bottom = 5.0
+texture_normal = SubResource("AtlasTexture_3hl48")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton9" unique_id=805905159 instance=ExtResource("64_hftu6")]
+position = Vector2(4, 0)
+emitting = false
+
+[node name="TextureButton10" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=926148343]
+layout_mode = 0
+offset_left = -77.0
+offset_right = -67.0
+offset_bottom = 9.0
+texture_normal = SubResource("AtlasTexture_4ixg7")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton10" unique_id=570899387 instance=ExtResource("64_hftu6")]
+position = Vector2(4, 0)
+emitting = false
+
+[node name="TextureButton11" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=18993773]
+layout_mode = 0
+offset_left = -61.0
+offset_top = -10.0
+offset_right = -51.0
+offset_bottom = -1.0
+texture_normal = SubResource("AtlasTexture_igcx0")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton11" unique_id=656562118 instance=ExtResource("64_hftu6")]
+position = Vector2(7, 1)
+emitting = false
+
+[node name="TextureButton12" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=70056245]
+layout_mode = 0
+offset_left = -48.0
+offset_top = -10.0
+offset_right = -37.0
+offset_bottom = 1.0
+texture_normal = SubResource("AtlasTexture_sa16t")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton12" unique_id=1328187762 instance=ExtResource("64_hftu6")]
+position = Vector2(9, 1)
+emitting = false
+
+[node name="TextureButton13" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=53407190]
+layout_mode = 0
+offset_left = -62.0
+offset_top = 1.0
+offset_right = -51.0
+offset_bottom = 12.0
+texture_normal = SubResource("AtlasTexture_h4e2t")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton13" unique_id=927650058 instance=ExtResource("64_hftu6")]
+position = Vector2(9, 1)
+emitting = false
+
+[node name="TextureButton15" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=1258092742]
 layout_mode = 0
 offset_left = -95.0
-offset_top = -43.0
-offset_right = -37.0
-offset_bottom = 23.0
-texture = ExtResource("37_ifpeg")
-stretch_mode = 2
+offset_top = 13.0
+offset_right = -83.0
+offset_bottom = 24.0
+texture_normal = SubResource("AtlasTexture_oc82m")
 
-[node name="Particles" type="Node2D" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=1724033922]
-position = Vector2(56, 34)
-rotation = -1.5707964
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton15" unique_id=1739389494 instance=ExtResource("64_hftu6")]
+position = Vector2(5, 0)
+emitting = false
 
-[node name="CPUParticles2D2" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=1171589868]
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D3" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=569897229]
-position = Vector2(-10, 48)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.2
-scale_amount_max = 0.4
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D12" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=737552544]
-position = Vector2(-21.999998, -51)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D15" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=1616655983]
-position = Vector2(8.000002, -44)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D16" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=10513903]
-position = Vector2(17.000002, -35)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D20" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=568151034]
-position = Vector2(34, -44)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="CPUParticles2D21" type="CPUParticles2D" parent="Background/Kruos/StateButtons/Alfheim/Houses/Particles" unique_id=757640921]
-position = Vector2(-10, -33)
-amount = 4
-texture = ExtResource("20_k6pjq")
-gravity = Vector2(0, 3)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-angular_velocity_max = 113.5
-linear_accel_min = -8.0
-linear_accel_max = -5.0
-damping_max = 2.0
-scale_amount_min = 0.1
-scale_amount_max = 0.2
-color_ramp = SubResource("Gradient_c15hl")
-color_initial_ramp = SubResource("Gradient_7jdl0")
-
-[node name="Bunker" type="TextureButton" parent="Background/Kruos/StateButtons" unique_id=1352698370]
-visible = false
+[node name="TextureButton16" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=1810805403]
 layout_mode = 0
-offset_left = 11.0
-offset_top = 1437.0
-offset_right = 93.0
-offset_bottom = 1495.0
-texture_normal = ExtResource("41_xxnhe")
+offset_left = -77.0
+offset_top = 11.0
+offset_right = -65.0
+offset_bottom = 22.0
+texture_normal = SubResource("AtlasTexture_o8f3d")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton16" unique_id=1922230597 instance=ExtResource("64_hftu6")]
+position = Vector2(4, 0)
+emitting = false
+
+[node name="TextureButton2" type="TextureButton" parent="Background/Kruos/StateButtons/Alfheim/Houses" unique_id=530216530]
+layout_mode = 0
+offset_left = -85.0
+offset_top = -30.0
+offset_right = -79.0
+offset_bottom = -22.0
+texture_normal = SubResource("AtlasTexture_neb3f")
+
+[node name="CPUParticles2D2" parent="Background/Kruos/StateButtons/Alfheim/Houses/TextureButton2" unique_id=46002212 instance=ExtResource("64_hftu6")]
+position = Vector2(2, 1)
+emitting = false
 
 [node name="Settings" type="TextureButton" parent="Background/Kruos/StateButtons" unique_id=919067385]
 layout_mode = 0
@@ -2142,12 +2424,103 @@ position = Vector2(0, -7803)
 position = Vector2(160, -1000)
 texture = ExtResource("54_jp1cr")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull" unique_id=963091532]
+[node name="Smoke" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull" unique_id=230007315]
+position = Vector2(78, 1162)
+amount = 1000
+lifetime = 6.0
+visibility_rect = Rect2(-25, -100, 50, 200)
+process_material = SubResource("ParticleProcessMaterial_3fwns")
+
+[node name="Eruption" type="Node2D" parent="Background/Vulcan/VulcanFull" unique_id=644132525]
 visible = false
+script = ExtResource("67_002lo")
+
+[node name="LavaLeft" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=963091532]
+z_index = 1
 position = Vector2(79, 1160)
-amount = 64
-lifetime = 2.0
+amount = 1000
+texture = ExtResource("20_k6pjq")
+lifetime = 3.0
+visibility_rect = Rect2(0, -200, 5, 200)
 process_material = SubResource("ParticleProcessMaterial_eyjtd")
+
+[node name="LavaRight" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=1903229869]
+z_index = 1
+position = Vector2(79, 1160)
+amount = 1000
+texture = ExtResource("20_k6pjq")
+lifetime = 3.0
+visibility_rect = Rect2(0, -200, 5, 200)
+process_material = SubResource("ParticleProcessMaterial_koscc")
+
+[node name="Ash" type="CPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=159374476]
+z_index = 2
+position = Vector2(-160, 1071)
+emitting = false
+amount = 200
+texture = ExtResource("20_k6pjq")
+lifetime = 3.0
+preprocess = 1.0
+emission_shape = 4
+emission_points = PackedVector2Array(0, 0, 20, 0, 40, 0, 60, 0, 80, 0, 100, 0, 120, 0, 140, 0, 160, 0, 180, 0, 200, 0, 220, 0, 240, 0, 260, 0, 280, 0, 300, 0, 320, 0)
+emission_colors = PackedColorArray()
+direction = Vector2(0, 1)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+scale_amount_min = 0.2
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_koscc")
+color_initial_ramp = SubResource("Gradient_txunx")
+
+[node name="Clouds" type="CPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=311935732]
+position = Vector2(-205, 1159)
+amount = 48
+texture = ExtResource("10_tkivi")
+lifetime = 0.9
+preprocess = 1.0
+speed_scale = 0.2
+emission_shape = 4
+emission_points = PackedVector2Array(0, -12, 0, -6, 0, 0, 0, 6)
+emission_colors = PackedColorArray()
+direction = Vector2(1, -0.4)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+angular_velocity_min = -80.0
+angular_velocity_max = -80.0
+tangential_accel_min = 500.0
+tangential_accel_max = 500.0
+angle_min = 29.6
+angle_max = 36.2
+color_initial_ramp = SubResource("Gradient_vo624")
+
+[node name="Clouds2" type="CPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=1262389136]
+position = Vector2(166, 1143)
+amount = 48
+texture = ExtResource("10_tkivi")
+lifetime = 0.9
+preprocess = 1.0
+speed_scale = 0.2
+emission_shape = 4
+emission_points = PackedVector2Array(0, -12, 0, -6, 0, 0, 0, 6)
+emission_colors = PackedColorArray()
+direction = Vector2(-1, -0.4)
+spread = 0.0
+gravity = Vector2(0, 600)
+initial_velocity_min = 500.0
+initial_velocity_max = 500.0
+angular_velocity_min = 50.0
+angular_velocity_max = 89.4
+radial_accel_min = 100.0
+radial_accel_max = 100.0
+tangential_accel_min = -100.0
+tangential_accel_max = -100.0
+angle_min = -35.0
+angle_max = -35.0
+color_initial_ramp = SubResource("Gradient_vo624")
 
 [node name="StateButtons" type="Control" parent="Background/Vulcan" unique_id=2128330179]
 layout_mode = 3
@@ -2163,6 +2536,7 @@ offset_top = -646.0
 offset_right = 181.0
 offset_bottom = -582.0
 texture_normal = ExtResource("14_vwkex")
+script = ExtResource("67_vo624")
 
 [node name="BottomFire" type="AnimatedSprite2D" parent="Background/Vulcan/StateButtons/Embark" unique_id=1761985108]
 position = Vector2(17, 31)
@@ -2229,6 +2603,35 @@ offset_top = -576.0
 offset_right = 234.0
 offset_bottom = -536.0
 texture_normal = ExtResource("69_uknij")
+
+[node name="Bunker" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=1160662174]
+layout_mode = 0
+offset_left = 223.0
+offset_top = -612.0
+offset_right = 241.0
+offset_bottom = -594.0
+texture_normal = ExtResource("73_koscc")
+
+[node name="Pulse" type="ColorRect" parent="Background/Vulcan/StateButtons/Bunker" unique_id=1361984195]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_xsgnt")
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+color = Color(0.9882353, 1, 0.54509807, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/Vulcan/StateButtons/Bunker/Pulse" unique_id=1036988460]
+libraries/ = SubResource("AnimationLibrary_c8plj")
+autoplay = &"pulse"
+
+[node name="VolcanoTop" type="Sprite2D" parent="Background/Vulcan" unique_id=1353818167]
+z_index = 1
+position = Vector2(238, 161)
+texture = ExtResource("73_vo624")
 
 [node name="MainCamera" type="Camera2D" parent="." unique_id=1001885984]
 process_mode = 1
@@ -2326,60 +2729,24 @@ theme = ExtResource("67_dnytk")
 texture_normal = ExtResource("43_vis7q")
 script = ExtResource("45_b3h7h")
 
-[node name="KruosPopup" type="Control" parent="MainCamera" unique_id=364358873]
-z_index = 10
-layout_mode = 3
-anchors_preset = 0
+[node name="Ending" parent="MainCamera" unique_id=29167128 instance=ExtResource("94_xsgnt")]
+visible = false
+position = Vector2(-160, -90)
+
+[node name="PlanetName" type="RichTextLabel" parent="MainCamera" unique_id=81472623]
+modulate = Color(1, 1, 1, 0)
 offset_left = -160.0
-offset_top = -90.0
-offset_right = -120.0
-offset_bottom = -50.0
+offset_top = -44.0
+offset_right = 160.0
+offset_bottom = 29.0
+mouse_filter = 2
 theme = ExtResource("67_dnytk")
-script = ExtResource("74_busxs")
-
-[node name="BG" parent="MainCamera/KruosPopup" unique_id=735144602 instance=ExtResource("75_q0qpd")]
-layout_mode = 0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MainCamera/KruosPopup" unique_id=2091995466]
-layout_mode = 0
-offset_top = 53.0
-offset_right = 320.0
-offset_bottom = 93.0
-alignment = 1
-
-[node name="MarginContainer2" type="MarginContainer" parent="MainCamera/KruosPopup/HBoxContainer" unique_id=810585696]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="NinePatchRect" type="NinePatchRect" parent="MainCamera/KruosPopup/HBoxContainer/MarginContainer2" unique_id=1207989598]
-layout_mode = 2
-texture = ExtResource("76_7osjk")
-patch_margin_left = 5
-patch_margin_top = 5
-patch_margin_right = 5
-patch_margin_bottom = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="MainCamera/KruosPopup/HBoxContainer/MarginContainer2" unique_id=1462153995]
-layout_mode = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 5
-
-[node name="Label" type="Label" parent="MainCamera/KruosPopup/HBoxContainer/MarginContainer2/MarginContainer" unique_id=1178440500]
-custom_minimum_size = Vector2(220, 0)
-layout_mode = 2
-text = "before we begin..."
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 72
+bbcode_enabled = true
+text = "[wave]DYRT"
 horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Next" type="Button" parent="MainCamera/KruosPopup" unique_id=1973259753]
-layout_mode = 0
-offset_left = 129.0
-offset_top = 125.0
-offset_right = 191.0
-offset_bottom = 143.0
-text = "next >>"
 
 [node name="Popups" type="Node2D" parent="." unique_id=752283461]
 process_mode = 1
@@ -2472,13 +2839,19 @@ offset_top = -791.0
 offset_right = 369.0
 offset_bottom = -791.0
 
+[node name="Repairs" parent="Popups" unique_id=1815971923 instance=ExtResource("103_4c3x1")]
+offset_left = -330.0
+offset_top = -555.0
+offset_right = -330.0
+offset_bottom = -555.0
+
 [node name="Debug" type="VBoxContainer" parent="." unique_id=1546442865]
 process_mode = 1
 visible = false
-offset_left = 208.0
-offset_top = 3.0
-offset_right = 317.0
-offset_bottom = 107.0
+offset_left = 136.0
+offset_top = 39.0
+offset_right = 245.0
+offset_bottom = 143.0
 
 [node name="LoadDay" type="Button" parent="Debug" unique_id=56677641]
 visible = false
@@ -2492,8 +2865,8 @@ day = 21
 layout_mode = 2
 text = "add minerals"
 script = ExtResource("10_3js4x")
-amount = 1000
-mineral = 5
+amount = 100000
+mineral = 15
 
 [node name="AddMinerals2" type="Button" parent="Debug" unique_id=1929533142]
 visible = false
@@ -2519,7 +2892,8 @@ script = ExtResource("34_cop0e")
 music = Dictionary[int, AudioStreamMP3]({
 0: ExtResource("44_0vo7o"),
 1: ExtResource("44_qq6fy"),
-2: ExtResource("88_skscp")
+2: ExtResource("88_skscp"),
+3: ExtResource("119_wfv2r")
 })
 background_eq = SubResource("AudioEffectEQ_qq6fy")
 non_background_states = Array[int]([0, 1, 5])

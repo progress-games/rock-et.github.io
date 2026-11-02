@@ -9,3 +9,6 @@ func shoot() -> void:
 	var b = create_bullet()
 	b.rotate_around = self
 	shot.emit(b)
+	b.ready.connect(func (): b.sprite_2d.scale *= 2, CONNECT_ONE_SHOT)
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.FLAILER)

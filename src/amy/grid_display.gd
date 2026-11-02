@@ -15,6 +15,7 @@ signal tile_selected(tile: DroneTile)
 
 signal entered_tile(tile: DroneTile)
 signal exited_tile(tile: DroneTile)
+signal grid_updated
 
 func _ready() -> void:
 	setup_shape()
@@ -73,6 +74,8 @@ func display_tiles() -> void:
 	tiles[4].map(func (t): if hide_bottom: t.hide())
 	
 	columns = 5 - int(hide_left) - int(hide_right)
+	
+	grid_updated.emit()
 
 func setup_shape() -> void:
 	var shape = DroneManager.drone_shape.current_shape

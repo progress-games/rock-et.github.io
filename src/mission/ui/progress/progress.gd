@@ -56,6 +56,9 @@ func update_mineral() -> void:
 		next.self_modulate = Color.TRANSPARENT
 
 func update_distance(d: float) -> void:
+	if d > GameManager.planet_distance:
+		return
+	
 	var current_progress = (d / GameManager.planet_distance) - mineral_progress[next_mineral - 1]
 	
 	update_progress(current_progress / target_progress)

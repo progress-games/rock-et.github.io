@@ -45,7 +45,7 @@ enum SOUND_EFFECT_TYPE {
 	DIG,
 	LASER,
 	
-	GUNNER_SHOT,
+	GUNNER,
 	
 	FINISHED_SCAVENGE,
 	SCAVENGING,
@@ -54,7 +54,29 @@ enum SOUND_EFFECT_TYPE {
 	MULTIPLE_DEPOSIT,
 	BIRD,
 	SPLASH,
-	BITE
+	BITE,
+	ERUPTION,
+	RUMBLE,
+	BEEPING,
+	
+	SHOTGUNNER,
+	LAUNCHER,
+	PRICKER,
+	SPRAYER,
+	SNIPER,
+	FLAMETHROWER,
+	FLAILER,
+	LASER_SHOT,
+	HEATSEEKER,
+	EXPEDITE,
+	
+	CAN_HOVER,
+	CAN_EAT,
+	BUNKER_DOOR,
+	
+	RELOADING,
+	BURN,
+	FREEZE
 }
 
 @export_range(0, 5) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.

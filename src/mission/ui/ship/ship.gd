@@ -5,6 +5,14 @@ const FLY_UP_DUR := 1.5
 const FLY_UP_DELAY := 0
 const HP_BAR_WIDTH := 38
 
+const ASTEROID_DAMAGE := {
+	Enums.Asteroid.CHROMIUM: .6,
+	Enums.Asteroid.BERYL: 2.,
+	Enums.Asteroid.BAUXITE: 6.,
+	Enums.Asteroid.AMAZONITE: 16.,
+	Enums.Asteroid.BIOTITE: 28.
+}
+
 const ASTEROID_FALL_DUR = .6
 
 const CLICK_BOX = preload("uid://by200eutp0c4c")
@@ -19,11 +27,17 @@ when this is hit by a rock, take damage.
 @onready var mission: Node2D = $".."
 @onready var bullet_spawner: BulletSpawner = $"../BulletSpawner"
 
+@onready var bottom_fire: AnimatedSprite2D = $Ship/BottomFire
+@onready var top_fire: AnimatedSprite2D = $Ship/TopFire
+
+
 var hp: float
 var max_hp: float
 
 # asteroids can only be frozen once
 var frozen_asteroids: Dictionary[int, bool]
+
+var hit_shader: Array[Array]
 
 signal broken
 
@@ -40,7 +54,13 @@ func _ready() -> void:
 	
 	hp = StatManager.get_stat("ship_health").value
 	max_hp = hp
+	ship.texture = load("res://repairs/ships/" + \
+		str(StatManager.get_stat("ship_health").level - 1) + ".png")
 	fly_up()
+	
+	ship.material.set_shader_parameter("hits", [])
+	bottom_fire.visible = StatManager.get_stat("ship_health").level < 5
+	top_fire.visible = StatManager.get_stat("ship_health").level < 8
 
 func fly_up() -> void:
 	show()
@@ -53,15 +73,34 @@ func _on_area_entered(area: Area2D) -> void:
 	if area.has_meta("asteroid"):
 		asteroid_hit(area)
 
+func _process(delta: float) -> void:
+	if hit_shader.size() == 0:
+		return
+	
+	hit_shader.map(func (x): x[2] += delta * 2.)
+	hit_shader = hit_shader.filter(func (x): return x[2] <= 1.)
+	ship.material.set_shader_parameter("hits", hit_shader)
+
 func asteroid_hit(asteroid: Asteroid) -> void:
 	if !apply_bounce_effects(asteroid):
 		return
 	
 	spawn_falling_asteroid(asteroid)
 	
-	hp -= 1 * (1 - StatManager.get_stat("ship_armour").value) * (asteroid.level + 1)
+	hp -= 1 * (1 - StatManager.get_stat("ship_armour").value) * \
+		pow(asteroid.level + 1, 1.5) * \
+		ASTEROID_DAMAGE[asteroid.asteroid_type]
 	remaining_hp.size.x = (hp / max_hp) * HP_BAR_WIDTH
-		
+	
+	var o = (ship.global_position - asteroid.global_position + Vector2(32, 32)) / 64
+	
+	hit_shader.append(
+		[
+			1. - o.x,
+			1. - o.y,
+			.5
+		]
+	)
 	if hp <= 0:
 		broken.emit()
 
@@ -156,6 +195,7 @@ func spawn_falling_asteroid(asteroid: Asteroid) -> void:
 	var y = create_tween()
 	y.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	y.tween_property(new, "position:y", new.position.y + 150, ASTEROID_FALL_DUR)
+	y.finished.connect(new.queue_free)
 	
 	add_child(new)
 	new.global_position = asteroid.global_position

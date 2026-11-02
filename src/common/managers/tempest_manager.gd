@@ -5,6 +5,37 @@ enum TempestType {
 	HAILSTORM
 }
 
+"""
+DRONE AREAS:
+
+each one has size
+spawn frequency?
+
+
+Rampage:
+fire rate increase
+damage increase
+passive ammo regen
+decrease accuracy
+
+Precision:
+homing
+pierce
+accuracy
+damage increase
+fire rate decrease
+
+Chaos:
+double shot
+explosion
+bullet size
+bounces
+freeze effects
+lightning
+
+
+"""
+
 enum Operation {
 	ADD,
 	MULT

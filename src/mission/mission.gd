@@ -19,6 +19,8 @@ var distance: float = 0
 var progress: float = 0
 var fuel_amount: float = 0
 
+const CLICK_BOX = preload("uid://by200eutp0c4c")
+
 const CLICK_BOOST := 5 # px moved in 1s after click
 const TIME_AFTER_CLICKS := 2
 const CORUNDUM_EFFECT := 2
@@ -44,6 +46,7 @@ const MULTIHIT_REFINED = preload("uid://ci7cdc5j3dopv")
 }
 @onready var potions: HBoxContainer = $Potions
 @onready var progress_bar: Control = $Progress
+@onready var active_drones: Node2D = $ActiveDrones
 
 @onready var ship: Area2D = $Ship
 
@@ -145,6 +148,8 @@ func new_planet() -> void:
 	spawners.mineral.collect_all()
 	spawners.asteroid.clean_up()
 	GameManager.hide_inventory.emit()
+	if is_instance_valid(active_drones):
+		active_drones.new_planet()
 	
 	spawners.asteroid.cleaned_up.connect(queue_free)
 
@@ -161,6 +166,7 @@ func mission_ended() -> void:
 			spawners.powerup.clean_up()
 		Enums.Planet.VULCAN:
 			GameManager.update_drone_damage.emit($ActiveDrones.drones)
+			active_drones.mission_ended()
 	
 	GameManager.pause.emit()
 	GameManager.pause_locked = true
@@ -291,20 +297,36 @@ func asteroid_hit(asteroid: Asteroid, hit_data: HitData) -> void:
 	
 	asteroid.hit(damage)
 	
+	if randf() < hit_data.tephra_chance:
+		spawners.bullets.spawn_tephra(asteroid)
+	
+	if randf() < hit_data.explosion_chance:
+		create_explosion(asteroid)
+	
 	if asteroid.hits <= 0:
 		if randf() < StatManager.get_stat("shard_chance").value:
 			spawners.bullets.spawn_shards(asteroid)
-		if randf() < hit_data.tephra_chance:
-			spawners.bullets.spawn_tephra(asteroid)
 		if randf() < hit_data.life_steal_chance:
 			GameManager.add_ship_hp(StatManager.get_stat("dp_life_steal").value)
-		
+	
 	_chain_lightning(
 		asteroid,
 		StatManager.get_stat("lightning_chance").value * hit_data.lightning_chance_multiplier + \
-		DrinksManager.get_stat(DrinkModifier.ModifyingStat.LIGHTNING_CHANCE) + hit_data.lightning_chance_increase,
-		StatManager.get_stat("lightning_damage").value * StatManager.get_stat("hit_strength").value
+		DrinksManager.get_stat(DrinkModifier.ModifyingStat.LIGHTNING_CHANCE) + \
+		hit_data.lightning_chance_increase,
+		StatManager.get_stat("lightning_damage").value * StatManager.get_stat("hit_strength").value +
+		hit_data.lightning_damage_increase
 	)
+
+func create_explosion(a: Asteroid) -> void:
+	var new = CLICK_BOX.instantiate()
+	new.click_effect = ClickEffectManager.ClickType.EXPLOSION
+	add_child.call_deferred(new)
+	new.global_position = a.global_position
+	new.lighten_borders = false
+	
+	new.damage_override = 20.
+	new.size_override = 3.
 
 func spawn_particles(particle_type: ParticleManager.ParticleType, pos: Vector2) -> GPUParticles2D:
 	var new_particles = ParticleManager.get_particles(particle_type)
@@ -333,7 +355,7 @@ func _chain_lightning(asteroid: Asteroid, chance: float, dmg: float, hit: Array[
 		var lightning_chain = LIGHTNING_SCENE.instantiate()
 		lightning_chain.from = asteroid.position
 		lightning_chain.to = closest.position
-		lightning_chain.duration = 1.5
+		lightning_chain.duration = 1.
 		$Effects/Lightning.add_child(lightning_chain)
 		
 		if len(hit) + 1 < StatManager.get_stat("lightning_length").value:

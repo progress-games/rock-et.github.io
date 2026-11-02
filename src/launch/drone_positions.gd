@@ -26,7 +26,13 @@ func _ready() -> void:
 	positions.entered_tile.connect(hover)
 	positions.exited_tile.connect(off_hover)
 	
+	positions.resized.connect(realign_drones.call_deferred.call_deferred.call_deferred.call_deferred)
+	
 	DroneManager.drone_removed.connect(unequip_drone)
+
+func realign_drones() -> void:
+	for tile in equipped.keys():
+		equipped[tile].global_position = tile.global_position + DRAGGING_OFFSET
 
 func unequip_drone() -> void:
 	for tile in equipped.keys():
@@ -91,7 +97,7 @@ func start_drag(drone: DisplayedDrone) -> void:
 func end_drag() -> void:
 	if currently_dragging == null: 
 		return
-	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_UP)
 	if hovering == null:
 		currently_dragging.end_drag()
 		drone_grid.end_drag(currently_dragging.drone_stats)

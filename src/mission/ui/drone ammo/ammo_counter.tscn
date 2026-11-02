@@ -11,6 +11,7 @@ offset_left = -77.0
 offset_top = -86.0
 offset_right = 154.0
 offset_bottom = -66.0
+mouse_filter = 2
 theme = ExtResource("1_yd26w")
 alignment = 2
 script = ExtResource("1_0twk0")
@@ -24,6 +25,7 @@ vertical_alignment = 1
 [node name="AmmoRow" type="VBoxContainer" parent="." unique_id=1302984337]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 1
 alignment = 1
 script = ExtResource("2_0twk0")
@@ -31,34 +33,40 @@ script = ExtResource("2_0twk0")
 [node name="Row1" type="TextureRect" parent="AmmoRow" unique_id=752619855]
 layout_mode = 2
 size_flags_horizontal = 8
+mouse_filter = 2
 texture = ExtResource("3_yd26w")
 stretch_mode = 1
 
 [node name="Row2" type="TextureRect" parent="AmmoRow" unique_id=303501617]
 layout_mode = 2
 size_flags_horizontal = 12
+mouse_filter = 2
 texture = ExtResource("3_yd26w")
 stretch_mode = 1
 
 [node name="Row3" type="TextureRect" parent="AmmoRow" unique_id=1544959015]
 layout_mode = 2
 size_flags_horizontal = 12
+mouse_filter = 2
 texture = ExtResource("3_yd26w")
 stretch_mode = 1
 
 [node name="Row4" type="TextureRect" parent="AmmoRow" unique_id=1038308321]
 layout_mode = 2
 size_flags_horizontal = 12
+mouse_filter = 2
 texture = ExtResource("3_yd26w")
 stretch_mode = 1
 
 [node name="Row5" type="TextureRect" parent="AmmoRow" unique_id=1634116863]
 layout_mode = 2
 size_flags_horizontal = 12
+mouse_filter = 2
 texture = ExtResource("3_yd26w")
 stretch_mode = 1
 
 [node name="Drone" type="TextureRect" parent="." unique_id=1678492277]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("4_7yglx")
 stretch_mode = 3

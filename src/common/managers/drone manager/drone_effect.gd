@@ -25,8 +25,8 @@ func get_description(next_level: bool = false) -> String:
 		("[color=#1ebc73ff]" + str(val) + "[/color]") if next_level else str(val))
 	
 	if effect == DroneEnums.DroneEffect.HITBAR_MULT:
-		return d + " (" + \
-			str(get_stat().value * StatManager.get_portion_power("orange", "damage")) + ")"
+		return d + " (+" + \
+			str(snappedf(get_stat().value * StatManager.get_portion_power("orange", "damage") + 1, 0.1)) + ")"
 	
 	return d
 

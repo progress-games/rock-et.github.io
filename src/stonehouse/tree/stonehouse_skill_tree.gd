@@ -13,6 +13,9 @@ const DOTTED_LINE = preload("uid://dy8s3ox168yks")
 @onready var dependent_gradient: Gradient = $Locked.gradient
 @onready var dependent_texture: Texture2D = $Locked.texture
 
+@onready var explosion: StonehouseNode = $Tree/Explosion
+@onready var lightning: StonehouseNode = $Tree/Lightning
+
 # all lines that require this node to be unlocked to be deleted
 var temporary_lines: Dictionary[StonehouseNode, Array]
 
@@ -23,15 +26,56 @@ func _ready() -> void:
 	setup_nodes()
 	root.visible = true
 	
-	#draw_all_lines()
+	set_depth.call_deferred()
+	
+	explosion.node_unlocked.connect(disable_node.bind(lightning), CONNECT_ONE_SHOT)
+	lightning.node_unlocked.connect(disable_node.bind(explosion), CONNECT_ONE_SHOT)
+	
+	SaveManager.loaded_save.connect(load_nodes)
+
+func disable_node(n: StonehouseNode) -> void:
+	n.disable()
 
 func setup_nodes() -> void:
 	var nodes = tree.get_children()
 	
 	for node in nodes:
-		node.pressed.connect(func (): node_selected.emit(node))
+		node.pressed.connect(node_selected.emit.bind(node))
 		node.node_unlocked.connect(draw_dependencies.bind(node))
 		node.visible = false
+
+func set_depth() -> void:
+	var depth = 0
+	root.depth = depth
+	var next_nodes = get_next_nodes([root])
+	var a = 1
+	
+	while next_nodes.size() != 0:
+		for node in next_nodes: 
+			node.depth = depth
+			node.id = a
+			a += 1
+		
+		depth += 1
+		next_nodes = get_next_nodes(next_nodes)
+
+func load_nodes() -> void:
+	var m = []
+	for node in tree.get_children():
+		if node.id in SaveManager.save.spire_nodes:
+			node.unlock()
+			m.append(node)
+	
+	var t = Timer.new()
+	t.timeout.connect(m.map.bind(func (x): x.modulate = Color.WHITE))
+	t.one_shot = true
+	add_child(t)
+	t.start(2)
+	
+	node_selected.emit(root)
+
+func get_next_nodes(a: Array[StonehouseNode]) -> Array[StonehouseNode]:
+	return a.reduce(func (acc, x): return acc + x.next_nodes, [] as Array[StonehouseNode])
 
 func draw_straight_line(from: Vector2, to: Vector2) -> Tween:
 	var line = Line2D.new()
@@ -77,9 +121,10 @@ func draw_dependencies(upgraded_node: StonehouseNode) -> void:
 		t.finished.connect(func (): 
 			node.show()
 			node.modulate = Color.WHITE
-			
+			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.POP)
 			var a = create_tween()
 			a.tween_property(node, "modulate:a", 0.3, 0.4)
+			a.finished.connect(func (): if node.unlocked: node.modulate = Color.WHITE)
 			
 			create_dependent_lines(node))
 		

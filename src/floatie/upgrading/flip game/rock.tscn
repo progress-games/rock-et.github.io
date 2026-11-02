@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://x81d2j8xeqw7" path="res://floatie/upgrading/flip game/rock.gd" id="3_4euxe"]
 [ext_resource type="Texture2D" uid="uid://c33y3klj231rk" path="res://mission/drones/assets/body/gunner.png" id="4_wynck"]
 [ext_resource type="PackedScene" uid="uid://c14m8gq6taly3" path="res://floatie/scavenging/reward.tscn" id="5_cns3j"]
+[ext_resource type="Texture2D" uid="uid://daxtc7gvchfns" path="res://floatie/scavenging/cobweb.png" id="6_4euxe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cns3j"]
 shader = ExtResource("1_f7cvd")
@@ -41,3 +42,14 @@ stretch_mode = 3
 [node name="Reward" parent="Drone" unique_id=1185732819 instance=ExtResource("5_cns3j")]
 show_behind_parent = true
 position = Vector2(12, 11)
+
+[node name="cobweb" type="TextureRect" parent="." unique_id=372325664]
+modulate = Color(1, 1, 1, 0.38431373)
+show_behind_parent = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 18.0
+offset_bottom = 16.0
+texture = ExtResource("6_4euxe")
+stretch_mode = 3

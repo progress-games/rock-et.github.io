@@ -77,6 +77,12 @@ var crit_chance: float
 var lightning_chance: float = 0.
 var freeze_chance: float = 0.
 
+var ammo_regen := 0.
+var explosion_chance := 0.
+var bullet_size := 1.
+
+var regen_timer := 0.
+
 var damage_dealt: float = 0.
 
 @warning_ignore("unused_signal")
@@ -93,6 +99,12 @@ func _ready() -> void:
 	shot_point.position = SHOT_POINTS.get(drone_type)
 
 func _process(delta: float) -> void:
+	if ammo_regen > 0:
+		regen_timer += delta
+		if regen_timer > 1:
+			current_ammo = min(current_ammo + ammo_regen, ammo_capacity)
+			regen_timer = 0.
+	
 	if current_ammo > 0:
 		reload_timer = max(0, reload_timer - delta * fire_rate)
 		reload_progress.size.y = (1 - reload_timer) * PROGRESS_BAR_SIZE
@@ -150,7 +162,7 @@ func try_to_shoot() -> void:
 		double.timeout.connect(try_to_shoot)
 		double.one_shot = true
 		add_child(double)
-		double.start(0.5)
+		double.start(0.1)
 
 func increase_dealt(a: float) -> void:
 	damage_dealt += a
@@ -162,18 +174,27 @@ func create_bullet() -> Bullet:
 	new_bullet.speed = bullet_speed
 	new_bullet.speed += randf_range(-bullet_speed_variance, bullet_speed_variance)
 	new_bullet.bullet_bounces = bullet_bounces
+	new_bullet.scale *= bullet_size
 	
 	new_bullet.hit_data.damage_mult = damage
 	new_bullet.hit_data.bauxite_chance = bauxite_chance
 	new_bullet.hit_data.crit_chance = crit_chance
 	new_bullet.hit_data.lightning_chance_increase = lightning_chance
+	new_bullet.hit_data.lightning_damage_increase = 20.
+	new_bullet.hit_data.explosion_chance = explosion_chance
 	
 	new_bullet.dealt_damage.connect(increase_dealt)
 	
-	if randf() < freeze_chance:
-		new_bullet.hit_data.freeze_dur = FREEZE_DUR
+	new_bullet.hit_data.freeze_dur = FREEZE_DUR if randf() < freeze_chance else 0.
 	
 	current_angle = get_angle()
+	#
+	#print_debug(new_bullet.hit_data.damage_mult)
+	#print_debug(new_bullet.hit_data.damage_mult)
+	#print_debug(new_bullet.hit_data.bauxite_chance)
+	#print_debug(new_bullet.hit_data.crit_chance)
+	#print_debug(new_bullet.hit_data.lightning_chance_increase)
+	#print_debug(new_bullet.hit_data.explosion_chance)
 	
 	return new_bullet
 

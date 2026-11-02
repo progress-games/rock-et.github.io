@@ -25,6 +25,7 @@ func enable_state(c: Control) -> void:
 
 func update_state(s: Enums.State) -> void:
 	states.values().map(disable_state)
+	show()
 	
 	if s == Enums.State.HOME:
 		enable_state(states[State.INTERACTIVE])

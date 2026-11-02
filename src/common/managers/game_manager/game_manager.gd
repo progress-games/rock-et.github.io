@@ -1,5 +1,6 @@
 extends Node2D
 
+const INITIAL_ERUPTION := 0.61
 const KRUOS_CLICK_TIMER := 9999.
 const INITIAL_STATE := Enums.State.OPENING
 const BASE_SPAWN := {
@@ -13,8 +14,6 @@ const FEEDBACK_LINK := "https://docs.google.com/forms/d/e/1FAIpQLScl1DjxDgbC69Zy
 var player: Player
 var location: Vector2
 var state: Enums.State
-
-@export var blizzard_chance: float = 0.16
 
 @export_group("Mission")
 @export var asteroid_spawns: Array[AsteroidData]
@@ -129,7 +128,7 @@ signal day_changed(day: int)
 signal get_managed_state(state: Enums.State)
 signal planet_changed(planet: Enums.Planet)
 signal read_state_dialogue(state: Enums.State)
-signal blizzard_started()
+signal erupted()
 signal state_revealed(state: Enums.State)
 
 signal endless_started()
@@ -143,6 +142,10 @@ signal collect_mineral(mineral: Mineral, position: Vector2)
 
 # when needing to change music but not yet planet
 signal music_changed(planet: Enums.Planet)
+
+signal game_ended()
+
+signal exit_game()
 
 # pause/play
 signal pause()
@@ -163,6 +166,8 @@ var trackpad_mode: bool = true
 var current_click_boost: float = 0
 
 var state_data: Dictionary[Enums.State, Dictionary]
+
+var eruption_progress := INITIAL_ERUPTION
 
 func _ready() -> void:
 	player = Player.new()
@@ -185,13 +190,14 @@ func read_tutorial(t: Enums.Tutorial) -> void:
 
 func on_day_change(d: int) -> void:
 	day = d
-	if planet == Enums.Planet.KRUOS && \
-	GameManager.player.has_discovered_mineral(Enums.Mineral.AMAZONITE) && \
-	randf() <= blizzard_chance:
-		active_blizzard = true
-		blizzard_started.emit()
-	else:
-		active_blizzard = false
+	
+	if eruption_progress == INITIAL_ERUPTION && GameManager.player.minerals[Enums.Mineral.AMAZONITE] < 5:
+		return
+	
+	eruption_progress += .4
+	if eruption_progress > 1.:
+		erupted.emit()
+		eruption_progress = 0.
 
 func add_ship_hp(amount: float) -> void:
 	added_ship_hp.emit(amount)

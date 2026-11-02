@@ -95,8 +95,9 @@ func upgrade() -> void:
 	if next_level: next_level.upgrade()
 	
 	cost = round(cost)
-	display_cost = Math.format_number_short(round(cost))
 	upgraded.emit()
+	display_cost = Math.format_number_short(round(cost))
+	if is_max(): display_cost = "MAX"
 
 func update_display(suffix: bool = true) -> String:
 	if !suffix:

@@ -23,9 +23,10 @@ const UPGRADE_SPRITES = {
 	"daily_scavenges": preload("uid://xmwidcut830e")
 }
 
-@onready var next_upgrade_button: TextureButton = $Upgrades/MarginContainer/MarginContainer2/HBoxContainer/TextureButton7
+@onready var next_upgrade_button: TextureButton = $Upgrades/Tabs/NextUpgradeButton
 
-@onready var upgrade_tab: HBoxContainer = $Upgrades/MarginContainer/MarginContainer2/HBoxContainer
+@onready var upgrade_tab: HBoxContainer = $Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer
+
 @onready var upgrades_vbox: VBoxContainer = $Upgrades
 
 @onready var price: TextureRect = $Price
@@ -108,6 +109,7 @@ func setup_next_upgrade_button() -> void:
 	next_upgrade_button.pressed.connect(select_unknown_stat)
 
 func update_stat_display(stat_name: String) -> void:
+	if stat_name == "floatie_level": return
 	stat_display_hover.text = StatManager.get_stat(stat_name).display_value +\
 		"[color=#4d9be6ff] [img color=#4d9be6ff]res://common/ui/upgrades/upgrade_arrow.png[/img] " + \
 		StatManager.get_stat(stat_name).next_level.display_value

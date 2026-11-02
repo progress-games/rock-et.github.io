@@ -1,7 +1,7 @@
 extends TextureRect
 class_name SpeechBubble
 
-const CHAR_SECS = 0.04
+const CHAR_SECS = 0.03
 const OPTION_DELAY = .5
 
 @export var text_lines: Array[Dialogue]
@@ -13,6 +13,7 @@ const OPTION_DELAY = .5
 @onready var skip: TextureButton = $Skip
 @onready var skip_progress: ColorRect = $Skip/Skip
 
+
 const SKIP_DUR = 0.5
 const CHOICE := preload("res://common/ui/dialogue/speech_choice.tscn")
 const FLIPPED := preload("res://common/ui/dialogue/speech_bubble_flipped.png")
@@ -22,8 +23,7 @@ var skipping: float = 0
 var current_line: Dialogue
 var current_idx: int = -1
 var ellipses: DialogueOption
-
-var dialogue_timers: Array[Timer]
+var talking_tween: Tween
 
 func _ready() -> void:
 	skip.mouse_entered.connect(func (): 
@@ -93,10 +93,12 @@ func next_line(line: Dialogue = null) -> void:
 	
 	$Label.text = ""
 	
-	var t = create_tween()
-	t.tween_property($Label, "text", current_line.text, current_line.text.length() * CHAR_SECS)
+	if talking_tween: talking_tween.kill()
+	
+	talking_tween = create_tween()
+	talking_tween.tween_property($Label, "text", current_line.text, current_line.text.length() * CHAR_SECS)
 	SpeakingManager.start_talking(person)
-	t.finished.connect(
+	talking_tween.finished.connect(
 		func ():
 			SpeakingManager.stop_talking()
 			
@@ -114,8 +116,8 @@ func next_line(line: Dialogue = null) -> void:
 		choice.queue_free()
 
 func _input(event):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and current_line.options.size() == 0:
-		next_line()
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		talking_tween.set_speed_scale(3.)
 	
 func reset_dialogue() -> void:
 	current_idx = -1

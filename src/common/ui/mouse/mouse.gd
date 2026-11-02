@@ -7,7 +7,8 @@ var sprites := {
 	"drag": preload("res://common/ui/mouse/drag.png"),
 	"hover_drag": preload("res://common/ui/mouse/hover_drag.png"),
 	"shovel": preload("res://common/ui/mouse/shovel.png"),
-	"pickaxe": preload("res://common/ui/mouse/pickaxe.png")
+	"pickaxe": preload("res://common/ui/mouse/pickaxe.png"),
+	"hammer": preload("res://common/ui/mouse/hammer.png")
 }
 
 @onready var hit_box: HitBox = $HitBox
@@ -28,7 +29,7 @@ func _process(_dt: float) -> void:
 	global_position = get_global_mouse_position()
 
 func set_state(new_state: Enums.MouseState) -> void:
-	if GameManager.state == Enums.State.MISSION and new_state != Enums.MouseState.MISSION:
+	if GameManager.state == Enums.State.MISSION and new_state != Enums.MouseState.MISSION && !get_tree().paused:
 		return
 	
 	prev_state = state
@@ -63,3 +64,5 @@ func set_state(new_state: Enums.MouseState) -> void:
 			sprite.texture = sprites.shovel
 		Enums.MouseState.PICKAXE:
 			sprite.texture = sprites.pickaxe
+		Enums.MouseState.HAMMER:
+			sprite.texture = sprites.hammer

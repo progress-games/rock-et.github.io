@@ -1,6 +1,5 @@
 extends Node2D
 
-	
 		#if d != 1: SaveManager.store_save("day"+str(d)))
 	
 	#GameManager.read_state_dialogue.connect(func (_s):
@@ -56,8 +55,9 @@ const WHITE_OUTLINE := preload("res://common/shaders/white_outline.gdshader")
 @onready var amy: TextureButton = $Background/Vulcan/StateButtons/Amy
 @onready var settings_vulcan: TextureButton = $Background/Vulcan/StateButtons/Settings
 
-# intro to kruos for galaxy demo
-@onready var kruos_popup: Control = $MainCamera/KruosPopup
+@onready var eruption: Node2D = $Background/Vulcan/VulcanFull/Eruption
+@onready var bunker: TextureButton = $Background/Vulcan/StateButtons/Bunker
+
 
 var scenes := {
 	"mission": preload("res://mission/mission.tscn")
@@ -76,6 +76,8 @@ var next_merchant_date := -1
 
 var active_state: ManagedState
 
+var menu = load("uid://dbsbkq57s1vks")
+
 func _ready() -> void:
 	if skip_opening:
 		opening.load_save = loading_save
@@ -88,26 +90,27 @@ func _ready() -> void:
 	SaveManager.request_next_merchant_day.connect(func (): 
 		SaveManager.save.next_merchant_day = next_merchant_date)
 	SaveManager.loaded_save.connect(_setup_managed_states)
+	
+	GameManager.exit_game.connect(
+		func ():
+			var new = menu.instantiate()
+			new.ready.connect(queue_free)
+			get_parent().add_child(new)
+	)
 
 func activate_demo_mode() -> void:
 	if !demo_mode: return
 	
-	kruos_popup.hide()
-	
-	if GameManager.planet == Enums.Planet.DYRT:
-		embark.disabled = true
-		settings.disabled = true
-		alfheim.disabled = true
-		return
+	#if GameManager.planet == Enums.Planet.DYRT:
+		#embark.disabled = true
+		#settings.disabled = true
+		#return
 	
 	if GameManager.planet == Enums.Planet.KRUOS:
 		embark_vulcan.disabled = true
 		floatie.disabled = true
 		amy.disabled = true
 		settings_vulcan.disabled = true
-		
-		if galaxy_demo:
-			kruos_popup.show()
 
 func _state_changed(new_state: Enums.State) -> void:
 	close_active_popup()
@@ -229,7 +232,7 @@ func _custom_show_state(managed_state: ManagedState, day: int) -> bool:
 		Enums.State.ALFHEIM:
 			return StatManager.get_stat("unlocked_powerups").level > 1
 		Enums.State.BUNKER:
-			return GameManager.active_blizzard
+			return get_node(managed_state.state_button).visible
 	
 	return true
 
@@ -275,7 +278,7 @@ func _input(event: InputEvent) -> void:
 		elif GameManager.state == Enums.State.HOME:
 			GameManager.state_changed.emit(Enums.State.SETTINGS)
 			_update_managed_state(managed_states[7])
-		elif GameManager.state != Enums.State.EXCHANGE:
+		elif not GameManager.state in [Enums.State.EXCHANGE, Enums.State.FLOATIE]:
 			GameManager.state_changed.emit(Enums.State.HOME)
 
 func _update_managed_state(managed_state: ManagedState) -> void:
@@ -353,7 +356,6 @@ func _setup_managed_states() -> void:
 		state_button.mouse_exited.connect(func ():
 			state_button.material.set_shader_parameter("width", 0)
 			GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT))
-	
 	
 	_day_changed_managed_states(GameManager.day)
 	setup_connections()

@@ -6,7 +6,7 @@ const BASE_UPGRADE := 30
 # tier 1 unlocking is 1x the base price
 const TIER_UNLOCK_SCALE := [
 	1.,
-	1.1,
+	1.2,
 	1.2
 ]
 # tier 1 unlocking is 1.4x base price
@@ -16,11 +16,39 @@ const TIER_UPGRADE_SCALE := [
 	1.2
 ]
 
-const UNLOCK_ADD: int = 30
-const UNLOCK_SCALE: float = 1.8
+const UNLOCK_PRICES := [
+	5,
+	60,
+	225,
+	720,
+	2205,
+	3164,
+	3821,
+	4263,
+	4449,
+	4883,
+	5402,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+	10000,
+]
+
+const UNLOCK_ADD: int = 15
+const UNLOCK_SCALE: float = 3.
 
 const UPGRADE_ADD: int = 15
-const UPGRADE_SCALE: float = 1.2
+const UPGRADE_SCALE: float = 1.1
 
 @onready var positions: GridContainer = $HBoxContainer/Positions/MarginContainer3/Positions
 @onready var title: Label = $Details/Title/MarginContainer2/Title
@@ -48,7 +76,6 @@ func _ready() -> void:
 	unlock.mouse_exited.connect(func (): off_hover(unlock))
 	
 	unlock.pressed.connect(unlock_tile)
-	positions.select_tile(positions.tiles[2][2])
 	
 	StatManager.stat_upgraded.connect(
 		func (s):
@@ -56,9 +83,8 @@ func _ready() -> void:
 				scale_upgrade_price()
 	)
 	
-	DroneManager.drone_shape.unlocked_tile.connect(func (x, y): 
-		if x == 2 && y == 2: return
-		scale_unlock_price())
+	DroneManager.drone_shape.unlocked_tile.connect(scale_unlock_price)
+	
 
 func get_tile_price(tile: DroneTile) -> int:
 	var tier = DroneManager.drone_shape.get_effect_tier(tile.drone_effect.effect)
@@ -106,8 +132,11 @@ func unlock_tile() -> void:
 	DroneManager.drone_shape.unlock_tile(selected_tile.x, selected_tile.y)
 	update_details(selected_tile)
 
-func scale_unlock_price() -> void:
-	current_unlock = int(ceil((current_unlock + UNLOCK_ADD) * UNLOCK_SCALE))
+func scale_unlock_price(x: int, y: int) -> void:
+	var e = DroneManager.drone_shape.get_effect(x, y)
+	if e.effect == DroneEnums.DroneEffect.NOTHING:
+		return
+	current_unlock = UNLOCK_PRICES[UNLOCK_PRICES.find(current_unlock) + 1]
 	price.text = str(get_tile_price(selected_tile))
 
 func scale_upgrade_price() -> void:

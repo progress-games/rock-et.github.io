@@ -19,7 +19,8 @@ enum State {
 	BUNKER,
 	FLOATIE,
 	AMY,
-	SPIRE
+	SPIRE,
+	REPAIRS
 }
 
 enum Tutorial {
@@ -49,7 +50,8 @@ enum MouseState {
 	DRAG,
 	HOVER_DRAG,
 	SHOVEL,
-	PICKAXE
+	PICKAXE,
+	HAMMER
 }
 
 enum Mineral {

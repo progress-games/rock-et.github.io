@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="2_lssiv"]
 [ext_resource type="Texture2D" uid="uid://mwnfro77f0um" path="res://common/ui/settings/quit.png" id="3_7bhor"]
 [ext_resource type="PackedScene" uid="uid://ca4iwt3ldntnp" path="res://common/ui/settings/settings_screen.tscn" id="4_7gouj"]
+[ext_resource type="Texture2D" uid="uid://fo3p7kykbycr" path="res://common/ui/mouse/default.png" id="6_7bhor"]
 
 [node name="PauseMenu" type="Control" unique_id=1957938574]
 process_mode = 3
@@ -68,3 +69,6 @@ layout_mode = 1
 offset_left = 320.0
 offset_right = 320.0
 show_close_tab = false
+
+[node name="Mouse" type="Sprite2D" parent="." unique_id=1628719284]
+texture = ExtResource("6_7bhor")

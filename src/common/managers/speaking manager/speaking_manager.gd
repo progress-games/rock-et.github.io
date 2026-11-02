@@ -12,7 +12,10 @@ enum Person {
 	SHIKOBA,
 	EGG,
 	ELF,
-	FLOATIE
+	FLOATIE,
+	AMY,
+	SATOSHI,
+	INDALI
 }
 
 @export var dialogue: Array[AudioStream]

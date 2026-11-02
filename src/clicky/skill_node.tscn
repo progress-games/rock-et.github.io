@@ -51,7 +51,7 @@ grow_vertical = 2
 theme_override_colors/default_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 theme_override_constants/line_separation = 1
 theme_override_fonts/normal_font = ExtResource("2_083u8")
-theme_override_font_sizes/normal_font_size = 6
+theme_override_font_sizes/normal_font_size = 8
 bbcode_enabled = true
 text = "nah"
 fit_content = true
@@ -133,7 +133,7 @@ alignment = 1
 [node name="Label" type="Label" parent="Price/HBoxContainer" unique_id=1805444232]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_083u8")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "1"
 
 [node name="TextureRect" type="TextureRect" parent="Price/HBoxContainer" unique_id=1220984278]

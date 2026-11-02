@@ -110,7 +110,7 @@ cost = 95.99999999999972
 mineral = 3
 display_format = 3
 value = 1.0
-tooltip = "portion"
+tooltip = "blue portion width"
 display_name = "portion"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -225,7 +225,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 script = ExtResource("2_77c0s")
 cost = 4.999999999999985
 mineral = 12
-value = 19.99999999999994
+value = 39.99999999999988
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_866wa"]
@@ -239,7 +239,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 script = ExtResource("2_77c0s")
 cost = 4.999999999999985
 mineral = 12
-value = 0.0999999999999997
+value = 0.999999999999997
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_2utdv"]
@@ -267,7 +267,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 script = ExtResource("2_77c0s")
 cost = 4.999999999999985
 mineral = 12
-value = 2.999999999999991
+value = 1.999999999999994
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_gulck"]
@@ -301,7 +301,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 script = ExtResource("2_77c0s")
 cost = 4.999999999999985
 mineral = 12
-value = 0.14999999999999955
+value = 0.04999999999999985
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_0ijkx"]
@@ -348,7 +348,7 @@ mineral = 6
 display_format = 9
 decimal_places = 0
 value = 14.999999999999956
-tooltip = "spawns a VALUEpx explosion"
+tooltip = "spawns a VALUE explosion"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_ouymf"]
@@ -356,6 +356,11 @@ script = ExtResource("2_77c0s")
 cost = 19.99999999999994
 mineral = 11
 max_level = 5
+metadata/_custom_type_script = "uid://begkniqok6iy0"
+
+[sub_resource type="Resource" id="Resource_qkbcv"]
+script = ExtResource("2_77c0s")
+max_level = 2
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_qohvk"]
@@ -408,7 +413,7 @@ cost = 139.99999999999957
 mineral = 3
 display_format = 3
 value = 1.0
-tooltip = "portion"
+tooltip = "blue portion width"
 display_name = "portion"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -612,7 +617,7 @@ cost = 76.99999999999977
 mineral = 3
 display_format = 3
 value = 1.0
-tooltip = "portion"
+tooltip = "orange portion width"
 display_name = "portion"
 level = 2
 metadata/_custom_type_script = "uid://begkniqok6iy0"
@@ -652,6 +657,7 @@ cost = 79.99999999999976
 mineral = 11
 display_format = 4
 value = 0.999999999999997
+max_level = 5
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_4bpwk"]
@@ -661,6 +667,7 @@ mineral = 11
 display_format = 4
 decimal_places = 0
 value = 7.999999999999976
+max_level = 23
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_xd5o2"]
@@ -707,7 +714,7 @@ cost = 11.999999999999964
 mineral = 3
 display_format = 3
 value = 1.0
-tooltip = "portion"
+tooltip = "red portion width"
 display_name = "portion"
 level = 2
 metadata/_custom_type_script = "uid://begkniqok6iy0"
@@ -758,6 +765,7 @@ cost = 49.99999999999985
 mineral = 11
 display_format = 12
 value = 1.999999999999994
+max_level = 4
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_0fy0u"]
@@ -766,7 +774,7 @@ cost = 14.999999999999956
 mineral = 11
 display_format = 3
 tooltip = "luckier = better drones"
-max_level = 20
+max_level = 21
 display_name = "luck"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -809,8 +817,10 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_6fefn"]
 script = ExtResource("2_77c0s")
-cost = 15.999999999999952
+cost = 4.999999999999985
+mineral = 15
 value = 7.999999999999976
+max_level = 10
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_11k7q"]
@@ -889,7 +899,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_xoir5"]
 script = ExtResource("2_77c0s")
-value = 19.99999999999994
+value = 9.99999999999997
 level = 2
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -966,6 +976,7 @@ export_stats = Dictionary[String, ExtResource("2_77c0s")]({
 "exchange duration": SubResource("Resource_c1lii"),
 "explosion powerup": SubResource("Resource_dcc5d"),
 "floatie level": SubResource("Resource_ouymf"),
+"floatie max": SubResource("Resource_qkbcv"),
 "freeze chance": SubResource("Resource_qohvk"),
 "freeze duration": SubResource("Resource_dneg4"),
 "fuel boost": SubResource("Resource_xqgue"),

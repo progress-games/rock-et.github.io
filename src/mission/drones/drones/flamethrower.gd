@@ -16,3 +16,5 @@ func shoot() -> void:
 				a.taken_burn_damage.connect(increase_dealt)
 				hit_asteroids.set(a.get_instance_id(), true)
 	)
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.FLAMETHROWER)

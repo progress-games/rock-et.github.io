@@ -226,17 +226,6 @@ text = "the gold market, duh. even i know that"
 options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_t30nd")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_nvwgw"]
-script = ExtResource("36_ml7rn")
-player = "ok"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_4gbat"]
-script = ExtResource("35_7vfwm")
-text = "watch the graph, exchange when it peaks!"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_nvwgw")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_k21bb"]
 script = ExtResource("35_7vfwm")
 text = "i dunno. im just a kid "
@@ -259,72 +248,9 @@ text = "any more questions?"
 options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_7w1rp"), SubResource("Resource_vl8yf")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_id5wa"]
-script = ExtResource("36_ml7rn")
-player = "bye"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_lkblo"]
-script = ExtResource("35_7vfwm")
-text = "geology"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_xdhn6"]
-script = ExtResource("36_ml7rn")
-player = "favourite class?"
-response = SubResource("Resource_lkblo")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_my7lc"]
-script = ExtResource("35_7vfwm")
-text = "brown"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_tj056"]
-script = ExtResource("36_ml7rn")
-player = "favourite colour?"
-response = SubResource("Resource_my7lc")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_xl1sk"]
-script = ExtResource("35_7vfwm")
-text = "ok bye"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_218w2"]
-script = ExtResource("36_ml7rn")
-player = "are you sure you should be eating dirt?"
-response = SubResource("Resource_xl1sk")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_8w7ln"]
-script = ExtResource("35_7vfwm")
-text = "either nuggets or dirt"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_218w2")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_nvpoe"]
-script = ExtResource("36_ml7rn")
-player = "favourite food?"
-response = SubResource("Resource_8w7ln")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_6fecu"]
-script = ExtResource("35_7vfwm")
-text = "yeah?"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_xdhn6"), SubResource("Resource_tj056"), SubResource("Resource_nvpoe")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_v32t4"]
-script = ExtResource("36_ml7rn")
-player = "wait wait, before you go..."
-response = SubResource("Resource_6fecu")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
 [sub_resource type="Resource" id="Resource_m0rlq"]
 script = ExtResource("35_7vfwm")
 text = "ok bye"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_id5wa"), SubResource("Resource_v32t4")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_d3a6h"]
@@ -609,7 +535,7 @@ offset_left = 73.0
 offset_top = 40.0
 offset_right = 303.0
 offset_bottom = 104.0
-text_lines = Array[ExtResource("35_7vfwm")]([SubResource("Resource_y4akp"), SubResource("Resource_nkcgb"), SubResource("Resource_gfevr"), SubResource("Resource_tx3h6"), SubResource("Resource_n5ahk"), SubResource("Resource_pxapn"), SubResource("Resource_dcump"), SubResource("Resource_4gbat"), SubResource("Resource_cx81f"), SubResource("Resource_m0rlq")])
+text_lines = Array[ExtResource("35_7vfwm")]([SubResource("Resource_y4akp"), SubResource("Resource_nkcgb"), SubResource("Resource_gfevr"), SubResource("Resource_tx3h6"), SubResource("Resource_n5ahk"), SubResource("Resource_pxapn"), SubResource("Resource_dcump"), SubResource("Resource_cx81f"), SubResource("Resource_m0rlq")])
 flipped = true
 
 [node name="SpeechBubbleTopaz" parent="." unique_id=88160895 instance=ExtResource("34_o86jl")]
@@ -946,8 +872,8 @@ texture = ExtResource("31_se2yf")
 [node name="Tutorial" type="Control" parent="." unique_id=59880541]
 process_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 322.0
+offset_bottom = 181.0
 script = ExtResource("39_3qieh")
 
 [node name="BG2" parent="Tutorial" unique_id=735144602 instance=ExtResource("1_otnmq")]

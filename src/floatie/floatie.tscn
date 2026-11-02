@@ -118,6 +118,18 @@ shader_parameter/backgroundColour = Color(0.38431373, 0.33333334, 0.39607844, 1)
 shader_parameter/waveColour = Color(0.11764706, 0.7372549, 0.4509804, 1)
 shader_parameter/lineColour = Color(0.13725491, 0.5647059, 0.3882353, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fb5wr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pkqdj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3pru5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_egpnu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r3rce"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ixqqo"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_on1d7"]
 shader = ExtResource("6_ygqrk")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -349,21 +361,75 @@ script = ExtResource("36_a03yu")
 player = "i'll try"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
-[sub_resource type="Resource" id="Resource_37x1s"]
-script = ExtResource("35_qq5hs")
-text = "blip beep boop"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_iwi8b"]
 script = ExtResource("36_a03yu")
 player = "how many is enough?"
-response = SubResource("Resource_37x1s")
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_ybgdf"]
 script = ExtResource("35_qq5hs")
 text = "make - brrp - sure you have enough drones to launch..."
 options = Array[ExtResource("36_a03yu")]([SubResource("Resource_loqn8"), SubResource("Resource_iwi8b")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_37x1s"]
+script = ExtResource("35_qq5hs")
+text = "blip beep boop -"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_vjjq4"]
+script = ExtResource("36_a03yu")
+player = "nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_8122c"]
+script = ExtResource("35_qq5hs")
+text = "you have mastered the art of - zip - scavenging!"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_vjjq4")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_p8ad0"]
+script = ExtResource("36_a03yu")
+player = "dunno"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_30w2l"]
+script = ExtResource("35_qq5hs")
+text = "but - brp -what will you do with your extra chromium?"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_p8ad0")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_tvf3t"]
+script = ExtResource("36_a03yu")
+player = "expedite?"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_0rbbw"]
+script = ExtResource("35_qq5hs")
+text = "don't worry, you can use it to expedite the merging drones!"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_tvf3t")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_1y8et"]
+script = ExtResource("36_a03yu")
+player = "oh nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_1me46"]
+script = ExtResource("35_qq5hs")
+text = "blip - affirmative! once per day, you can pay to make the current merge finish instantly!"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_1y8et")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_l1yhm"]
+script = ExtResource("36_a03yu")
+player = "nice, thanks floatie!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_xg0uw"]
+script = ExtResource("35_qq5hs")
+text = "click the green progress bar while merging to - beep - expedite!"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_l1yhm")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_b28bf"]
@@ -379,7 +445,15 @@ script = ExtResource("41_fb5wr")
 speech_bubble = NodePath("../SpeechBubbleMerge")
 show_nodes = Array[NodePath]([NodePath("../Tabs")])
 listening_state = 16
-state_amount = 2
+state_amount = 3
+metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+
+[sub_resource type="Resource" id="Resource_3n041"]
+script = ExtResource("41_fb5wr")
+speech_bubble = NodePath("../SpeechBubbleExpedite")
+show_requirement = 1
+stat_name = "floatie_max_level"
+stat_level = 2
 metadata/_custom_type_script = "uid://b7stbnudt8tpk"
 
 [node name="Floatie" type="Control" unique_id=2015910272]
@@ -417,6 +491,7 @@ offset_right = 320.0
 offset_bottom = 32.0
 
 [node name="Upgrading" type="Control" parent="." unique_id=1041237333]
+visible = false
 anchors_preset = 0
 offset_left = 159.0
 offset_top = 59.0
@@ -641,6 +716,7 @@ text = "22"
 horizontal_alignment = 1
 
 [node name="Start" type="TextureButton" parent="Upgrading/StartUpgrade" unique_id=847216863]
+visible = false
 material = SubResource("ShaderMaterial_drd74")
 layout_mode = 0
 offset_left = -67.0
@@ -650,8 +726,13 @@ offset_bottom = 113.0
 texture_normal = ExtResource("13_w3b5x")
 texture_disabled = ExtResource("15_34dn0")
 
-[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade" unique_id=369838461]
+[node name="Progress" type="Control" parent="Upgrading/StartUpgrade" unique_id=1242935087]
 visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade/Progress" unique_id=369838461]
 layout_mode = 0
 offset_left = 109.0
 offset_top = 85.0
@@ -660,7 +741,7 @@ offset_bottom = 252.84071
 rotation = 1.5707964
 theme_override_styles/panel = SubResource("StyleBoxFlat_34dn0")
 
-[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade/Progress" unique_id=1409109905]
+[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade/Progress/Progress" unique_id=1409109905]
 show_behind_parent = true
 material = SubResource("ShaderMaterial_qq5hs")
 layout_mode = 0
@@ -669,32 +750,33 @@ offset_right = 21.164917
 offset_bottom = 166.54575
 theme_override_styles/panel = SubResource("StyleBoxFlat_34dn0")
 
-[node name="Button" type="Button" parent="Upgrading" unique_id=48808347]
+[node name="Label" type="RichTextLabel" parent="Upgrading/StartUpgrade/Progress" unique_id=1026203945]
 visible = false
 layout_mode = 0
-offset_left = -134.0
-offset_top = 38.0
-offset_right = -45.0
-offset_bottom = 78.0
-text = "progress merge"
+offset_left = -56.0
+offset_top = 86.0
+offset_right = 108.0
+offset_bottom = 107.0
+mouse_filter = 2
+bbcode_enabled = true
+text = "expedite for 5k [img]res://common/minerals/chromium.png[/img]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Button2" type="Button" parent="Upgrading" unique_id=935651471]
+[node name="Button" type="Button" parent="Upgrading/StartUpgrade/Progress" unique_id=854468396]
 visible = false
 layout_mode = 0
-offset_left = 64.0
-offset_top = 44.0
-offset_right = 153.0
-offset_bottom = 84.0
-text = "add drone"
-
-[node name="Button3" type="Button" parent="Upgrading" unique_id=1184764084]
-visible = false
-layout_mode = 0
-offset_left = 63.0
-offset_top = -12.0
-offset_right = 152.0
-offset_bottom = 28.0
-text = "add shotgunner"
+offset_left = -58.0
+offset_top = 86.0
+offset_right = 108.0
+offset_bottom = 108.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fb5wr")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pkqdj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3pru5")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_egpnu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_r3rce")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ixqqo")
 
 [node name="Tabs" type="Control" parent="." unique_id=684120465]
 anchors_preset = 0
@@ -722,6 +804,7 @@ offset_bottom = 16.0
 texture_normal = ExtResource("18_8cgtd")
 
 [node name="Scavenging" type="Control" parent="." unique_id=2035665394]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -742,14 +825,18 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Scavenging/Upgrades/Upgrades" unique_id=854340103]
+[node name="Tabs" type="HBoxContainer" parent="Scavenging/Upgrades/Upgrades" unique_id=1544993544]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Scavenging/Upgrades/Upgrades/Tabs" unique_id=854340103]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
-theme_override_constants/margin_bottom = 20
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Scavenging/Upgrades/Upgrades/MarginContainer" unique_id=2144242487]
+[node name="NinePatchRect" type="NinePatchRect" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer" unique_id=2144242487]
 layout_mode = 2
 texture = ExtResource("24_v0ve3")
 patch_margin_left = 4
@@ -757,7 +844,7 @@ patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
 
-[node name="MarginContainer2" type="MarginContainer" parent="Scavenging/Upgrades/Upgrades/MarginContainer" unique_id=2030078189]
+[node name="MarginContainer2" type="MarginContainer" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer" unique_id=2030078189]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 6
@@ -765,43 +852,46 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2" unique_id=236146883]
+[node name="HBoxContainer" type="HBoxContainer" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2" unique_id=236146883]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TextureButton" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=218947881]
+[node name="TextureButton" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=218947881]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton2" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1848475367]
+[node name="TextureButton2" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1848475367]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton3" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1940443588]
+[node name="TextureButton3" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1940443588]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton4" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=2044292847]
+[node name="TextureButton4" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=2044292847]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton5" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=788284653]
+[node name="TextureButton5" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=788284653]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton6" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1783770257]
+[node name="TextureButton6" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1783770257]
 layout_mode = 2
 texture_normal = ExtResource("25_yya2y")
 
-[node name="TextureButton7" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/MarginContainer/MarginContainer2/HBoxContainer" unique_id=1772630055]
+[node name="NextUpgradeButton" type="TextureButton" parent="Scavenging/Upgrades/Upgrades/Tabs" unique_id=1772630055]
 material = SubResource("ShaderMaterial_ixqqo")
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 texture_normal = ExtResource("37_ixqqo")
 
 [node name="MarginContainer2" type="MarginContainer" parent="Scavenging/Upgrades/Upgrades" unique_id=924258652]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
+theme_override_constants/margin_top = 20
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Scavenging/Upgrades/Upgrades/MarginContainer2" unique_id=1278913096]
 layout_mode = 2
@@ -1013,7 +1103,7 @@ layout_mode = 0
 layout_mode = 0
 offset_right = 319.0
 offset_bottom = 180.0
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Title" type="MarginContainer" parent="Scavenging/RockBreaking/FlipGame" unique_id=1241335607]
@@ -1142,19 +1232,28 @@ flipped = true
 person = 8
 
 [node name="SpeechBubbleMerge" parent="." unique_id=366315583 instance=ExtResource("34_e2sav")]
-visible = false
 layout_mode = 0
 offset_left = 68.0
 offset_top = 29.0
 offset_right = 298.0
 offset_bottom = 93.0
-text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_d1inm"), SubResource("Resource_fdagb"), SubResource("Resource_4frpu"), SubResource("Resource_bfb2n"), SubResource("Resource_6pot2"), SubResource("Resource_ybgdf")])
+text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_d1inm"), SubResource("Resource_fdagb"), SubResource("Resource_4frpu"), SubResource("Resource_bfb2n"), SubResource("Resource_6pot2"), SubResource("Resource_ybgdf"), SubResource("Resource_37x1s")])
+flipped = true
+person = 8
+
+[node name="SpeechBubbleExpedite" parent="." unique_id=2081709231 instance=ExtResource("34_e2sav")]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 29.0
+offset_right = 296.0
+offset_bottom = 93.0
+text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_8122c"), SubResource("Resource_30w2l"), SubResource("Resource_0rbbw"), SubResource("Resource_1me46"), SubResource("Resource_xg0uw")])
 flipped = true
 person = 8
 
 [node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("40_6uvwj")]
 position = Vector2(166, 64)
-details = Array[ExtResource("41_fb5wr")]([SubResource("Resource_b28bf"), SubResource("Resource_wb0rp")])
+details = Array[ExtResource("41_fb5wr")]([SubResource("Resource_b28bf"), SubResource("Resource_wb0rp"), SubResource("Resource_3n041")])
 state = 16
 
 [node name="MergingTutorial" type="Control" parent="." unique_id=555504150]

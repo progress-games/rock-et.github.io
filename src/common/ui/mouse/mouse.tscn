@@ -54,6 +54,7 @@ offset_bottom = 6.0
 rotation = 4.71239
 scale = Vector2(2, 2)
 pivot_offset = Vector2(6, 6)
+mouse_filter = 2
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1868877245]
 texture = ExtResource("5_ybf5k")

@@ -38,6 +38,8 @@ func _ready() -> void:
 	
 	DroneManager.drone_shape.unlocked_tile.connect(redirect(tile_unlocked))
 	DroneManager.drone_added.connect(redirect(drone_added))
+	DroneManager.scavenged.connect(redirect(scavenged))
+	DroneManager.expedited.connect(redirect(expedited))
 	
 	GameManager.player.mineral_discovered.connect(redirect(update_discovered_minerals))
 	GameManager.player.item_upgraded.connect(redirect(item_upgraded))
@@ -49,10 +51,30 @@ func _ready() -> void:
 	StatManager.stat_upgraded.connect(redirect(stat_upgraded))
 	StatManager.wheel_upgraded.connect(redirect(wheel_upgraded))
 	
+	HotspotManager.unlocked_hotspot.connect(redirect(unlocked_hotspot))
+	HotspotManager.bought_can.connect(redirect(bought_can))
+	
+	BounceEffectManager.node_unlocked.connect(redirect(spire_node_unlocked))
+	
 	var autosave_timer = Timer.new()
 	autosave_timer.timeout.connect(store_save)
 	add_child(autosave_timer)
 	autosave_timer.start(AUTOSAVE_FREQUENCY)
+
+func expedited() -> void:
+	save.expedited_today = true
+
+func spire_node_unlocked(id: int) -> void:
+	save.spire_nodes.append(id)
+
+func scavenged() -> void:
+	save.scavenged_today = true
+
+func unlocked_hotspot(h: HotspotManager.HotspotType) -> void:
+	save.unlocked_cans.set(h, [])
+
+func bought_can(h: HotspotManager.HotspotType, row: int, column: int) -> void:
+	save.unlocked_cans[h].append([row, column])
 
 func merge_started(drones: Array, duration: int) -> void:
 	save.merging_drone_types = drones.map(func (d: DroneStats): return d.drone_type)
@@ -64,7 +86,7 @@ func drone_added() -> void:
 	save.drone_levels = DroneManager.owned_drones.map(func (x): return x.level)
 
 func tile_unlocked(_x, _y) -> void:
-	save.drone_shape = DroneManager.drone_shape.current_shape
+	pass
 
 func wheel_upgraded(idx: int) -> void:
 	save.wheel_upgrades.append(idx)
@@ -79,16 +101,19 @@ func is_loading() -> bool:
 	return loading_save
 
 func redirect(f: Callable) -> Callable:
-	return func (a=null,b=null): 
+	return func (a=null,b=null, c=null): 
 		if !SaveManager.is_loading(): 
 			match f.get_argument_count():
 				0: f.call()
 				1: f.call(a)
 				2: f.call(a, b)
+				3: f.call(a, b, c)
 
 func day_changed(day: int) -> void:
 	save.day = day
 	save.merging_days_left -= 1
+	save.scavenged_today = false
+	save.expedited_today = false
 
 func planet_changed(planet: Enums.Planet) -> void:
 	save.planet = planet
@@ -154,6 +179,8 @@ func store_save(save_name: String = "save") -> void:
 	save.nodes = {}
 	get_unlocked_nodes.emit(save.nodes)
 	save.planet = GameManager.planet
+	save.drone_shape = DroneManager.drone_shape.current_shape
+	save.eruption_progress = GameManager.eruption_progress
 	ResourceSaver.save(save, "user://" + save_name + ".tres")
 
 func load_save(save_name: String = "save") -> void:
@@ -167,6 +194,9 @@ func load_save(save_name: String = "save") -> void:
 	GameManager.day_changed.emit(save.day)
 	GameManager.planet_changed.emit(save.planet)
 	save.tutorial_progress.map(GameManager.read_tutorial)
+	GameManager.eruption_progress = save.eruption_progress
+	if save.eruption_progress == 0.:
+		GameManager.erupted.emit()
 	
 	StatManager._set_base_stats()
 	for stat_name in save.stat_levels.keys():
@@ -207,6 +237,8 @@ func load_save(save_name: String = "save") -> void:
 			DroneManager.upgrade_drone(drone)
 		
 		DroneManager.add_drone(drone)
+	
+	DroneManager.drone_shape.load_shape(save.drone_shape)
 	
 	loaded_save.emit()
 	loading_save = false

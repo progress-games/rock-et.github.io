@@ -40,14 +40,6 @@ const ASTEROID_SPEED := 500
 @onready var chill_mode: TextureButton = $ChillMode
 @onready var zen_mode: TextureButton = $ZenMode
 
-@onready var continue_save: Control = $Continue
-@onready var continue_outline: ColorRect = $Continue/Outline
-@onready var day: Label = $Continue/SaveInfo/Calendar/Day
-@onready var planet: TextureRect = $Continue/SaveInfo/Planet
-@onready var continue_button: NinePatchRect = $Continue/Continue
-@onready var endless_save: TextureRect = $Continue/SaveInfo/EndlessSave
-@onready var save_info: HBoxContainer = $Continue/SaveInfo
-
 var bg_speed := 160
 var first_hit := false
 var alt: int = -1
@@ -73,51 +65,16 @@ func _ready() -> void:
 	
 	GameManager.pause_locked = true
 	
-	continue_save.hide()
-	if SaveManager.save_exists(): 
-		show_continue_details()
-	
 	GameManager.state_changed.emit(Enums.State.OPENING)
 	
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENGINE)
 	after(0.86, func (): if !falling: 
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ENGINE), false)
-
-func show_continue_details() -> void:
-	var save = SaveManager.get_save()
 	
-	if save.planet != Enums.Planet.DYRT:
-		return
-	
-	continue_save.show()
-	
-	endless_save.visible = save.endless_mode
-	day.text = str(save.day)
-	planet.texture = PLANETS.get(save.planet)
-	continue_outline.hide()
-	
-	continue_button.mouse_entered.connect(func ():
-		save_info.material.set_shader_parameter("width", 1)
-		GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
-		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
-		continue_outline.show()
-	)
-	
-	continue_button.mouse_exited.connect(func ():
-		save_info.material.set_shader_parameter("width", 0)
-		GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
-		continue_outline.hide()
-	)
-	
-	continue_button.gui_input.connect(
-		func (e):
-			if e is InputEventMouseButton and e.is_pressed() and e.button_index == MOUSE_BUTTON_LEFT:
-				SaveManager.load_save()
-				first_hit = true
-				skip_cutscene()
-				play.hide()
-				dialogue.hide()
-				continue_save.hide())
+	if load_save:
+		SaveManager.load_if_exists.call_deferred()
+	else:
+		after(3, play_cutscene)
 
 func skip_opening() -> void:
 	GameManager.pause_locked = false
@@ -253,7 +210,6 @@ func end() -> void:
 func play_cutscene() -> void:
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
 	play.visible = false
-	continue_save.hide()
 	SaveManager.new_save()
 	
 	after(1, spawn_asteroid)

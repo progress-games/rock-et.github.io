@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://nd1exx4ojrsv"]
+
+[ext_resource type="Script" uid="uid://c3fanrymvutu5" path="res://cutscenes/ending/ending.gd" id="1_lshh4"]
+[ext_resource type="Texture2D" uid="uid://bsxfi4a1wecy4" path="res://cutscenes/opening/endless_bg.png" id="2_myov6"]
+[ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="3_j8t5a"]
+[ext_resource type="Texture2D" uid="uid://ckgsbqvuoj1hi" path="res://repairs/ships/9.png" id="4_a471i"]
+[ext_resource type="Texture2D" uid="uid://dybd5cb6xgerw" path="res://home/flying_spritesheet.png" id="5_5nhwj"]
+[ext_resource type="Texture2D" uid="uid://bnhnlta6llu1" path="res://merchant/assets/ayi.png" id="6_ofruh"]
+[ext_resource type="Texture2D" uid="uid://wfybn8db5g68" path="res://shikoba/assets/big_shikoba.png" id="8_ngtq0"]
+[ext_resource type="Texture2D" uid="uid://n1kv88072w0p" path="res://amy/amy.png" id="9_ybwou"]
+[ext_resource type="Texture2D" uid="uid://cxggx7dnyg483" path="res://bunker/indali.png" id="10_523la"]
+[ext_resource type="Texture2D" uid="uid://8sl34c47flcp" path="res://floatie/assets/floatie/neither.png" id="11_qku5k"]
+[ext_resource type="Texture2D" uid="uid://byyt4l0dc0om" path="res://scientist/assets/full_sprite.png" id="12_ukj6t"]
+[ext_resource type="Texture2D" uid="uid://bl2m7pgv7mncw" path="res://clicky/clicky.png" id="13_kexi2"]
+[ext_resource type="Texture2D" uid="uid://dt8dg8r6cnmiv" path="res://egg/assets/egg.png" id="14_cdhuc"]
+[ext_resource type="Texture2D" uid="uid://c7c6mt0s2dxtt" path="res://home/state button/bleg.png" id="14_ofruh"]
+[ext_resource type="Texture2D" uid="uid://cttoe8nqlrpky" path="res://alfheim/elf.png" id="15_m7inm"]
+[ext_resource type="Texture2D" uid="uid://2m4rbof4i8y2" path="res://stonehouse/satoshi.png" id="16_41kbb"]
+[ext_resource type="Texture2D" uid="uid://byjuqq6guunw1" path="res://exchange/assets/jack/jack.png" id="17_whe2k"]
+[ext_resource type="Texture2D" uid="uid://12hb8jgxf0gi" path="res://exchange/assets/jack/jack_eyes.png" id="18_ujar0"]
+[ext_resource type="Shader" uid="uid://dj6cbclt4vbgy" path="res://common/shaders/mission_progress.gdshader" id="18_ybwou"]
+[ext_resource type="Texture2D" uid="uid://dt4fga7431j1d" path="res://cutscenes/ending/viewport.png" id="20_523la"]
+[ext_resource type="Texture2D" uid="uid://dv2uof0w1cs84" path="res://cutscenes/ending/windah.png" id="21_qku5k"]
+[ext_resource type="Texture2D" uid="uid://bs131she1jinw" path="res://resources/theme/rocket logo.png" id="22_523la"]
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="23_qku5k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5duv"]
+shader = ExtResource("3_j8t5a")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrjxw"]
+atlas = ExtResource("5_5nhwj")
+region = Rect2(0, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbhuc"]
+atlas = ExtResource("5_5nhwj")
+region = Rect2(40, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wejh8"]
+atlas = ExtResource("5_5nhwj")
+region = Rect2(80, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqron"]
+atlas = ExtResource("5_5nhwj")
+region = Rect2(120, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4eli"]
+atlas = ExtResource("5_5nhwj")
+region = Rect2(160, 0, 40, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rh6n3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrjxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbhuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wejh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqron")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4eli")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ukj6t"]
+shader = ExtResource("18_ybwou")
+shader_parameter/progress = 0.2130000101175
+
+[node name="Ending" type="Node2D" unique_id=29167128]
+script = ExtResource("1_lshh4")
+starting_bg_pos = -150
+end_bg_pos = 330
+
+[node name="BG" type="Node2D" parent="." unique_id=579764402]
+
+[node name="BG" type="Sprite2D" parent="BG" unique_id=1147116262]
+position = Vector2(160, -150)
+texture = ExtResource("2_myov6")
+
+[node name="BG2" type="Sprite2D" parent="BG" unique_id=1652202630]
+position = Vector2(160, -450)
+texture = ExtResource("2_myov6")
+flip_h = true
+flip_v = true
+
+[node name="Ship" type="Sprite2D" parent="BG" unique_id=1293717478]
+material = SubResource("ShaderMaterial_c5duv")
+position = Vector2(160, 85)
+texture = ExtResource("4_a471i")
+metadata/_edit_lock_ = true
+
+[node name="Flame" type="AnimatedSprite2D" parent="BG/Ship" unique_id=1680315187]
+show_behind_parent = true
+use_parent_material = true
+position = Vector2(4, 10)
+sprite_frames = SubResource("SpriteFrames_rh6n3")
+autoplay = "default"
+offset = Vector2(-4, 47)
+
+[node name="Characters" type="Node2D" parent="BG" unique_id=1562320440]
+position = Vector2(153.18086, 77.3525)
+scale = Vector2(0.04125, 0.04125)
+
+[node name="Characters" type="Node2D" parent="BG/Characters" unique_id=1562755359]
+
+[node name="Satoshi" type="Sprite2D" parent="BG/Characters/Characters" unique_id=783639586]
+position = Vector2(145, 53)
+texture = ExtResource("16_41kbb")
+
+[node name="Indali" type="Sprite2D" parent="BG/Characters/Characters" unique_id=86038606]
+position = Vector2(129, 78)
+texture = ExtResource("10_523la")
+
+[node name="Amy" type="Sprite2D" parent="BG/Characters/Characters" unique_id=828333819]
+position = Vector2(179, 80)
+texture = ExtResource("9_ybwou")
+
+[node name="Neither" type="Sprite2D" parent="BG/Characters/Characters" unique_id=1229069702]
+position = Vector2(208, 86)
+texture = ExtResource("11_qku5k")
+
+[node name="Egg" type="Sprite2D" parent="BG/Characters/Characters" unique_id=1029797364]
+position = Vector2(159, 113)
+texture = ExtResource("14_cdhuc")
+
+[node name="Elf" type="Sprite2D" parent="BG/Characters/Characters" unique_id=624923858]
+position = Vector2(187, 118)
+texture = ExtResource("15_m7inm")
+
+[node name="BigShikoba" type="Sprite2D" parent="BG/Characters/Characters" unique_id=459866257]
+position = Vector2(119, 126)
+texture = ExtResource("8_ngtq0")
+
+[node name="Clicky" type="Sprite2D" parent="BG/Characters/Characters" unique_id=1775617272]
+position = Vector2(168, 139)
+texture = ExtResource("13_kexi2")
+
+[node name="Bleg" type="Sprite2D" parent="BG/Characters/Characters" unique_id=1880685972]
+position = Vector2(195.00002, 134)
+scale = Vector2(0.0344, 0.0344)
+texture = ExtResource("14_ofruh")
+
+[node name="Ayi" type="Sprite2D" parent="BG/Characters/Characters" unique_id=1980640420]
+position = Vector2(223, 125.9235)
+texture = ExtResource("6_ofruh")
+
+[node name="Jack" type="Sprite2D" parent="BG/Characters/Characters" unique_id=630324526]
+position = Vector2(185, 149)
+texture = ExtResource("17_whe2k")
+
+[node name="JackEyes" type="Sprite2D" parent="BG/Characters/Characters/Jack" unique_id=559363245]
+position = Vector2(-2, 10)
+texture = ExtResource("18_ujar0")
+
+[node name="FullSprite" type="Sprite2D" parent="BG/Characters/Characters" unique_id=910873948]
+material = SubResource("ShaderMaterial_ukj6t")
+position = Vector2(131, 146)
+texture = ExtResource("12_ukj6t")
+
+[node name="Viewport" type="Sprite2D" parent="BG/Characters" unique_id=1819982723]
+position = Vector2(162, 90)
+scale = Vector2(1.0282, 1.0282)
+texture = ExtResource("20_523la")
+
+[node name="Windah" type="Sprite2D" parent="BG/Characters" unique_id=901145191]
+position = Vector2(162.00002, 90.00001)
+scale = Vector2(1.0299, 1.0299)
+texture = ExtResource("21_qku5k")
+
+[node name="RocketLogo" type="Sprite2D" parent="." unique_id=779409964]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(197, 42)
+scale = Vector2(0.06666666, 0.06666667)
+texture = ExtResource("22_523la")
+
+[node name="Credits" type="Label" parent="." unique_id=695770344]
+visible = false
+offset_left = 142.0
+offset_top = 81.0
+offset_right = 258.0
+offset_bottom = 104.0
+text = "credits go here"
+
+[node name="Button" type="Button" parent="." unique_id=1981448736]
+visible = false
+offset_left = 155.0
+offset_top = 135.0
+offset_right = 242.0
+offset_bottom = 153.0
+theme = ExtResource("23_qku5k")
+text = "quit to desktop"

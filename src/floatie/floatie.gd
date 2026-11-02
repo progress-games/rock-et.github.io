@@ -19,6 +19,7 @@ func _ready() -> void:
 	upgrading.mouse_entered.connect(func (): hover(upgrading))
 	upgrading.mouse_exited.connect(func (): off_hover(upgrading))
 	upgrading.pressed.connect(func (): set_focus(Focus.UPGRADING); pop_panel(upgrading_panel))
+	
 
 func hover(b: TextureButton) -> void:
 	GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)

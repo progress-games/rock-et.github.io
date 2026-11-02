@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 const MULTIHIT_RANGE = 27
 const GREEN := Color("239063")
@@ -13,7 +13,6 @@ const TEXT_SPEED := 0.02
 @onready var asteroid_spawner: Node2D = $"../AsteroidSpawner"
 
 @onready var hit_asteroid: Label = $Labels/HitAsteroid
-@onready var automatic_collection: Label = $Labels/AutomaticCollection
 @onready var multi_hit: Label = $Labels/MultiHit
 @onready var asteroid_ring: Label = $Labels/AsteroidRing
 @onready var asteroid_ring_arrow: TextureRect = $Labels/AsteroidRing/AsteroidRing
@@ -36,7 +35,6 @@ const TEXT_SPEED := 0.02
 @onready var clicks_left_arrow: TextureRect = $Labels/ClicksLeft
 
 @onready var thruster_labels: Array[Label] = [
-	$Labels/Thruster, 
 	$Labels/Thruster2,
 	$Labels/Thruster3
 ]
@@ -47,6 +45,8 @@ var thruster_progress := -1
 var looking_for_multi := false
 var update_hitbar_text := false
 var triggered_big_rock := false
+
+var text_tween: Tween
 
 func _ready() -> void:
 	hide()
@@ -202,10 +202,13 @@ func tween_text(label: Label) -> Tween:
 	var target = label.text
 	label.text = ""
 	
-	var t = create_tween()
-	t.tween_property(label, "text", target, TEXT_SPEED * target.length())
+	if text_tween: text_tween.kill()
 	
-	return t
+	text_tween = create_tween()
+	text_tween.set_speed_scale(1.)
+	text_tween.tween_property(label, "text", target, TEXT_SPEED * target.length())
+	
+	return text_tween
 
 func first() -> void:
 	if get_tree().paused:
@@ -218,6 +221,7 @@ func first() -> void:
 	focused.set_meta("asteroid", true)
 	focused.speed_mult = 0
 	focused.material.set_shader_parameter("width", 1)
+	focused.material.set_shader_parameter("color", Color.WHITE)
 	focused.z_index = 6
 	
 	GameManager.asteroid_hit.connect(func (_a, _h): 
@@ -233,11 +237,18 @@ func first() -> void:
 		CONNECT_ONE_SHOT
 	)
 
+func _input(event: InputEvent) -> void:
+	if !event.is_action_pressed("hit"):
+		return
+	
+	if !text_tween:
+		return
+	
+	text_tween.set_speed_scale(2.)
 
 func second() -> void:
 	hide_text(asteroid_ring)
-	tween_text(automatic_collection)
-	after(3, func(): play(); looking_for_multi = true; automatic_collection.hide())
+	after(1, func(): play(); looking_for_multi = true)
 
 func third(a: Asteroid, a2: Asteroid, a3: Asteroid) -> void:
 	pause()
@@ -246,16 +257,19 @@ func third(a: Asteroid, a2: Asteroid, a3: Asteroid) -> void:
 	a.set_meta("asteroid", true)
 	a.speed_mult = 0
 	a.material.set_shader_parameter("width", 1)
+	a.material.set_shader_parameter("color", Color.WHITE)
 	a.z_index = 6
 	
 	a2.set_meta("asteroid", true)
 	a2.speed_mult = 0
 	a2.material.set_shader_parameter("width", 1)
+	a2.material.set_shader_parameter("color", Color.WHITE)
 	a2.z_index = 6
 	
 	a3.set_meta("asteroid", true)
 	a3.speed_mult = 0
 	a3.material.set_shader_parameter("width", 1)
+	a3.material.set_shader_parameter("color", Color.WHITE)
 	a3.z_index = 6
 	
 	GameManager.asteroid_broke.connect(func (): play(); multi_hit.hide(), CONNECT_ONE_SHOT)

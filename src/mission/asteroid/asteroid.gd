@@ -64,7 +64,10 @@ signal taken_burn_damage(amount: float)
 func _ready() -> void:
 	set_meta("asteroid", true)
 	material = material.duplicate()
-	
+	var c = GameManager.mineral_data[data.drops[0]].light_colour
+	c.a = 0.7
+	material.set_shader_parameter("color", c)
+	#material.set_shader_parameter("width", 2.)
 	if !golden_asteroid:
 		_set_region()
 	else:
@@ -122,6 +125,8 @@ func set_frozen(dur: float = StatManager.get_stat("freeze_duration").value) -> v
 	
 	frozen_timer.wait_time = dur
 	frozen_timer.start()
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.FREEZE)
 
 func set_unfrozen() -> void:
 	sprite.modulate = Color.WHITE
@@ -158,6 +163,7 @@ func _process(delta: float) -> void:
 			hit(burning_damage)
 			taken_burn_damage.emit(burning_damage)
 			burning_tick_rate = BURN_TICK_RATE
+			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BURN)
 	
 	if frozen: return
 	
@@ -181,8 +187,8 @@ func hit(strength: float, use_particles: bool = true) -> void:
 		hitflash.start()
 		
 		var new_particles = ParticleManager.get_particles(ParticleManager.ParticleType.ROCK_HIT)
+		get_parent().get_parent().add_child(new_particles)
 		new_particles.global_position = global_position
-		get_tree().current_scene.add_child(new_particles)
 		new_particles.emitting = true
 	
 	hits -= (strength + 0.01) # don't ask

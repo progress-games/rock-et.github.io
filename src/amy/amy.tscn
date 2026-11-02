@@ -12,6 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://c81lxf0tfk1w" path="res://amy/unlock.png" id="9_f51vb"]
 [ext_resource type="Texture2D" uid="uid://kdip2bll74sc" path="res://amy/upgrade.png" id="10_f51vb"]
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="12_3g1db"]
+[ext_resource type="Texture2D" uid="uid://n1kv88072w0p" path="res://amy/amy.png" id="13_8btop"]
+[ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="14_senoa"]
+[ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="15_3qpb1"]
+[ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="16_rtdwm"]
+[ext_resource type="PackedScene" uid="uid://boextoi3git5n" path="res://common/ui/position_manager/dialogue_manager.tscn" id="17_asxeo"]
+[ext_resource type="Script" uid="uid://b7stbnudt8tpk" path="res://common/ui/position_manager/detail_node.gd" id="18_3d26a"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3g1db"]
 shader = ExtResource("9_dhea4")
@@ -31,6 +37,76 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
 
+[sub_resource type="Resource" id="Resource_asxeo"]
+script = ExtResource("16_rtdwm")
+player = "hi!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_3d26a"]
+script = ExtResource("15_3qpb1")
+text = "hi"
+options = Array[ExtResource("16_rtdwm")]([SubResource("Resource_asxeo")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_22h1d"]
+script = ExtResource("16_rtdwm")
+player = "thanks!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_wixp5"]
+script = ExtResource("15_3qpb1")
+text = "i like your drones"
+options = Array[ExtResource("16_rtdwm")]([SubResource("Resource_22h1d")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_kig8l"]
+script = ExtResource("15_3qpb1")
+text = "each run you choose which drones to use"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_8dm4s"]
+script = ExtResource("16_rtdwm")
+player = "yeah"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_if22t"]
+script = ExtResource("15_3qpb1")
+text = "you have 4 tiles at the moment"
+options = Array[ExtResource("16_rtdwm")]([SubResource("Resource_8dm4s")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_jlyqr"]
+script = ExtResource("15_3qpb1")
+text = "you can use bauxite to buy more tiles!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_5erh4"]
+script = ExtResource("16_rtdwm")
+player = "oh cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_4wyq7"]
+script = ExtResource("15_3qpb1")
+text = "some tiles will give the drone placed ontop a special ability"
+options = Array[ExtResource("16_rtdwm")]([SubResource("Resource_5erh4")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_hgk08"]
+script = ExtResource("15_3qpb1")
+text = "buying one of these tiles makes ALL tiles more expensive!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_o6k7f"]
+script = ExtResource("15_3qpb1")
+text = "good luck!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_ymquy"]
+script = ExtResource("18_3d26a")
+speech_bubble = NodePath("../SpeechBubble")
+show_nodes = Array[NodePath]([NodePath("../HBoxContainer"), NodePath("../Details")])
+metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+
 [node name="Amy" type="Control" unique_id=1878435160]
 layout_mode = 3
 anchors_preset = 15
@@ -47,10 +123,10 @@ metadata/_edit_lock_ = true
 
 [node name="Details" type="VBoxContainer" parent="." unique_id=1642810864]
 layout_mode = 0
-offset_left = 160.0
-offset_top = 16.0
-offset_right = 287.0
-offset_bottom = 164.0
+offset_left = 178.0
+offset_top = 26.0
+offset_right = 305.0
+offset_bottom = 174.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_constants/separation = 10
 
@@ -177,9 +253,10 @@ offset_bottom = 35.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=256409106]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 153.0
-offset_bottom = 148.0
+offset_left = 38.0
+offset_top = 8.0
+offset_right = 191.0
+offset_bottom = 151.0
 alignment = 1
 
 [node name="Positions" type="MarginContainer" parent="HBoxContainer" unique_id=1090319888]
@@ -206,3 +283,28 @@ theme_override_constants/margin_bottom = 6
 [node name="Positions" parent="HBoxContainer/Positions/MarginContainer3" unique_id=804584958 instance=ExtResource("5_3g1db")]
 layout_mode = 2
 size_flags_vertical = 4
+
+[node name="Amy" type="TextureRect" parent="." unique_id=577685549]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 94.0
+offset_right = 67.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("13_8btop")
+stretch_mode = 3
+
+[node name="SpeechBubble" parent="." unique_id=366315583 instance=ExtResource("14_senoa")]
+visible = false
+layout_mode = 0
+offset_left = 86.0
+offset_top = 17.0
+offset_right = 316.0
+offset_bottom = 81.0
+text_lines = Array[ExtResource("15_3qpb1")]([SubResource("Resource_3d26a"), SubResource("Resource_wixp5"), SubResource("Resource_kig8l"), SubResource("Resource_if22t"), SubResource("Resource_jlyqr"), SubResource("Resource_4wyq7"), SubResource("Resource_hgk08"), SubResource("Resource_o6k7f")])
+flipped = true
+person = 9
+
+[node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("17_asxeo")]
+details = Array[ExtResource("18_3d26a")]([SubResource("Resource_ymquy")])
+state = 17

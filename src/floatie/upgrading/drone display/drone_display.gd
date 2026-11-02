@@ -44,8 +44,10 @@ func get_merging_amount(drone: DroneStats) -> int:
 
 func arrange_drones() -> void:
 	grid_container.get_children().map(func (x): x.queue_free())
+	var d = DroneManager.get_unique_drones()
+	d.sort_custom(func (a, b): return a.drone_type > b.drone_type)
 	
-	for drone in DroneManager.get_unique_drones():
+	for drone in d:
 		if DroneManager.get_quantity(drone) - get_merging_amount(drone) <= 0: 
 			continue
 		var new = DISPLAYED_DRONE.instantiate() as DisplayedDrone

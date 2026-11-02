@@ -274,10 +274,10 @@ position = Vector2(-22, -132)
 
 [node name="Launch" type="TextureButton" parent="LogicManager" unique_id=1934841489]
 material = SubResource("ShaderMaterial_cgop6")
-offset_left = 18.0
-offset_top = 118.0
-offset_right = 176.0
-offset_bottom = 168.0
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 168.0
+offset_bottom = 170.0
 theme = ExtResource("35_oyoha")
 texture_normal = ExtResource("2_g5s16")
 texture_pressed = ExtResource("15_44m22")
@@ -740,8 +740,8 @@ layout_mode = 3
 anchors_preset = 0
 offset_left = -69.0
 offset_top = -4.0
-offset_right = -29.0
-offset_bottom = 36.0
+offset_right = -69.0
+offset_bottom = -4.0
 theme = ExtResource("35_oyoha")
 script = ExtResource("38_yc37v")
 

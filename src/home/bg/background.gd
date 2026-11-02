@@ -5,12 +5,15 @@ const BLIZZARD_AUDIO := preload("uid://gci72p7bd82e")
 @export var state_positions: Dictionary[Enums.State, Vector2] = {}
 @export var planet_positions: Dictionary[Enums.Planet, Vector2] = {}
 @export var transition_positions: Dictionary[Enums.Planet, Vector2] = {}
+@onready var smoke: GPUParticles2D = $Vulcan/VulcanFull/Smoke
+@onready var bunker: TextureButton = $Vulcan/StateButtons/Bunker
 
-@onready var blur: ColorRect = $Kruos/StateButtons/Blur
-@onready var snow: CPUParticles2D = $Kruos/Kruos/Snow
-@onready var lines: CPUParticles2D = $Kruos/Kruos/Lines
-@onready var kruos_blizzard: Sprite2D = $Kruos/Kruos/KruosBlizzard
-@onready var clouds: CPUParticles2D = $Kruos/Kruos/Clouds
+@onready var eruption: Node2D = $Vulcan/VulcanFull/Eruption
+@onready var ash: CPUParticles2D = $Vulcan/VulcanFull/Eruption/Ash
+@onready var clouds: CPUParticles2D = $Vulcan/VulcanFull/Eruption/Clouds
+@onready var clouds_2: CPUParticles2D = $Vulcan/VulcanFull/Eruption/Clouds2
+@onready var home: Node2D = $".."
+
 
 var target: Vector2
 const TRANSITION_SPEED := 40
@@ -39,67 +42,64 @@ func _ready() -> void:
 		func (s):
 			if s == Enums.State.MISSION:
 				target = planet_positions[GameManager.planet] + state_positions[s]
-				hide_blizzard()
-				end_blizzard_audio()
+				if eruption.visible || GameManager.eruption_progress == 0.:
+					end_eruption()
 			elif s == Enums.State.HOME:
 				target = planet_positions[GameManager.planet] + state_positions[s]
+				if GameManager.planet == Enums.Planet.VULCAN:
+					smoke.amount_ratio = lerp(.05, .2, GameManager.eruption_progress)
 	)
 	
 	GameManager.planet_changed.connect(
 		func (p: Enums.Planet):
-			target = planet_positions[p]
+			if p != Enums.Planet.END:
+				target = planet_positions[p]
 	)
 	
-	GameManager.blizzard_started.connect(
-		func ():
-			kruos_blizzard.show()
-			snow.emitting = true
-			lines.emitting = true
-			clouds.emitting = true
-			snow.show()
-			lines.show()
-			clouds.show()
-			blur.show()
-			start_blizzard_audio()
-	)
-	
+	GameManager.erupted.connect(start_eruption)
 
-func start_blizzard_audio() -> void:
-	blizzard_audio = AudioStreamPlayer.new()
-	blizzard_audio.stream = BLIZZARD_AUDIO
-	blizzard_audio.volume_db = -80
-	blizzard_audio.bus = "Ambience"
-	blizzard_audio.autoplay = true
-	add_child(blizzard_audio)
-	
-	var t = create_tween()
-	t.tween_property(blizzard_audio, "volume_db", -15, 0.5)
-
-func end_blizzard_audio() -> void:
-	if !blizzard_audio: return
-	
-	var t = create_tween()
-	t.tween_property(blizzard_audio, "volume_db", -40, 1)
-	blizzard_audio.queue_free()
-
-func hide_blizzard() -> void:
+func start_eruption() -> void:
 	var t = Timer.new()
-	t.wait_time = 0.2
-	t.one_shot = true
 	t.timeout.connect(
 		func ():
-			kruos_blizzard.hide()
-			snow.emitting = false
-			lines.emitting = false
-			clouds.emitting = false
-			snow.hide()
-			lines.hide()
-			clouds.hide()
-			blur.hide()
+			eruption.show()
+			smoke.emitting = false
+			ash.emitting = true
+			clouds.emitting = true
+			clouds_2.emitting = true
+			
+			if !GameManager.player.has_discovered_state(Enums.State.BUNKER):
+				home._reveal_state(
+					home.managed_states[
+						home.managed_states.find_custom(func (x): return x.state == Enums.State.BUNKER)
+					]
+				)
+			
+			bunker.show()
 			t.queue_free()
+			AudioManager.create_audio.call_deferred(SoundEffect.SOUND_EFFECT_TYPE.ERUPTION)
 	)
 	add_child(t)
-	t.start()
+	t.start(5)
+	
+	AudioManager.create_audio.call_deferred(SoundEffect.SOUND_EFFECT_TYPE.RUMBLE)
+	
+	var s = create_tween()
+	s.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	s.tween_property(smoke, "amount_ratio", 1., 10)
+
+func end_eruption() -> void:
+	ash.emitting = false
+	clouds.emitting = false
+	clouds_2.emitting = false
+	
+	var m = create_tween()
+	m.tween_property(eruption, "modulate", Color.TRANSPARENT, 10)
+	m.finished.connect(func (): 
+		eruption.hide()
+		smoke.emitting = true
+		bunker.hide()
+		eruption.modulate = Color.WHITE)
 
 func _process(delta: float) -> void:
 	if GameManager.state == Enums.State.MISSION and not transitioning:
@@ -116,13 +116,23 @@ func _process(delta: float) -> void:
 		$Kruos.visible = false
 
 func check_for_transition() -> void:
+	if GameManager.planet == Enums.Planet.END:
+		return
+	
 	var next_planet = GameManager.planet + 1
 	var pos = transition_positions[GameManager.planet + 1]
 	if position.y > pos.y && !transitioning:
 		transitioning = true
+		if next_planet == Enums.Planet.END:
+			end_game()
+			return
 		GameManager.music_changed.emit(next_planet)
-	elif transitioning && position.y > planet_positions[GameManager.planet + 1].y:
+	elif transitioning && position.y > planet_positions.get(GameManager.planet + 1, Vector2(0, 999999999)).y:
 		transitioning = false
 		GameManager.planet_changed.emit(next_planet)
 		GameManager.state_changed.emit(Enums.State.HOME)
 		GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
+
+func end_game() -> void:
+	GameManager.game_ended.emit()
+	GameManager.music_changed.emit(Enums.Planet.END)

@@ -26,11 +26,19 @@ var durability_tween: Tween
 ## -1 = nothing, else drone type enum
 var rewards: Array[int]
 
+var first := false
+var second := false
+
 signal collected
 
 func _ready() -> void:
 	modulate = Color.TRANSPARENT
 	collect.pressed.connect(collect_rewards)
+	SaveManager.loaded_save.connect(
+		func ():
+			first = SaveManager.save.drone_types.size() > 1
+			second = SaveManager.save.drone_types.size() > 1
+	)
 
 func reset() -> void:
 	show()
@@ -56,13 +64,13 @@ func reset() -> void:
 	setup_rocks()
 
 func choose_reward() -> DroneManager.Reward:
-	# https://www.desmos.com/calculator/nijejfmh11
+	# https://www.desmos.com/calculator/xinjnifwwu
 	var vals = [
-		[.2, .3],
-		[.5, .3],
-		[1., .35],
-		[1.3, .3],
-		[1.4, .25]
+		[.3, .3],
+		[.6, .3],
+		[.9, .3],
+		[1.05, .35],
+		[1.6, .5]
 	]
 	
 	var x = StatManager.get_stat("scavenge_rarity").value
@@ -99,6 +107,15 @@ func setup_rocks() -> void:
 	rock_grid.get_children().map(func (x): x.queue_free())
 	
 	rock_grid.columns = grid_size.x
+	
+	if !first:
+		rewards = [DroneEnums.DroneType.SHOTGUNNER, DroneEnums.DroneType.SHOTGUNNER,
+			DroneEnums.DroneType.SHOTGUNNER, DroneEnums.DroneType.SHOTGUNNER]
+		first = true
+	elif !second:
+		rewards = [DroneEnums.DroneType.GUNNER, DroneEnums.DroneType.SHOTGUNNER,
+			DroneEnums.DroneType.SHOTGUNNER, DroneEnums.DroneType.GUNNER]
+		second = true
 	
 	for i in range(grid_size.x):
 		for j in range(grid_size.y):
@@ -146,8 +163,14 @@ func collect_rewards() -> void:
 	collected.emit()
 	hide()
 	modulate = Color.TRANSPARENT
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.NEW_MINERAL)
+
 
 func hit_rock(rock: FlipRock, damage: float = StatManager.get_stat("pickaxe_damage").value) -> void:
+	choose_reward()
+	
 	if current_durability <= 0:
 		var t = create_tween()
 		durability_rect.color = Color.RED
@@ -183,3 +206,9 @@ func hit_rock(rock: FlipRock, damage: float = StatManager.get_stat("pickaxe_dama
 	
 	if current_durability <= 0 || rocks.all(func (x): return x.hits <= 0):
 		collect.disabled = false
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("quit") && visible:
+		collect_rewards()
+	elif event.is_action_pressed("quit") && !visible && GameManager.state == Enums.State.FLOATIE:
+		GameManager.state_changed.emit.call_deferred(Enums.State.HOME)

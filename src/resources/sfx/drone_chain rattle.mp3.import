@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drotm2wb03qo5"
+path="res://.godot/imported/drone_chain rattle.mp3-ac7ca7e2ea8256ea4d290994d90def81.mp3str"
+
+[deps]
+
+source_file="res://resources/sfx/drone_chain rattle.mp3"
+dest_files=["res://.godot/imported/drone_chain rattle.mp3-ac7ca7e2ea8256ea4d290994d90def81.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

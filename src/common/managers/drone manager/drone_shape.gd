@@ -12,13 +12,14 @@ const SHAPES: Array[Array] = [
 ]
 
 # array of x and y positions that need to be unlocked to unlock this tile
+# X AND Y NOT ROW AND COLUMN!!!
 const SHAPE_DEPENDENCIES: Array[Array] = [
 	[
-		[    [[1, 1]],     [[1, 1]], [[1, 0], [3, 0]], [[3, 1]],    [[3, 1]]],
-		[    [[1, 1]],     [[2, 2]],     [[2, 2]],     [[2, 2]],    [[3, 1]]],
-		[[[0, 1], [0, 3]], [[2, 2]],        [],        [[2, 2]], [[4, 1], [4, 3]]],
-		[    [[1, 3]],     [[2, 2]],     [[2, 2]],     [[2, 2]],   [[3, 3]]],
-		[    [[1, 3]],     [[1, 3]], [[1, 4], [3, 4]], [[3, 3]],   [[3, 3]]]
+		[    [[1, 1]],         [[1, 1], [2, 0]], [[1, 0], [3, 0]], [[3, 1], [2, 0]],   [[3, 0]]],
+		[[[0, 2], [1, 1]],         [[2, 1]],             [],          [[2, 1]],    [[3, 1], [4, 2]]],
+		[[[0, 1], [0, 3]],            [],                [],             [],       [[4, 1], [4, 3]]],
+		[[[1, 3], [0, 2]],         [[2, 1]],             [],          [[2, 1]],    [[3, 3], [4, 2]]],
+		[    [[1, 3]],         [[1, 3], [2, 4]], [[1, 4], [3, 4]], [[3, 3], [2, 4]],   [[3, 3]]]
 	]
 ]
 
@@ -98,6 +99,7 @@ func load_shape(_shape: Array[Array]) -> void:
 		for x in range(current_shape[y].size()):
 			if current_shape[y][x][1]:
 				unlock_tile(x, y)
+	current_dependencies = SHAPE_DEPENDENCIES[0]
 
 func get_effect(x: int, y: int) -> DroneEffect:
 	return current_shape[y][x][0]

@@ -25,7 +25,7 @@ func _ready() -> void:
 					launch.position = Vector2(0, 119)
 					close_tab.position = Vector2(190, 9)
 				Enums.Planet.VULCAN:
-					launch.position = Vector2(8, 122)
+					launch.position = Vector2(10, 120)
 					close_tab.position = Vector2(280, 0)
 				_:
 					close_tab.position = Vector2(290, -3)

@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://ncghj87iqmgl" path="res://mission/ui/items/boxing_timer.png" id="8_1nmnc"]
 [ext_resource type="Texture2D" uid="uid://d2jjxkrmeolbo" path="res://mission/tempest/snow_trail.png" id="8_q8kcc"]
 [ext_resource type="Script" uid="uid://ca1fa7aau4bg1" path="res://mission/potions.gd" id="9_ff2vn"]
+[ext_resource type="Shader" uid="uid://b308r1tg3kon2" path="res://common/shaders/ship_hit.gdshader" id="9_y73om"]
 [ext_resource type="Texture2D" uid="uid://dm3rhsu16y4uk" path="res://mission/asteroid/potions/slot1.png" id="10_b8fqv"]
 [ext_resource type="Shader" uid="uid://7k8808qqc0nc" path="res://common/shaders/remove_antialising.gdshader" id="10_bi42m"]
 [ext_resource type="Texture2D" uid="uid://cxbe3defq3ony" path="res://mission/tempest/hail_storm.png" id="10_xunlc"]
@@ -30,25 +31,32 @@
 [ext_resource type="Texture2D" uid="uid://b14q2unjl61dr" path="res://mission/ui/clicks_left/clicks_left.png" id="11_5obbe"]
 [ext_resource type="Texture2D" uid="uid://bq76q6sphmyq0" path="res://mission/asteroid/potions/slot2.png" id="12_edvqd"]
 [ext_resource type="Texture2D" uid="uid://br5vvw6as5n5q" path="res://mission/asteroid/potions/slot3.png" id="13_q8kcc"]
+[ext_resource type="Shader" uid="uid://die83o7gkhc7q" path="res://common/shaders/coloured_outline.gdshader" id="17_00hgi"]
 [ext_resource type="Script" uid="uid://csl8cac6vtskl" path="res://mission/drones/drones/sniper.gd" id="18_tbhuc"]
 [ext_resource type="Texture2D" uid="uid://btuwt0ty2ti0n" path="res://merchant/items/stopwatch.png" id="18_xunlc"]
 [ext_resource type="Script" uid="uid://cbw13lmn2ssex" path="res://mission/drones/drones/flamethrower.gd" id="19_wejh8"]
 [ext_resource type="Script" uid="uid://d3dqauf8m01er" path="res://mission/drones/drones/launcher.gd" id="20_iqron"]
 [ext_resource type="Script" uid="uid://dhhf1wc1uuy2f" path="res://mission/drones/drones/pricker.gd" id="21_w4eli"]
 [ext_resource type="Script" uid="uid://c413cn6asspqf" path="res://mission/drones/drones/laser.gd" id="22_hnw8g"]
+[ext_resource type="Script" uid="uid://e84romr82j3c" path="res://mission/hotspot_spawner.gd" id="23_4yndu"]
 [ext_resource type="Script" uid="uid://c22kgvul2xep7" path="res://mission/drones/drones/flailer.gd" id="23_ix7jq"]
+[ext_resource type="Texture2D" uid="uid://bpibdhtv5kvc2" path="res://common/managers/hotspot manager/rampage.png" id="24_pv7aw"]
 [ext_resource type="Script" uid="uid://bg66ycabate80" path="res://mission/tutorial.gd" id="25_wgmsl"]
+[ext_resource type="Texture2D" uid="uid://dsa7fwefni8uk" path="res://common/managers/hotspot manager/precision.png" id="25_y73om"]
+[ext_resource type="Texture2D" uid="uid://dgb7br3oimfhn" path="res://common/managers/hotspot manager/chaos.png" id="26_00hgi"]
 [ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="26_ugrdl"]
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="27_dpx5b"]
 [ext_resource type="Script" uid="uid://d2x7dhd1gvi43" path="res://mission/drones/active_drones.gd" id="28_65n0j"]
 [ext_resource type="Script" uid="uid://chbp5c5kkf3mv" path="res://mission/ui/ship/ship.gd" id="28_82stb"]
 [ext_resource type="Script" uid="uid://q0owjxjo8ktk" path="res://mission/drones/drones/gunner.gd" id="28_q3xwr"]
 [ext_resource type="Script" uid="uid://cykkr7b880x36" path="res://mission/drones/drones/shotgunner.gd" id="29_nvtep"]
-[ext_resource type="Script" uid="uid://cumrh0jskg2t0" path="res://mission/ammo_manager.gd" id="30_nvtep"]
 [ext_resource type="Script" uid="uid://dokxh153duv0f" path="res://mission/drones/drones/heatseeker.gd" id="31_gdjui"]
 [ext_resource type="Texture2D" uid="uid://b4b7p2635pukd" path="res://mission/mouse/corner.png" id="41_7gdsv"]
 [ext_resource type="Texture2D" uid="uid://c6hkxwds0ic7h" path="res://exchange/assets/exchange/exchange_arrow.png" id="42_n1kbc"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="47_4yndu"]
+[ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="52_qwvjr"]
+[ext_resource type="Texture2D" uid="uid://bs8ntrldtg01p" path="res://mission/ui/tutorial/mouse.png" id="53_aefun"]
+[ext_resource type="Texture2D" uid="uid://6qrmws6bsec0" path="res://mission/ui/tutorial/spacebar.png" id="54_7jfmh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ffod2"]
 shader = ExtResource("2_6kfgx")
@@ -85,6 +93,13 @@ shader_parameter/width = 7.999999999999976
 shader_parameter/height = 94.99999999999972
 shader_parameter/progress = 0.0
 shader_parameter/progress_colour = Color(0.56078434, 0.827451, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_00hgi"]
+shader = ExtResource("9_y73om")
+shader_parameter/hits = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/hit_radius = 0.4999999999999985
+shader_parameter/hit_border = 0.0999999999999997
+shader_parameter/hit_colour = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nrjxw"]
 atlas = ExtResource("4_tbhuc")
@@ -271,8 +286,66 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a57do"]
+shader = ExtResource("17_00hgi")
+shader_parameter/colour_amount = 3.0
+shader_parameter/colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pv7aw"]
+shader = ExtResource("17_00hgi")
+shader_parameter/colour_amount = 3.0
+shader_parameter/colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nrjxw"]
 size = Vector2(16, 16)
+
+[sub_resource type="Animation" id="Animation_gdjui"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4yndu"]
+resource_name = "flash"
+length = 0.6
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nkqux"]
+_data = {
+&"RESET": SubResource("Animation_gdjui"),
+&"flash": SubResource("Animation_4yndu")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lblr5"]
 size = Vector2(20, 183)
@@ -290,6 +363,80 @@ shader_parameter/colour = Color(0.18039216, 0.13333334, 0.18431373, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5obbe"]
 size = Vector2(319, 180)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahakf"]
+shader = ExtResource("52_qwvjr")
+shader_parameter/original_colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = [Color(0.49803922, 0.4392157, 0.5411765, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0)]
+shader_parameter/threshold = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1lc6"]
+shader = ExtResource("52_qwvjr")
+shader_parameter/original_colors = PackedColorArray(0.60784316, 0.67058825, 0.69803923, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = [Color(0.60784316, 0.67058825, 0.69803923, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0)]
+shader_parameter/threshold = 0.01
+
+[sub_resource type="Animation" id="Animation_aitbq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/replacement_colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect2:material:shader_parameter/replacement_colors")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedColorArray(0.60784316, 0.67058825, 0.69803923, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q2t74"]
+resource_name = "click"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/replacement_colors")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), [Color(1, 1, 1, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0)]]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect2:material:shader_parameter/replacement_colors")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [PackedColorArray(0.60784316, 0.67058825, 0.69803923, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), [Color(1, 1, 1, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0)]]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iugy4"]
+_data = {
+&"RESET": SubResource("Animation_aitbq"),
+&"click": SubResource("Animation_q2t74")
+}
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nkqux"]
 shader = ExtResource("47_4yndu")
@@ -502,6 +649,7 @@ scale = Vector2(0.9599985, 0.9599985)
 polygon = PackedVector2Array(0, -35.416725, -14.583356, -22.916702, -15, 2, -22, 10, -21.875034, 22.916702, -18, 30, 21, 30, 27, 23, 27, 11, 16.8, 0, 16.666693, -22.916702)
 
 [node name="Ship" type="Sprite2D" parent="Ship" unique_id=1900363349]
+material = SubResource("ShaderMaterial_00hgi")
 position = Vector2(6, -50)
 texture = ExtResource("3_nrjxw")
 
@@ -560,6 +708,7 @@ spawn_limits = Vector2(320, 180)
 [node name="Asteroids" type="Node2D" parent="AsteroidSpawner" unique_id=1455028081]
 
 [node name="PowerupSpawner" type="Node2D" parent="." unique_id=645623482]
+material = SubResource("ShaderMaterial_a57do")
 script = ExtResource("4_7gb04")
 
 [node name="LockOn" type="Node2D" parent="PowerupSpawner" unique_id=1434381236]
@@ -659,6 +808,130 @@ z_index = 1
 
 [node name="Lightning" type="Node2D" parent="Effects" unique_id=1455353999]
 
+[node name="HotspotSpawner" type="Node2D" parent="." unique_id=1598696947]
+script = ExtResource("23_4yndu")
+
+[node name="Cooldowns" type="HBoxContainer" parent="HotspotSpawner" unique_id=440683901]
+offset_left = -154.0
+offset_top = 64.0
+offset_right = -76.0
+offset_bottom = 84.0
+theme_override_constants/separation = 15
+
+[node name="Rampage" type="TextureRect" parent="HotspotSpawner/Cooldowns" unique_id=1531878794]
+visible = false
+layout_mode = 2
+texture = ExtResource("24_pv7aw")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="HotspotSpawner/Cooldowns/Rampage" unique_id=1718329173]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = -1.0
+texture = ExtResource("10_b8fqv")
+stretch_mode = 3
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Rampage" unique_id=647047851]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 20.0
+offset_right = 19.0
+offset_bottom = 24.0
+color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+
+[node name="ColorRect" type="ColorRect" parent="HotspotSpawner/Cooldowns/Rampage/ColorRect2" unique_id=1910938780]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 3.0
+color = Color(0.11764706, 0.7372549, 0.4509804, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Rampage/ColorRect2" unique_id=705231259]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 3.0
+
+[node name="Precision" type="TextureRect" parent="HotspotSpawner/Cooldowns" unique_id=136878416]
+visible = false
+layout_mode = 2
+texture = ExtResource("25_y73om")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="HotspotSpawner/Cooldowns/Precision" unique_id=740030530]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = -1.0
+texture = ExtResource("12_edvqd")
+stretch_mode = 3
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Precision" unique_id=902817471]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 20.0
+offset_right = 19.0
+offset_bottom = 24.0
+color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+
+[node name="ColorRect" type="ColorRect" parent="HotspotSpawner/Cooldowns/Precision/ColorRect2" unique_id=1238370286]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 8.0
+offset_bottom = 3.0
+color = Color(0.11764706, 0.7372549, 0.4509804, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Precision/ColorRect2" unique_id=336797504]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 3.0
+
+[node name="Chaos" type="TextureRect" parent="HotspotSpawner/Cooldowns" unique_id=453807123]
+visible = false
+layout_mode = 2
+texture = ExtResource("26_00hgi")
+stretch_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="HotspotSpawner/Cooldowns/Chaos" unique_id=1734813976]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = -1.0
+texture = ExtResource("13_q8kcc")
+stretch_mode = 3
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Chaos" unique_id=366899147]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 20.0
+offset_right = 19.0
+offset_bottom = 24.0
+color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+
+[node name="ColorRect" type="ColorRect" parent="HotspotSpawner/Cooldowns/Chaos/ColorRect2" unique_id=1019012692]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 3.0
+color = Color(0.11764706, 0.7372549, 0.4509804, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="HotspotSpawner/Cooldowns/Chaos/ColorRect2" unique_id=1338403002]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 3.0
+
 [node name="ActiveDrones" type="Node2D" parent="." unique_id=466847646]
 script = ExtResource("28_65n0j")
 drone_scripts = Dictionary[int, Script]({
@@ -676,6 +949,7 @@ drone_scripts = Dictionary[int, Script]({
 
 [node name="Drones" type="Area2D" parent="ActiveDrones" unique_id=143447633]
 z_index = 5
+material = SubResource("ShaderMaterial_pv7aw")
 collision_layer = 8
 collision_mask = 0
 
@@ -683,18 +957,26 @@ collision_mask = 0
 visible = false
 offset_right = 4.0
 offset_bottom = 4.0
+mouse_filter = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ActiveDrones/Drones" unique_id=228658725]
 position = Vector2(-24, -8)
 shape = SubResource("RectangleShape2D_nrjxw")
 
-[node name="Ammo" type="VBoxContainer" parent="ActiveDrones" unique_id=23013026]
-offset_left = 13.0
-offset_top = -85.0
-offset_right = 154.66687
-offset_bottom = -44.0
+[node name="NoAmmo" type="RichTextLabel" parent="ActiveDrones" unique_id=532424472]
+visible = false
+offset_left = -155.0
+offset_top = -64.0
+offset_right = 156.0
+offset_bottom = -24.0
 theme = ExtResource("27_dpx5b")
-script = ExtResource("30_nvtep")
+bbcode_enabled = true
+text = "[img]res://mission/drones/assets/body/gunner.png[/img] [img]res://mission/drones/assets/body/gunner.png[/img] have no ammo!"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ActiveDrones/NoAmmo" unique_id=1724047101]
+libraries/ = SubResource("AnimationLibrary_nkqux")
+autoplay = &"flash"
 
 [node name="Walls" type="Area2D" parent="." unique_id=650265925]
 collision_layer = 0
@@ -731,6 +1013,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Potions" type="HBoxContainer" parent="." unique_id=940650726]
+visible = false
 offset_left = -157.0
 offset_top = 71.0
 offset_right = -83.0
@@ -848,14 +1131,20 @@ shape = SubResource("RectangleShape2D_5obbe")
 debug_color = Color(0.8146239, 0.40274754, 0.18500349, 0.41960785)
 metadata/_edit_lock_ = true
 
-[node name="Tutorial" type="Node2D" parent="." unique_id=816832870]
+[node name="Tutorial" type="Control" parent="." unique_id=1630290103]
 process_mode = 3
 z_index = 5
-position = Vector2(4, 2)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 4.0
+offset_bottom = 2.0
 script = ExtResource("25_wgmsl")
 metadata/_edit_lock_ = true
 
 [node name="BG" parent="Tutorial" unique_id=735144602 instance=ExtResource("26_ugrdl")]
+layout_mode = 0
 offset_left = -164.0
 offset_top = -92.0
 offset_right = 156.0
@@ -863,7 +1152,6 @@ offset_bottom = 88.0
 mouse_filter = 2
 
 [node name="Labels" type="Control" parent="Tutorial" unique_id=1540484031]
-layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -875,10 +1163,34 @@ visible = false
 layout_mode = 0
 offset_left = -97.0
 offset_top = -82.0
-offset_right = 154.0
+offset_right = -6.0
 offset_bottom = -66.0
 theme = ExtResource("27_dpx5b")
-text = "hit this asteroid (use left click or spacebar)"
+text = "hit this asteroid"
+
+[node name="TextureRect" type="TextureRect" parent="Tutorial/Labels/HitAsteroid" unique_id=1055659589]
+material = SubResource("ShaderMaterial_ahakf")
+layout_mode = 0
+offset_left = 28.0
+offset_top = 19.0
+offset_right = 36.0
+offset_bottom = 31.0
+texture = ExtResource("53_aefun")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Tutorial/Labels/HitAsteroid" unique_id=1087021256]
+material = SubResource("ShaderMaterial_j1lc6")
+layout_mode = 0
+offset_left = 43.0
+offset_top = 19.0
+offset_right = 57.0
+offset_bottom = 31.0
+texture = ExtResource("54_7jfmh")
+stretch_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Tutorial/Labels/HitAsteroid" unique_id=1266450066]
+libraries/ = SubResource("AnimationLibrary_iugy4")
+autoplay = &"click"
 
 [node name="AsteroidRing" type="Label" parent="Tutorial/Labels" unique_id=665994940]
 visible = false
@@ -900,16 +1212,6 @@ offset_bottom = -44.0
 mouse_filter = 2
 texture = ExtResource("42_n1kbc")
 stretch_mode = 3
-
-[node name="AutomaticCollection" type="Label" parent="Tutorial/Labels" unique_id=1567056385]
-visible = false
-layout_mode = 0
-offset_left = -124.0
-offset_top = 50.0
-offset_right = -33.0
-offset_bottom = 66.0
-theme = ExtResource("27_dpx5b")
-text = "minerals collect automatically"
 
 [node name="MultiHit" type="Label" parent="Tutorial/Labels" unique_id=1043733951]
 visible = false
@@ -1087,15 +1389,6 @@ stretch_mode = 3
 libraries/ = SubResource("AnimationLibrary_gdjui")
 autoplay = &"pointing"
 
-[node name="Thruster" type="Label" parent="Tutorial/Labels" unique_id=1103932549]
-visible = false
-layout_mode = 0
-offset_left = -132.0
-offset_top = 45.0
-offset_right = 73.0
-offset_bottom = 61.0
-text = "you upgraded your thruster speed..."
-
 [node name="Thruster2" type="Label" parent="Tutorial/Labels" unique_id=936768775]
 visible = false
 layout_mode = 0
@@ -1103,7 +1396,7 @@ offset_left = -136.0
 offset_top = -47.0
 offset_right = 104.0
 offset_bottom = -12.0
-text = "fly higher to find bigger asteroids, new minerals, and maybe other stuff too..."
+text = "fly higher to find bigger asteroids and new minerals"
 autowrap_mode = 3
 
 [node name="Thruster3" type="Label" parent="Tutorial/Labels" unique_id=2031340940]

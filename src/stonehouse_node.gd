@@ -3,9 +3,26 @@ class_name StonehouseNode
 
 const UNLOCK_SIZE := Vector2(16, 16)
 const BASE_SIZE := Vector2(12, 12)
+const DISABLED = preload("uid://bbeh73offlme5")
 
 const PRICES := [
-	1
+	5,
+	15,
+	30,
+	60,
+	100,
+	120,
+	180,
+	220,
+	260,
+	310,
+	370,
+	430,
+	500,
+	580,
+	670,
+	800,
+	1200
 ]
 
 """
@@ -27,17 +44,21 @@ then it'll be able to choose the correct sprite, colour, desc, etc from that
 
 @export var effect_type: BounceEffectManager.BounceEffect
 @export var stat_type: BounceEffectManager.StatType
-@export var depth: int
 @export var amount: float
+@export var depth_override: int = 0
+
 
 var price: int:
 	get():
-		return PRICES[depth]
+		return PRICES[depth + depth_override]
 
 @export var dependencies: Array[StonehouseNode]
 var next_nodes: Array[StonehouseNode]
 
 var unlocked: bool = false
+var can_unlock: bool = true
+var depth: int
+var id: int
 
 @onready var glow: Sprite2D = $Glow
 
@@ -61,7 +82,7 @@ func _on_mouse_entered() -> void:
 	material.set_shader_parameter("width", 1)
 	GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
-	unlock()
+	#unlock()
 
 func _on_mouse_exited() -> void:
 	material.set_shader_parameter("width", 0)
@@ -71,6 +92,7 @@ func unlock() -> void:
 	unlocked = true
 	BounceEffectManager.upgrade_stat(effect_type, stat_type, amount)
 	node_unlocked.emit()
+	BounceEffectManager.node_unlocked.emit(id)
 	
 	var t = create_tween()
 	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
@@ -81,3 +103,7 @@ func unlock() -> void:
 	s.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	s.tween_property(self, "scale", Vector2.ONE * 1.4, 0.05)
 	s.tween_property(self, "scale", Vector2.ONE, 0.3)
+
+func disable() -> void:
+	texture_normal = DISABLED
+	can_unlock = false

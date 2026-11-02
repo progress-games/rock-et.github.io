@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="rock[et]"
-run/main_scene="uid://caflix1epxvyf"
+run/main_scene="uid://dbsbkq57s1vks"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 run/max_fps=60
 boot_splash/bg_color=Color(0.180392, 0.133333, 0.184314, 1)
@@ -37,8 +37,10 @@ StatManager="*res://common/managers/stat_manager/stat_manager.tscn"
 ClickEffectManager="*uid://d000fofeaei8t"
 BounceEffectManager="*uid://0ku2uf0i21yj"
 DrinksManager="*uid://bqep1iwabktnv"
+AchievementManager="*uid://d0ikmdp72dfcq"
 TempestManager="*uid://cg1yj8d3fw8gh"
 SpeakingManager="*uid://drytg2et7r1w7"
+HotspotManager="*uid://ct7fsxxxv5cy6"
 DroneManager="*uid://cltajw7ndkesc"
 Settings="*uid://c2wem8l1ntnwe"
 SaveManager="*res://common/managers/save manager/save_manager.gd"

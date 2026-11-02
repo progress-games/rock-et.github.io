@@ -7,6 +7,7 @@ extends Control
 @onready var quit: TextureButton = $VBoxContainer/Quit
 
 @onready var settings_panel: Control = $Settings
+@onready var mouse: Sprite2D = $Mouse
 
 func _ready() -> void:
 	resume.pressed.connect(
@@ -36,3 +37,7 @@ func _ready() -> void:
 	)
 	
 	quit.pressed.connect(func (): SaveManager.store_save(); get_tree().quit())
+
+func _process(_delta: float) -> void:
+	if !visible: return
+	mouse.global_position = get_global_mouse_position()

@@ -37,11 +37,14 @@ const RARITY_COLOURS = {
 var owned_drones: Array[DroneStats]
 var equipped_drones: Array[DronePosition]
 var upgrade_funcs: Dictionary[DroneEnums.DroneType, Array]
-
+var expedited_today: bool = false
 var drone_shape: DroneShape
 
 signal drone_added
 signal drone_removed
+@warning_ignore("unused_signal")
+signal scavenged
+signal expedited
 
 """
 DronePosition -> DroneTile
@@ -49,6 +52,9 @@ DroneTile should hold DroneStats
 """
 func _ready() -> void:
 	drone_shape = DroneShape.new()
+	
+	expedited.connect(expedite)
+	GameManager.day_changed.connect(func (_d): expedited_today = false)
 	
 	init_upgrade_funcs()
 	#add_new_drone(DroneEnums.DroneType.FLAILER)
@@ -73,6 +79,9 @@ func _ready() -> void:
 				mission_ended()
 	)
 
+func expedite() -> void:
+	expedited_today = true
+
 func get_quantity(drone_stats: DroneStats) -> int:
 	var drone_type = drone_stats.drone_type
 	var level = drone_stats.level
@@ -87,56 +96,58 @@ func init_upgrade_funcs() -> void:
 		# COMMON
 		DroneEnums.DroneType.GUNNER: [
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 1.],
-			[DroneEnums.StatType.DAMAGE, func (v): return v + 2.],
-			[DroneEnums.StatType.AMMO, func (v): return v + 8]
+			[DroneEnums.StatType.DAMAGE, func (v): return (v + 3.) * 1.1],
+			[DroneEnums.StatType.AMMO, func (v): return v + 4]
 		],
 		DroneEnums.DroneType.SHOTGUNNER: [
 			[DroneEnums.StatType.PIERCE, func (v): return v + 1],
-			[DroneEnums.StatType.AMMO, func (v): return v + 18],
-			[DroneEnums.StatType.DAMAGE, func (v): return v + 1.],
+			[DroneEnums.StatType.AMMO, func (v): return v + 12],
+			[DroneEnums.StatType.DAMAGE, func (v): return (v + 2.) * 1.1],
 		],
 		#UNCOMMON
 		DroneEnums.DroneType.SPRAYER: [
 			[DroneEnums.StatType.DAMAGE, func (v): return v + 1.],
-			[DroneEnums.StatType.AMMO, func (v): return v + 30],
+			[DroneEnums.StatType.AMMO, func (v): return v + 25],
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 1.5],
 		],
 		DroneEnums.DroneType.SNIPER: [
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + .4],
-			[DroneEnums.StatType.AMMO, func (v): return v + 8],
+			[DroneEnums.StatType.AMMO, func (v): return v + 4],
 			[DroneEnums.StatType.DAMAGE, func (v): return v + 4],
 		],
 		# RARE
 		DroneEnums.DroneType.LAUNCHER: [
 			[DroneEnums.StatType.EXPLOSION_SIZE, func (v): return v + 0.5],
 			[DroneEnums.StatType.AMMO, func (v): return v + 6],
-			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 0.25],
-			[DroneEnums.StatType.EXPLOSION_DAMAGE, func (v): return v + 1.5]
+			[DroneEnums.StatType.DAMAGE, func (v): return v + 5.],
+			[DroneEnums.StatType.EXPLOSION_DAMAGE, func (v): return v + 6.]
 		],
 		DroneEnums.DroneType.HEATSEEKER: [
 			[DroneEnums.StatType.HOMING_STRENGTH, func (v): return v + 0.05],
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 1.],
-			[DroneEnums.StatType.DAMAGE, func (v): return v + 1]
+			[DroneEnums.StatType.DAMAGE, func (v): return v + 7],
+			[DroneEnums.StatType.AMMO, func (v): return v + 4]
 		],
 		# EPIC
 		DroneEnums.DroneType.PRICKER: [
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 0.5],
-			[DroneEnums.StatType.AMMO, func (v): return v + 2],
+			[DroneEnums.StatType.AMMO, func (v): return v + 8],
 			[DroneEnums.StatType.PIERCE, func (v): return v + 1],
 		],
 		DroneEnums.DroneType.FLAILER: [
 			[DroneEnums.StatType.PIERCE, func (v): return v + 2],
-			[DroneEnums.StatType.DAMAGE, func (v): return v + 1],
-			[DroneEnums.StatType.BULLET_SPEED, func (v): return v + 10]
+			[DroneEnums.StatType.DAMAGE, func (v): return v + 2.],
+			[DroneEnums.StatType.BULLET_SPEED, func (v): return v + 2]
 		],
 		# LEGENDARY
 		DroneEnums.DroneType.LASER: [
-			[DroneEnums.StatType.LASER_DPS, func (v): return v + 0.5],
-			[DroneEnums.StatType.AMMO, func (v): return v + 100],
+			[DroneEnums.StatType.LASER_DPS, func (v): return v + 15],
+			[DroneEnums.StatType.AMMO, func (v): return v + 30],
 		],
 		DroneEnums.DroneType.FLAMETHROWER: [
-			[DroneEnums.StatType.AMMO, func (v): return v + 100],
-			[DroneEnums.StatType.BURN_DAMAGE, func (v): return v + 3]
+			[DroneEnums.StatType.AMMO, func (v): return v + 40],
+			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 10],
+			[DroneEnums.StatType.BURN_DAMAGE, func (v): return v + 5]
 		]
 	}
 
@@ -202,11 +213,10 @@ func get_reward(reward: Reward) -> DroneEnums.DroneType:
 	var rarity = reward - 1
 	return drone_rarities[rarity].drones.pick_random()
 
-func get_upgrade_duration(drone: DroneStats, levels: int) -> int:
+func get_upgrade_duration(_drone: DroneStats, _levels: int) -> int:
 	return 1#max(round(sqrt(5 * levels) - 1) - 1, 1)
 
 func get_drone_rarity(drone_type: DroneEnums.DroneType) -> Rarity:
-	var drone_rarity: Rarity
 	for rarity in drone_rarities.keys():
 		if drone_type in drone_rarities[rarity].drones:
 			return rarity

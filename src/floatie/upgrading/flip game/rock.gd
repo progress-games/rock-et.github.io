@@ -9,9 +9,9 @@ const ROCKS = [
 
 const RARITY_HITS := {
 	DroneManager.Rarity.COMMON: 5,
-	DroneManager.Rarity.UNCOMMON: 9,
-	DroneManager.Rarity.RARE: 20,
-	DroneManager.Rarity.EPIC: 42,
+	DroneManager.Rarity.UNCOMMON: 11,
+	DroneManager.Rarity.RARE: 22,
+	DroneManager.Rarity.EPIC: 52,
 	DroneManager.Rarity.LEGENDARY: 100,
 }
 
@@ -47,6 +47,7 @@ var hits: float = max_hits
 
 @onready var drone: TextureRect = $Drone
 @onready var reward: GPUParticles2D = $Drone/Reward
+@onready var cobweb: TextureRect = $cobweb
 
 func _ready() -> void:
 	material = material.duplicate()
@@ -54,6 +55,7 @@ func _ready() -> void:
 	mouse_entered.connect(hover)
 	mouse_exited.connect(off_hover)
 	
+	cobweb.visible = has_nothing
 	drone.visible = !has_nothing
 	drone.modulate = Color(1, 1, 1, 0.3)
 	reward.emitting = false
@@ -79,6 +81,7 @@ func hit(damage: float) -> void:
 	if hits <= 0:
 		return
 	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.PICKAXE)
 	scale = Vector2.ONE * 1.5
 	
 	if scale_tween != null:
@@ -100,6 +103,10 @@ func break_rock() -> void:
 	material.set_shader_parameter("modulate", Color.TRANSPARENT)
 	drone.visible = !has_nothing
 	reward.emitting = !has_nothing
+	cobweb.modulate = Color.WHITE
+	cobweb.tooltip_text = "cobweb (nothing)"
+	if !has_nothing:
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.NEW_MINERAL)
 	drone.modulate = Color.WHITE
 	drone.tooltip_text = DroneEnums.DroneType.find_key(drone_type).to_lower() + " " + \
 		"(" + DroneManager.Rarity.find_key(DroneManager.get_drone_rarity(drone_type)).to_lower() + ")"

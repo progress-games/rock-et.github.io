@@ -122,50 +122,123 @@ metadata/_custom_type_script = "uid://dn0lucmx3vih2"
 [sub_resource type="Resource" id="Resource_emgvj"]
 script = ExtResource("2_ijnpg")
 asteroid_type = 7
-start = 0.7999999999999976
-end = 0.999999999999997
+start = 0.11999999999999963
+end = 0.5999999999999982
 texture = ExtResource("10_3i03o")
-hits = Array[int]([15, 20, 1, 1, 1])
+hits = Array[int]([96, 164, 320, 720, 1200])
 drops = Array[int]([10])
 planets = Array[int]([2])
 metadata/_custom_type_script = "uid://dn0lucmx3vih2"
 
+[sub_resource type="Resource" id="Resource_ot1gh"]
+script = ExtResource("7_adyau")
+minerals_min = 1
+minerals_max = 2
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_bdn0x"]
+script = ExtResource("7_adyau")
+minerals_min = 4
+minerals_max = 8
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_nhh1j"]
+script = ExtResource("7_adyau")
+minerals_min = 12
+minerals_max = 20
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_om5mb"]
+script = ExtResource("7_adyau")
+minerals_min = 20
+minerals_max = 34
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_133cj"]
+script = ExtResource("7_adyau")
+minerals_min = 72
+minerals_max = 92
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
 [sub_resource type="Resource" id="Resource_1rxrq"]
 script = ExtResource("2_ijnpg")
 asteroid_type = 8
-end = 0.999999999999997
+end = 0.1999999999999994
 texture = ExtResource("12_emgvj")
-hits = Array[int]([1, 4, 24, 72, 96])
+hits = Array[int]([1, 6, 24, 56, 180])
 drops = Array[int]([11])
-planets = Array[int]([2])
-metadata/_custom_type_script = "uid://dn0lucmx3vih2"
-
-[sub_resource type="Resource" id="Resource_q3ju0"]
-script = ExtResource("2_ijnpg")
-asteroid_type = 9
-start = 0.01999999999999994
-end = 0.999999999999997
-texture = ExtResource("13_jehrn")
-hits = Array[int]([6, 24, 60, 100, 130])
-drops = Array[int]([12])
-planets = Array[int]([2])
-metadata/_custom_type_script = "uid://dn0lucmx3vih2"
-
-[sub_resource type="Resource" id="Resource_fhmpo"]
-script = ExtResource("2_ijnpg")
-asteroid_type = 10
-texture = ExtResource("14_khdf6")
-drops = Array[int]([14])
+custom_level_data = Array[ExtResource("7_adyau")]([SubResource("Resource_ot1gh"), SubResource("Resource_bdn0x"), SubResource("Resource_nhh1j"), SubResource("Resource_om5mb"), SubResource("Resource_133cj")])
 planets = Array[int]([2])
 metadata/_custom_type_script = "uid://dn0lucmx3vih2"
 
 [sub_resource type="Resource" id="Resource_yl14e"]
 script = ExtResource("2_ijnpg")
 asteroid_type = 11
-start = 0.4999999999999985
-end = 0.999999999999997
+start = 0.01999999999999994
+end = 0.2999999999999991
 texture = ExtResource("15_won66")
+hits = Array[int]([8, 20, 114, 186, 300])
 drops = Array[int]([15])
+planets = Array[int]([2])
+metadata/_custom_type_script = "uid://dn0lucmx3vih2"
+
+[sub_resource type="Resource" id="Resource_j8esd"]
+script = ExtResource("7_adyau")
+minerals_min = 2
+minerals_max = 4
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_3t7yv"]
+script = ExtResource("7_adyau")
+pieces_max = 1
+minerals_min = 7
+minerals_max = 16
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_ajxhe"]
+script = ExtResource("7_adyau")
+pieces_min = 1
+pieces_max = 2
+minerals_min = 18
+minerals_max = 26
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_khnct"]
+script = ExtResource("7_adyau")
+pieces_min = 1
+pieces_max = 3
+minerals_min = 22
+minerals_max = 39
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_3opkd"]
+script = ExtResource("7_adyau")
+pieces_min = 2
+pieces_max = 5
+minerals_min = 150
+minerals_max = 250
+metadata/_custom_type_script = "uid://bg7m2ry44qs8g"
+
+[sub_resource type="Resource" id="Resource_fhmpo"]
+script = ExtResource("2_ijnpg")
+asteroid_type = 10
+start = 0.22999999999999932
+end = 0.999999999999997
+texture = ExtResource("14_khdf6")
+hits = Array[int]([245, 350, 450, 600, 750])
+drops = Array[int]([14])
+custom_level_data = Array[ExtResource("7_adyau")]([SubResource("Resource_j8esd"), SubResource("Resource_3t7yv"), SubResource("Resource_ajxhe"), SubResource("Resource_khnct"), SubResource("Resource_3opkd")])
+planets = Array[int]([2])
+metadata/_custom_type_script = "uid://dn0lucmx3vih2"
+
+[sub_resource type="Resource" id="Resource_q3ju0"]
+script = ExtResource("2_ijnpg")
+asteroid_type = 9
+start = 0.07999999999999977
+end = 0.3999999999999988
+texture = ExtResource("13_jehrn")
+hits = Array[int]([18, 84, 200, 500, 800])
+drops = Array[int]([12])
 planets = Array[int]([2])
 metadata/_custom_type_script = "uid://dn0lucmx3vih2"
 
@@ -416,7 +489,7 @@ metadata/_custom_type_script = "uid://dl16vb3xdx2wh"
 
 [node name="GameManager" type="Node2D" unique_id=360696831]
 script = ExtResource("1_odrli")
-asteroid_spawns = Array[ExtResource("2_ijnpg")]([SubResource("Resource_2yimo"), SubResource("Resource_0t3hj"), SubResource("Resource_nc31u"), SubResource("Resource_xv8wh"), SubResource("Resource_etelp"), SubResource("Resource_wxcsv"), SubResource("Resource_3i03o"), SubResource("Resource_emgvj"), SubResource("Resource_1rxrq"), SubResource("Resource_q3ju0"), SubResource("Resource_fhmpo"), SubResource("Resource_yl14e")])
+asteroid_spawns = Array[ExtResource("2_ijnpg")]([SubResource("Resource_2yimo"), SubResource("Resource_0t3hj"), SubResource("Resource_nc31u"), SubResource("Resource_xv8wh"), SubResource("Resource_etelp"), SubResource("Resource_wxcsv"), SubResource("Resource_3i03o"), SubResource("Resource_emgvj"), SubResource("Resource_1rxrq"), SubResource("Resource_yl14e"), SubResource("Resource_fhmpo"), SubResource("Resource_q3ju0")])
 level_data = Array[ExtResource("7_adyau")]([SubResource("Resource_yxk4c"), SubResource("Resource_c3n8e"), SubResource("Resource_hypuj"), SubResource("Resource_me1nc"), SubResource("Resource_v52b2")])
 mineral_data = Dictionary[int, ExtResource("8_0t3hj")]({
 0: SubResource("Resource_1x7n3"),

@@ -29,7 +29,7 @@ func _ready() -> void:
 		GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
 		quit.material.set_shader_parameter("width", 0))
 	
-	quit.pressed.connect(func (): SaveManager.store_save(); get_tree().quit())
+	quit.pressed.connect(func (): SaveManager.store_save(); GameManager.exit_game.emit())
 	reset.pressed.connect(Settings.reset_settings)
 	
 	close_tab.visible = show_close_tab

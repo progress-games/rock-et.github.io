@@ -1,5 +1,11 @@
 extends Camera2D
 
+const PLANET_COLOURS := {
+	Enums.Planet.DYRT: Color(0.137, 0.565, 0.388, 1.0),
+	Enums.Planet.KRUOS: Color(0.302, 0.608, 0.902, 1.0),
+	Enums.Planet.VULCAN: Color(0.682, 0.137, 0.204, 1.0)
+}
+
 # yeah yeah yeah tell it to the next guy
 @onready var opening: Node2D = $"../Background/Opening"
 
@@ -13,7 +19,10 @@ const SPEED := 1.5
 @onready var discord: TextureButton = $Discord
 @onready var steam: TextureButton = $Steam
 
+@onready var planet_name: RichTextLabel = $PlanetName
+
 var collected: Array[int]
+var shake_tween: Tween
 
 func _ready() -> void:
 	GameManager.state_changed.connect(update_facing)
@@ -31,12 +40,24 @@ func _ready() -> void:
 	)
 	update_facing(GameManager.state)
 	
+	GameManager.planet_changed.connect(show_planet_name)
+	
+	GameManager.erupted.connect(rumble.bind(7., 10.))
 	discord.pressed.connect(OS.shell_open.bind("https://discord.com/invite/qA3YzTj3zy"))
 	steam.pressed.connect(OS.shell_open.bind("https://store.steampowered.com/app/4214860/rocket/#game_area_purchase"))
 
+func show_planet_name(p: Enums.Planet) -> void:
+	if is_instance_valid(opening): return
+	
+	planet_name.text = "[wave]" + Enums.Planet.find_key(p)
+	planet_name.modulate = Color.WHITE
+	planet_name.add_theme_color_override("font_outline_color", PLANET_COLOURS[p])
+	
+	var t = create_tween()
+	t.tween_property(planet_name, "modulate", Color.TRANSPARENT, 10.)
+
 func update_facing(new_facing: Enums.State) -> void:
 	if game_complete.visible: return
-	
 	if new_facing == Enums.State.MISSION:
 		collected.clear()
 	
@@ -62,6 +83,45 @@ func update_facing(new_facing: Enums.State) -> void:
 		t2.start()
 	
 	day_count.text = str(GameManager.day)
+
+func shake(strength: float = 1.) -> void:
+	var d = Vector2(randf(), randf()) * strength * [-1, 1].pick_random()
+	
+	if shake_tween: shake_tween.kill()
+	
+	shake_tween = create_tween()
+	shake_tween.tween_property(self, "position", position + d, 0.05)
+	shake_tween.tween_property(self, "position", position - d / 2, 0.1)
+	shake_tween.tween_property(self, "position", position + d / 4, 0.15)
+	shake_tween.tween_property(self, "position", position, 0.2)
+
+func rumble(dur: float = 1., strength: float = 1.) -> void:
+	position = Vector2(160, 90)
+	
+	var t = create_tween()
+	t.tween_method(shake, 0., strength, dur * 0.75)
+	t.tween_method(shake, strength, 0., dur * 0.25)
+	t.stop()
+	
+	var step_size = 0.1
+	var r = Timer.new()
+	r.timeout.connect(
+		func ():
+			t.custom_step(step_size)
+	)
+	add_child(r)
+	r.start(step_size)
+	
+	var x = Timer.new()
+	x.timeout.connect(
+		func ():
+			r.queue_free()
+			x.queue_free()
+			var s = create_tween()
+			s.tween_property(self, "position", Vector2(160, 90), 0.5)
+	)
+	add_child(x)
+	x.start(dur)
 
 func _process(_d: float) -> void:
 	endless_bg.visible = GameManager.endless

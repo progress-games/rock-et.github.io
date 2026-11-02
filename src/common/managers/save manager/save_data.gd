@@ -74,6 +74,19 @@ states:
 
 @export var drone_shape: Array[Array]
 
+# Array -> [[row, column], [row, column], ...]
+@export var unlocked_cans: Dictionary[HotspotManager.HotspotType, Array]
+
+@export var eruption_progress: float = .01
+
+@export var scavenged_today: bool = false
+
+@export var expedited_today: bool = false
+
+# list of all node instance IDs
+@export var spire_nodes: Array[int]
+
+
 #var states: Array
 #var stats: Dictionary
 #

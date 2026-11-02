@@ -19,10 +19,10 @@ const PLANET_MINERALS := {
 	],
 	Enums.Planet.VULCAN: [
 		Enums.Mineral.CHROMIUM,
-		Enums.Mineral.BAUXITE,
 		Enums.Mineral.BERYL,
+		Enums.Mineral.BAUXITE,
+		Enums.Mineral.AMAZONITE,
 		Enums.Mineral.BIOTITE,
-		Enums.Mineral.AMAZONITE
 	]
 }
 

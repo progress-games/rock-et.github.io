@@ -12,6 +12,8 @@ func shoot() -> void:
 			call_deferred("create_explosion", a)
 	)
 	shot.emit(b)
+	
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.LAUNCHER)
 
 func create_explosion(a: Asteroid) -> void:
 	var new = CLICK_BOX.instantiate()

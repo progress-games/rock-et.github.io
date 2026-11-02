@@ -42,6 +42,11 @@ func _ready() -> void:
 			scavenge.disabled = false
 			scavenges_left += 1
 	)
+	
+	SaveManager.loaded_save.connect(
+		func ():
+			scavenge.disabled = SaveManager.save.scavenged_today
+	)
 
 func start_scavenge() -> void:
 	if scavenges_left <= 0: return
@@ -49,13 +54,15 @@ func start_scavenge() -> void:
 	rock_breaking.reset()
 	scavenges_left -= 1
 	scavenge.disabled = scavenges_left <= 1
+	DroneManager.scavenged.emit()
+	
+	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.SCAVENGING)
 	
 	#scavenge.hide()
 	#progress.show()
 	#scavenge_timer = StatManager.get_stat("scavenge_duration").value
 	#scavenging = true
 	#scavenges_left -= 1
-	#AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.SCAVENGING)
 	#
 	#if scavenges_left <= 0: scavenge.disabled = true
 
@@ -63,7 +70,6 @@ func end_scavenge() -> void:
 	scavenge.show()
 	#progress.hide()
 	
-	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.FINISHED_SCAVENGE)
 	
 	#reward.load_reward(choose_reward())
 	scavenging = false

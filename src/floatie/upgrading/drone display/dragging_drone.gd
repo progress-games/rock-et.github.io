@@ -31,6 +31,7 @@ func _ready() -> void:
 				GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
 			drone.material.set_shader_parameter("width", 0)
 	)
+	
 
 func setup_stats() -> void:
 	drone.texture_normal = DroneManager.get_drone_sprite(drone_stats.drone_type)
@@ -44,6 +45,8 @@ func start_drag() -> void:
 	drone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	GameManager.set_mouse_state.emit(Enums.MouseState.DRAG)
 	dragging = true
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
+	
 
 func end_drag() -> void:
 	drone.mouse_filter = Control.MOUSE_FILTER_STOP
