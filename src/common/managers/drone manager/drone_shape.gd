@@ -3,11 +3,11 @@ class_name DroneShape
 
 const SHAPES: Array[Array] = [
 	[
-		[1, 3, 3, 3, 1],
+		[0, 3, 3, 3, 0],
 		[3, 2, 1, 2, 3],
-		[3, 1, 1, 1, 3],
+		[3, 1, 0, 1, 3],
 		[3, 2, 1, 2, 3],
-		[1, 3, 3, 3, 1]
+		[0, 3, 3, 3, 0]
 	]
 ]
 
@@ -32,14 +32,14 @@ const LEVEL_EFFECTS: Dictionary[int, Array] = {
 		DroneEnums.DroneEffect.EMPTY_TILE,
 		DroneEnums.DroneEffect.EMPTY_TILE,
 		DroneEnums.DroneEffect.EMPTY_TILE,
+		DroneEnums.DroneEffect.EMPTY_TILE,
+		DroneEnums.DroneEffect.EMPTY_TILE,
+		DroneEnums.DroneEffect.EMPTY_TILE,
+		DroneEnums.DroneEffect.EMPTY_TILE,
+		DroneEnums.DroneEffect.EMPTY_TILE,
 		DroneEnums.DroneEffect.EMPTY_TILE
 	],
 	1: [
-		DroneEnums.DroneEffect.NOTHING,
-		DroneEnums.DroneEffect.NOTHING,
-		DroneEnums.DroneEffect.NOTHING,
-		DroneEnums.DroneEffect.NOTHING,
-		DroneEnums.DroneEffect.NOTHING,
 		DroneEnums.DroneEffect.NOTHING,
 		DroneEnums.DroneEffect.NOTHING,
 		DroneEnums.DroneEffect.NOTHING,

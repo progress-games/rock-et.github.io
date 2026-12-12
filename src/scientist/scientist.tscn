@@ -267,15 +267,9 @@ script = ExtResource("9_epx1j")
 text = "try upgrading that stat too..."
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_5oblf"]
-script = ExtResource("9_epx1j")
-text = "what should we name it?"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_oca6a"]
 script = ExtResource("10_bmi18")
 player = "weird..."
-response = SubResource("Resource_5oblf")
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_cp3ln"]
@@ -555,6 +549,7 @@ text_offset = Vector2(-5, 0)
 mineral_enabled = ExtResource("13_kuv6f")
 mineral_disabled = ExtResource("14_rrjuj")
 show_upgrade_name = false
+hide_tooltip = false
 disables = true
 metadata/_edit_use_anchors_ = true
 

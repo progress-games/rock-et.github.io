@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://dhw27ud03rrup"
+path="res://.godot/imported/ground_clickarea.png-432f58bfc6fbb9b323f3427d17c880b4.res"
+
+[deps]
+
+source_file="res://home/bg/dyrt/ground_clickarea.png"
+dest_files=["res://.godot/imported/ground_clickarea.png-432f58bfc6fbb9b323f3427d17c880b4.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

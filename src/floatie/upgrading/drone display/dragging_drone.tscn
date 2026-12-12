@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="3_0w1th"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="3_2jj4x"]
 [ext_resource type="Shader" uid="uid://c8a6gqo5c6piu" path="res://common/shaders/dashes.gdshader" id="6_1o7eb"]
+[ext_resource type="Texture2D" uid="uid://b1et3tk48cy3w" path="res://floatie/upgrading/drone display/diag_arrow.png" id="7_06rsp"]
+[ext_resource type="Texture2D" uid="uid://bg1topmhv65da" path="res://floatie/upgrading/drone display/straight_arrow.png" id="8_16dic"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1o7eb"]
 shader = ExtResource("3_2jj4x")
@@ -21,7 +23,7 @@ shader = ExtResource("6_1o7eb")
 shader_parameter/border_width = 0.10000000475
 shader_parameter/dash_count = 5
 shader_parameter/gap_ratio = 0.3
-shader_parameter/rotation = 0.0
+shader_parameter/rotation = -2.64100008120167
 shader_parameter/progress = 1.0
 shader_parameter/dash_color = Color(1, 1, 1, 1)
 shader_parameter/fill_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
@@ -74,3 +76,51 @@ offset_right = 20.0
 offset_bottom = 19.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
+
+[node name="Arrows" type="Node2D" parent="." unique_id=983595600]
+visible = false
+
+[node name="Diag" type="Node2D" parent="Arrows" unique_id=1379360414]
+visible = false
+
+[node name="DiagArrow" type="Sprite2D" parent="Arrows/Diag" unique_id=31328861]
+position = Vector2(6, -2)
+texture = ExtResource("7_06rsp")
+
+[node name="DiagArrow2" type="Sprite2D" parent="Arrows/Diag" unique_id=1523614874]
+position = Vector2(19, 16)
+texture = ExtResource("7_06rsp")
+flip_h = true
+flip_v = true
+
+[node name="DiagArrow3" type="Sprite2D" parent="Arrows/Diag" unique_id=863300282]
+position = Vector2(6, 16)
+texture = ExtResource("7_06rsp")
+flip_v = true
+
+[node name="DiagArrow4" type="Sprite2D" parent="Arrows/Diag" unique_id=1900305682]
+position = Vector2(19, -2)
+texture = ExtResource("7_06rsp")
+flip_h = true
+
+[node name="Straight" type="Node2D" parent="Arrows" unique_id=15495779]
+visible = false
+
+[node name="StraightArrow" type="Sprite2D" parent="Arrows/Straight" unique_id=918645293]
+position = Vector2(13, -2)
+texture = ExtResource("8_16dic")
+
+[node name="StraightArrow2" type="Sprite2D" parent="Arrows/Straight" unique_id=495574866]
+position = Vector2(6, 6)
+rotation = 4.712389
+texture = ExtResource("8_16dic")
+
+[node name="StraightArrow3" type="Sprite2D" parent="Arrows/Straight" unique_id=1474987278]
+position = Vector2(12, 16)
+rotation = 3.1415927
+texture = ExtResource("8_16dic")
+
+[node name="StraightArrow4" type="Sprite2D" parent="Arrows/Straight" unique_id=1155687798]
+position = Vector2(19, 7)
+rotation = 1.5707964
+texture = ExtResource("8_16dic")

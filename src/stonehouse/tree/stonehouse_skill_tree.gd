@@ -10,6 +10,9 @@ const DOTTED_LINE = preload("uid://dy8s3ox168yks")
 @onready var root: StonehouseNode = $Tree/Root
 @onready var camera_2d: Camera2D = $Camera2D
 
+@onready var last_burn: StonehouseNode = $Tree/Burn5
+@onready var last_reflect: StonehouseNode = $Tree/Reflect9
+
 @onready var dependent_gradient: Gradient = $Locked.gradient
 @onready var dependent_texture: Texture2D = $Locked.texture
 
@@ -30,6 +33,10 @@ func _ready() -> void:
 	
 	explosion.node_unlocked.connect(disable_node.bind(lightning), CONNECT_ONE_SHOT)
 	lightning.node_unlocked.connect(disable_node.bind(explosion), CONNECT_ONE_SHOT)
+	
+	last_burn.node_unlocked.connect(AchievementManager.unlock.bind(AchievementManager.A.SATOSHI_MAX))
+	last_reflect.node_unlocked.connect(AchievementManager.unlock.bind(AchievementManager.A.SATOSHI_MAX))
+	
 	
 	SaveManager.loaded_save.connect(load_nodes)
 

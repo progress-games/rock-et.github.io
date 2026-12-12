@@ -40,11 +40,13 @@ func update_dialogue_progress() -> void:
 	if completed_reading:
 		set_detail_vis(0, details.size(), true)
 		queue_free()
+		GameManager.finished_scientist = state == Enums.State.SCIENTIST || GameManager.finished_scientist
 		return
 	
 	#set_detail_vis(0, state_data.dialogue_progress + 1, true)
 	for i in range(state_data.dialogue_progress + 1): # +1 bc it's exclusive
 		details[i].total_state_amount = max(details[i].total_state_amount, details[i].state_amount)
+		get_node(details[i].speech_bubble).queue_free()
 		details[i].force_read()
 	
 	details.map(
@@ -110,4 +112,5 @@ func set_positions_deferred() -> void:
 		# just to be safe i guess??
 		SaveManager.read_dialogue.emit(state)
 		queue_free()
+		GameManager.finished_scientist = state == Enums.State.SCIENTIST || GameManager.finished_scientist
 		return

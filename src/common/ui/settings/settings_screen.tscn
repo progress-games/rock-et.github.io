@@ -14,7 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://caajxff45kg03" path="res://common/ui/upgrades/upgrade_arrow.png" id="12_reolq"]
 [ext_resource type="Script" uid="uid://dddwirmq4fq1l" path="res://common/ui/settings/gameplay.gd" id="14_i1o32"]
 [ext_resource type="Script" uid="uid://dmk5yhlqxbatv" path="res://common/ui/settings/input.gd" id="15_ueay6"]
+[ext_resource type="Texture2D" uid="uid://djl5yai72p1cw" path="res://common/camera/steam.png" id="16_1vpi3"]
 [ext_resource type="Texture2D" uid="uid://bkqgxustrey5m" path="res://common/ui/settings/edit.png" id="16_wyg5r"]
+[ext_resource type="Texture2D" uid="uid://cn8vcrxj14whs" path="res://common/camera/discord.png" id="18_uy2r5"]
+[ext_resource type="Texture2D" uid="uid://cpoofrujbv5oa" path="res://home/state button/ingame feedback.png" id="20_2yd16"]
+[ext_resource type="Script" uid="uid://kisi5ufm7nrw" path="res://home/feedback.gd" id="21_y3yao"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yg63u"]
 bg_color = Color(0.61960787, 0.27058825, 0.22352941, 1)
@@ -91,6 +95,33 @@ shader = ExtResource("5_n1gaq")
 shader_parameter/color = Color(1, 1, 1, 1)
 shader_parameter/width = 0.0
 shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3shj2"]
+shader = ExtResource("5_n1gaq")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_otksq"]
+shader = ExtResource("5_n1gaq")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m7wrt"]
+shader = ExtResource("5_n1gaq")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 1
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
@@ -424,8 +455,8 @@ text = "1x"
 
 [node name="Autoclicker" type="CheckButton" parent="Settings/MarginContainer/Gameplay/VBoxContainer" unique_id=1734622660]
 layout_mode = 2
-tooltip_text = "autoclicker will make the lategame slower
-(you don't need to spam click after day 5 or so)"
+tooltip_text = "autoclicking is for those with wrist injuries. 
+it is not the intended way to play."
 text = "use autoclicker"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Settings/MarginContainer/Gameplay/VBoxContainer" unique_id=258924932]
@@ -488,6 +519,36 @@ offset_top = 8.0
 offset_right = 58.0
 offset_bottom = 26.0
 text = "< return"
+
+[node name="Steam" type="TextureButton" parent="." unique_id=1234731111]
+material = SubResource("ShaderMaterial_3shj2")
+layout_mode = 0
+offset_left = 245.0
+offset_top = 149.0
+offset_right = 269.0
+offset_bottom = 173.0
+texture_normal = ExtResource("16_1vpi3")
+
+[node name="Discord" type="TextureButton" parent="." unique_id=1943317503]
+material = SubResource("ShaderMaterial_otksq")
+layout_mode = 0
+offset_left = 270.0
+offset_top = 150.0
+offset_right = 294.0
+offset_bottom = 174.0
+texture_normal = ExtResource("18_uy2r5")
+
+[node name="Feedback" type="TextureButton" parent="." unique_id=2005146942]
+material = SubResource("ShaderMaterial_m7wrt")
+layout_mode = 0
+offset_left = 299.0
+offset_top = 149.0
+offset_right = 315.0
+offset_bottom = 175.0
+tooltip_text = "feedback"
+theme = ExtResource("11_i5d5x")
+texture_normal = ExtResource("20_2yd16")
+script = ExtResource("21_y3yao")
 
 [connection signal="pressed" from="Tabs/Sound" to="." method="change_panel" binds= ["sound"]]
 [connection signal="pressed" from="Tabs/Display" to="." method="change_panel" binds= ["display"]]

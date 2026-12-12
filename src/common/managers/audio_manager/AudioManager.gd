@@ -11,6 +11,7 @@ var sound_effect_dict: Dictionary = {} ## Loads all registered SoundEffects on r
 
 @export var sound_effects: Array[SoundEffect] ## Stores all possible SoundEffects that can be played.
 var muted: Array[SoundEffect.SOUND_EFFECT_TYPE] = []
+var text_player: AudioStreamPlayer
 
 signal sfx_muted(sfx: SoundEffect.SOUND_EFFECT_TYPE, m: bool)
 
@@ -18,6 +19,11 @@ func _ready() -> void:
 	for sound_effect: SoundEffect in sound_effects:
 		sound_effect.unmuted_limit = sound_effect.limit
 		sound_effect_dict[sound_effect.type] = sound_effect
+	
+	text_player = AudioStreamPlayer.new()
+	add_child(text_player)
+	text_player.stream = sound_effect_dict\
+		[SoundEffect.SOUND_EFFECT_TYPE.TEXT].sound_effect
 
 ## Creates a sound effect if the limit has not been reached. Pass [param type] for the SoundEffect to be queued.
 func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
@@ -33,7 +39,7 @@ func create_audio(type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 			new_audio.set_meta("sfx_type", type)
 			new_audio.stream = sound_effect.sound_effect
 			
-			var v = Math.l_to_d(Settings.get_setting(Settings.SettingType.SFX_VOLUME) / 100.)
+			var v = linear_to_db(Settings.get_setting(Settings.SettingType.SFX_VOLUME) / 100.)
 			
 			new_audio.volume_db += v + sound_effect.volume
 			
@@ -55,3 +61,13 @@ func stop_audio(sfx: SoundEffect.SOUND_EFFECT_TYPE) -> void:
 		if x.has_meta("sfx_type") and x.get_meta("sfx_type") == sfx: 
 			x.finished.emit()
 			x.stop())
+
+func start_text() -> void:
+	text_player.pitch_scale = 1. + randf_range(-0.05, 0.05)
+	text_player.volume_linear = 0.5 * \
+		Settings.get_setting(Settings.SettingType.SFX_VOLUME) / 100.
+	text_player.play()
+	#print_stack()
+
+func stop_text() -> void:
+	text_player.stop()

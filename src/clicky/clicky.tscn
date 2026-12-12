@@ -94,134 +94,20 @@ text = "you might have noticed things work a little different on kruos"
 options = Array[ExtResource("7_wnaas")]([SubResource("Resource_k8vlq"), SubResource("Resource_6cqu3")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_irkv2"]
-script = ExtResource("6_l2v6m")
-text = "each run you get a few clicks"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_v4jft"]
-script = ExtResource("6_l2v6m")
-text = "oh it's way too cold for that"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_lcbm3"]
+[sub_resource type="Resource" id="Resource_xllo3"]
 script = ExtResource("7_wnaas")
-player = "what about my thruster speed?"
-response = SubResource("Resource_v4jft")
+player = "nice"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
-[sub_resource type="Resource" id="Resource_tim73"]
+[sub_resource type="Resource" id="Resource_irkv2"]
 script = ExtResource("6_l2v6m")
-text = "each click pushes you forward a little bit"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_lcbm3")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_xllo3"]
-script = ExtResource("6_l2v6m")
-text = "use quartz to increase how many clicks you get each run"
+text = "use your quartz to buy more clicks at my skill tree!"
+options = Array[ExtResource("7_wnaas")]([SubResource("Resource_xllo3")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_gk2qw"]
 script = ExtResource("6_l2v6m")
-text = "i know right!"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_nque1"]
-script = ExtResource("7_wnaas")
-player = "...great"
-response = SubResource("Resource_gk2qw")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_jbj5w"]
-script = ExtResource("7_wnaas")
-player = "yay!"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_e12jp"]
-script = ExtResource("6_l2v6m")
-text = "rock[et] is the first ever incremental game with a skill tree!"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_nque1"), SubResource("Resource_jbj5w")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_g8f8y"]
-script = ExtResource("7_wnaas")
-player = "..."
-response = SubResource("Resource_e12jp")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_4hitl"]
-script = ExtResource("6_l2v6m")
-text = "well i have good news"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_g8f8y")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_1vyn1"]
-script = ExtResource("7_wnaas")
-player = "yes!"
-response = SubResource("Resource_4hitl")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_ocjal"]
-script = ExtResource("6_l2v6m")
-text = "sometimes, you'll need to unlock one node to access another"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_t7k61"]
-script = ExtResource("7_wnaas")
-player = "..."
-response = SubResource("Resource_ocjal")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_qfvur"]
-script = ExtResource("6_l2v6m")
-text = "nodes are connected to eachother by dependencies"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_t7k61")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_ssj43"]
-script = ExtResource("7_wnaas")
-player = "..."
-response = SubResource("Resource_qfvur")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_o82y3"]
-script = ExtResource("6_l2v6m")
-text = "each node represents an upgrade"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_ssj43")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_bilyt"]
-script = ExtResource("7_wnaas")
-player = "..."
-response = SubResource("Resource_o82y3")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_jv1wi"]
-script = ExtResource("6_l2v6m")
-text = "that's ok!"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_bilyt")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_v5nh2"]
-script = ExtResource("7_wnaas")
-player = "no"
-response = SubResource("Resource_jv1wi")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_sou1h"]
-script = ExtResource("6_l2v6m")
-text = "are you familiar with skill trees?"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_1vyn1"), SubResource("Resource_v5nh2")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_1ky53"]
-script = ExtResource("6_l2v6m")
-text = "sometimes nodes can be upgraded more than once, check the grey bar beneath"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_nvioc"]
-script = ExtResource("6_l2v6m")
-text = "use right mouse to navigate, and left to buy an upgrade!"
+text = "use right mouse or spacebar to navigate!"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_l2w6h"]
@@ -304,14 +190,9 @@ text = "so, you just chose a click effect"
 options = Array[ExtResource("7_wnaas")]([SubResource("Resource_7kbe2")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_nj0tk"]
-script = ExtResource("6_l2v6m")
-text = "i didn't see which one you chose, but they all work similarly"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_bqcg3"]
 script = ExtResource("6_l2v6m")
-text = "every few clicks, you'll spawn a click effect"
+text = "every few clicks, you'll spawn [CLICK_EFFECT]"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_0kkbk"]
@@ -341,43 +222,50 @@ text = "hover over the different symbols to see what they do"
 options = Array[ExtResource("7_wnaas")]([SubResource("Resource_7vf15"), SubResource("Resource_bwle6")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
+[sub_resource type="Resource" id="Resource_nque1"]
+script = ExtResource("7_wnaas")
+player = "nah"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_jbj5w"]
+script = ExtResource("6_l2v6m")
+text = "haha!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_e12jp"]
+script = ExtResource("7_wnaas")
+player = "because it's \"see\" food!"
+response = SubResource("Resource_jbj5w")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_g8f8y"]
+script = ExtResource("6_l2v6m")
+text = "hmm. i eat fish all the time..."
+options = Array[ExtResource("7_wnaas")]([SubResource("Resource_e12jp")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_4hitl"]
+script = ExtResource("7_wnaas")
+player = "why don't you eat fish?"
+response = SubResource("Resource_g8f8y")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_1vyn1"]
+script = ExtResource("6_l2v6m")
+text = "oh?"
+options = Array[ExtResource("7_wnaas")]([SubResource("Resource_4hitl")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
 [sub_resource type="Resource" id="Resource_1tyoy"]
 script = ExtResource("7_wnaas")
 player = "yeah, one more question..."
+response = SubResource("Resource_1vyn1")
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_on6qc"]
 script = ExtResource("6_l2v6m")
 text = "any more questions?"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_1tyoy")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_cu7dp"]
-script = ExtResource("7_wnaas")
-player = "because it's see-food!"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_5t8rc"]
-script = ExtResource("6_l2v6m")
-text = "hmm. i eat fish all the time..."
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_cu7dp")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_nxqoa"]
-script = ExtResource("7_wnaas")
-player = "why don't you eat fish?"
-response = SubResource("Resource_5t8rc")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_drchg"]
-script = ExtResource("6_l2v6m")
-text = "oh?"
-options = Array[ExtResource("7_wnaas")]([SubResource("Resource_nxqoa")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_wvmhi"]
-script = ExtResource("6_l2v6m")
-text = "haha! that is hilarious! you just made my day!"
+options = Array[ExtResource("7_wnaas")]([SubResource("Resource_nque1"), SubResource("Resource_1tyoy")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [node name="Clicky" type="Control" unique_id=45261779]
@@ -434,7 +322,7 @@ offset_left = 79.0
 offset_top = 27.0
 offset_right = 309.0
 offset_bottom = 91.0
-text_lines = Array[ExtResource("6_l2v6m")]([SubResource("Resource_1mhx7"), SubResource("Resource_7iaue"), SubResource("Resource_jkow6"), SubResource("Resource_mbrto"), SubResource("Resource_irkv2"), SubResource("Resource_tim73"), SubResource("Resource_xllo3"), SubResource("Resource_sou1h"), SubResource("Resource_1ky53"), SubResource("Resource_nvioc"), SubResource("Resource_l2w6h"), SubResource("Resource_616wj"), SubResource("Resource_j5odb"), SubResource("Resource_y7k7l")])
+text_lines = Array[ExtResource("6_l2v6m")]([SubResource("Resource_1mhx7"), SubResource("Resource_7iaue"), SubResource("Resource_jkow6"), SubResource("Resource_mbrto"), SubResource("Resource_irkv2"), SubResource("Resource_gk2qw"), SubResource("Resource_l2w6h"), SubResource("Resource_616wj"), SubResource("Resource_j5odb"), SubResource("Resource_y7k7l")])
 flipped = true
 person = 4
 
@@ -444,7 +332,8 @@ offset_left = 77.0
 offset_top = 28.0
 offset_right = 307.0
 offset_bottom = 92.0
-text_lines = Array[ExtResource("6_l2v6m")]([SubResource("Resource_gcvy0"), SubResource("Resource_gasmn"), SubResource("Resource_qyx8v"), SubResource("Resource_2by2i"), SubResource("Resource_etsnd"), SubResource("Resource_nj0tk"), SubResource("Resource_bqcg3"), SubResource("Resource_0kkbk"), SubResource("Resource_qwkp8"), SubResource("Resource_on6qc"), SubResource("Resource_drchg"), SubResource("Resource_wvmhi")])
+text_lines = Array[ExtResource("6_l2v6m")]([SubResource("Resource_gcvy0"), SubResource("Resource_gasmn"), SubResource("Resource_qyx8v"), SubResource("Resource_2by2i"), SubResource("Resource_etsnd"), SubResource("Resource_bqcg3"), SubResource("Resource_0kkbk"), SubResource("Resource_qwkp8"), SubResource("Resource_on6qc")])
+flipped = true
 person = 4
 
 [node name="CloseTab" parent="." unique_id=1332266797 instance=ExtResource("10_lwglg")]
@@ -533,7 +422,7 @@ theme = ExtResource("12_bnytv")
 theme_override_colors/default_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 theme_override_constants/underline_alpha = 0
 theme_override_fonts/normal_font = ExtResource("17_bnytv")
-theme_override_font_sizes/normal_font_size = 6
+theme_override_font_sizes/normal_font_size = 8
 bbcode_enabled = true
 text = "hello world [hint=\"{tooltip text displayed on hover}\"]test[/hint]
 "

@@ -87,10 +87,10 @@ offset_bottom = 39.0
 stat = 6
 click_type = 1
 value = 0.1999999999999994
-decimal_places = 2
-base_price_mult = 0.5999999999999982
-levels = 3
-price_scaling = 1.0999999999999968
+decimal_places = 1
+base_price_mult = 1.4999999999999984
+levels = 2
+price_scaling = 1.1999999999999964
 dependencies = [NodePath("../Blackhole17"), NodePath("../Blackhole10")]
 
 [node name="Blackhole9" parent="." unique_id=1284850217 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_icnuf")]
@@ -167,7 +167,7 @@ offset_bottom = 54.0
 stat = 3
 click_type = 1
 value = 0.999999999999997
-base_price_mult = 3.4999999999999925
+base_price_mult = 9.999999999999972
 dependencies = [NodePath("../Blackhole4")]
 
 [node name="Blackhole16" parent="." unique_id=616456032 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_icnuf")]
@@ -179,7 +179,7 @@ offset_bottom = 16.0
 stat = 2
 click_type = 1
 value = 0.999999999999997
-base_price_mult = 3.999999999999991
+base_price_mult = 7.999999999999979
 dependencies = [NodePath("../Blackhole11"), NodePath("../Blackhole19")]
 
 [node name="Blackhole17" parent="." unique_id=247285843 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_icnuf")]
@@ -220,7 +220,7 @@ offset_bottom = -17.0
 stat = 6
 click_type = 1
 value = 0.999999999999997
-base_price_mult = 1.299999999999996
+base_price_mult = 5.499999999999987
 price_scaling = 1.4999999999999956
 dependencies = [NodePath("../Blackhole11"), NodePath("../Blackhole13")]
 
@@ -235,7 +235,7 @@ click_type = 1
 value = 0.24999999999999925
 decimal_places = 2
 levels = 3
-price_scaling = 1.1999999999999964
+price_scaling = 1.299999999999996
 dependencies = [NodePath("../Blackhole30")]
 
 [node name="Blackhole21" parent="." unique_id=503448240 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_icnuf")]
@@ -288,10 +288,10 @@ offset_right = 128.0
 offset_bottom = -41.0
 stat = 2
 click_type = 1
-value = 1.2499999999999962
-decimal_places = 2
+value = 1.4999999999999956
+decimal_places = 1
 operation = 1
-base_price_mult = 2.4999999999999925
+base_price_mult = 5.999999999999985
 dependencies = [NodePath("../Blackhole17")]
 
 [node name="Blackhole30" parent="." unique_id=279183974 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_icnuf")]

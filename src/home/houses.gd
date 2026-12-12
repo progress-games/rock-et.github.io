@@ -5,6 +5,8 @@ const SMOKE = preload("uid://bvauyy1gmkio2")
 const OUT = Color("3e3546")
 var shader: ShaderMaterial
 
+signal all_on
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	shader = ShaderMaterial.new()
@@ -27,6 +29,9 @@ func toggle_house(h: TextureButton) -> void:
 		h.get_child(0).emitting = true
 		h.material.set_shader_parameter("replacement_colors", [Color("#f9c22b"),Color("#fbff86")])
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_UP)
+	
+	if get_children().all(func (x): return x.get_child(0).emitting):
+		all_on.emit()
 
 func setup_houses() -> void:
 	for house in get_children():

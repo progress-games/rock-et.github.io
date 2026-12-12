@@ -15,38 +15,53 @@
 [ext_resource type="PackedScene" uid="uid://c5oasiu33j677" path="res://mission/ui/new mineral/new_mineral.tscn" id="10_38egu"]
 [ext_resource type="Script" uid="uid://dyerngbhv3m16" path="res://common/objects/color_pair.gd" id="10_h5clw"]
 [ext_resource type="Texture2D" uid="uid://d4hs0rtr5p3eo" path="res://home/bg/dyrt/clouds/1.png" id="10_tkivi"]
+[ext_resource type="Script" uid="uid://dwxpgo5vcsalu" path="res://home/bg/dyrt/trees/trees.gd" id="11_cfc8j"]
 [ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="11_gem4s"]
+[ext_resource type="Texture2D" uid="uid://bboaxo3pnsb2w" path="res://home/bg/dyrt/trees/1.png" id="12_8orep"]
 [ext_resource type="Texture2D" uid="uid://m1ugyx5vngm4" path="res://home/state button/shadows/factory.png" id="12_alo3l"]
 [ext_resource type="Texture2D" uid="uid://btkf3hpc0m8at" path="res://home/bg/dyrt/bird_flapping.png" id="12_h5clw"]
+[ext_resource type="Shader" uid="uid://b4ad3pys5nyjy" path="res://common/shaders/mission_progress_flipped.gdshader" id="12_jdlwr"]
 [ext_resource type="PackedScene" uid="uid://brwlbko4b05bo" path="res://common/ui/garage.tscn" id="12_rx7t6"]
 [ext_resource type="PackedScene" uid="uid://cr7b114sxwa1o" path="res://common/ui/inventory/inventory.tscn" id="12_w3yus"]
+[ext_resource type="Texture2D" uid="uid://1oe5k5xn5elv" path="res://home/bg/dyrt/trees/2.png" id="13_jdlwr"]
+[ext_resource type="Texture2D" uid="uid://cwo054w03e3y6" path="res://home/bg/dyrt/trees/sapling1.png" id="14_jdlwr"]
 [ext_resource type="Texture2D" uid="uid://dponfbwkwlbva" path="res://home/state button/shadows/bleeg.png" id="14_lvx3t"]
 [ext_resource type="PackedScene" uid="uid://8ne0qmc4djhu" path="res://lab/lab.tscn" id="14_sa0j7"]
 [ext_resource type="Texture2D" uid="uid://ddntem8rt7d5u" path="res://home/state button/ship.png" id="14_vwkex"]
+[ext_resource type="Texture2D" uid="uid://ltykqchbhxb2" path="res://home/bg/dyrt/trees/3.png" id="14_wswvb"]
 [ext_resource type="Texture2D" uid="uid://dhcyaskdu5s33" path="res://home/state button/garage.png" id="15_3fn5m"]
+[ext_resource type="Texture2D" uid="uid://u7l777xq351k" path="res://home/bg/dyrt/trees/4.png" id="15_q2evk"]
 [ext_resource type="Texture2D" uid="uid://dfvns7jtbmbtw" path="res://home/state button/scientist.png" id="15_ua3a1"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="15_vwkex"]
+[ext_resource type="Texture2D" uid="uid://bf3rfmfqi611i" path="res://home/bg/dyrt/trees/sapling2.png" id="16_q2evk"]
 [ext_resource type="Texture2D" uid="uid://dwed86gp3j7hd" path="res://home/state button/shadows/exchange.png" id="16_tkivi"]
+[ext_resource type="Texture2D" uid="uid://bx6pnixf40okf" path="res://home/bg/dyrt/trees/5.png" id="16_tkxui"]
 [ext_resource type="Texture2D" uid="uid://csbmggi4h2686" path="res://home/state button/factory.png" id="16_w81oj"]
 [ext_resource type="PackedScene" uid="uid://bc3oo513bmmoi" path="res://home/game_complete.tscn" id="16_y3sm1"]
 [ext_resource type="Texture2D" uid="uid://der1cax46wyam" path="res://home/bg/dyrt/ouch.png" id="17_7osjk"]
 [ext_resource type="Texture2D" uid="uid://dkrysn0k4375o" path="res://home/state button/exchange.png" id="17_c53dv"]
+[ext_resource type="Texture2D" uid="uid://dwpl8uxxwwwpq" path="res://home/bg/dyrt/trees/6.png" id="17_j2ius"]
 [ext_resource type="Texture2D" uid="uid://1260ksvv12l1" path="res://home/state button/dirt_pile.png" id="17_jp1cr"]
 [ext_resource type="Texture2D" uid="uid://ckwt367f27ka4" path="res://home/bg/kruos/snow_line.png" id="17_txunx"]
 [ext_resource type="Script" uid="uid://cp2g7cdct5hhh" path="res://common/debug/add_days.gd" id="17_ua3a1"]
+[ext_resource type="Script" uid="uid://b3r1ujh8fv2t7" path="res://home/pizza_shop.gd" id="17_wot4j"]
 [ext_resource type="Texture2D" uid="uid://ch1n7ouc0fyli" path="res://home/state button/merchant.png" id="18_78tys"]
 [ext_resource type="Script" uid="uid://oq2canws0b8n" path="res://home/dirt_pile.gd" id="18_dx78i"]
+[ext_resource type="Texture2D" uid="uid://ngb6ong5ku6t" path="res://home/bg/dyrt/trees/7.png" id="18_hdttq"]
 [ext_resource type="Texture2D" uid="uid://cokjn4hq3xm4n" path="res://home/state button/igloo.png" id="18_j36fg"]
 [ext_resource type="Texture2D" uid="uid://fmus3pw16l55" path="res://home/state button/bleeg.png" id="18_mquvk"]
 [ext_resource type="Texture2D" uid="uid://bs657kxih0pex" path="res://home/state button/shadows/merchant.png" id="18_nuh0l"]
+[ext_resource type="Texture2D" uid="uid://bcm5x5vcolxvl" path="res://home/bg/dyrt/trees/sapling3.png" id="18_tkxui"]
 [ext_resource type="Texture2D" uid="uid://diwkqn1qbe3yo" path="res://home/state button/clicky.png" id="19_6x0py"]
+[ext_resource type="Texture2D" uid="uid://dt8ijg2gfmxis" path="res://home/bg/dyrt/trees/8.png" id="19_j7ug2"]
 [ext_resource type="Texture2D" uid="uid://48mpeamusiua" path="res://common/ui/settings/settings_cog.png" id="19_x1dwa"]
 [ext_resource type="Texture2D" uid="uid://bhdgjgti45l1l" path="res://home/state button/shikoba.png" id="20_j36fg"]
 [ext_resource type="Texture2D" uid="uid://ctp0u7d2j72xr" path="res://launch/assets/circle.png" id="20_k6pjq"]
+[ext_resource type="Texture2D" uid="uid://b01ekumprml80" path="res://home/bg/dyrt/trees/9.png" id="20_wb4i0"]
 [ext_resource type="PackedScene" uid="uid://22xs2nf7hfew" path="res://scientist/scientist.tscn" id="21_3fn5m"]
+[ext_resource type="Texture2D" uid="uid://7tgpgqbhtxkm" path="res://home/bg/dyrt/trees/10.png" id="21_h7gmb"]
 [ext_resource type="PackedScene" uid="uid://bb0or7kpjh8en" path="res://common/ui/mouse/mouse.tscn" id="22_2adkn"]
 [ext_resource type="PackedScene" uid="uid://co7o0mre535sn" path="res://exchange/exchange.tscn" id="23_4gdf1"]
-[ext_resource type="Texture2D" uid="uid://cdsn0r44r4ml5" path="res://home/bg/dyrt/trees.png" id="23_lmfty"]
 [ext_resource type="PackedScene" uid="uid://odabik5i777g" path="res://bleeg/bleeg.tscn" id="24_ua3a1"]
 [ext_resource type="Texture2D" uid="uid://ci1ogtt5qb64d" path="res://home/state button/shadows/ship.png" id="25_gem4s"]
 [ext_resource type="PackedScene" uid="uid://ht0m73d0g8i1" path="res://launch/launch.tscn" id="25_vwkex"]
@@ -57,6 +72,8 @@
 [ext_resource type="Texture2D" uid="uid://deoj0kefil28j" path="res://home/state button/alfheim/alfheim entrance.png" id="35_vy7jp"]
 [ext_resource type="Texture2D" uid="uid://dekqj2d14hlku" path="res://home/state button/alfheim/entrance shadow.png" id="36_k6pjq"]
 [ext_resource type="Texture2D" uid="uid://c72wy2nji8waa" path="res://home/state button/alfheim/alfheim.png" id="37_ifpeg"]
+[ext_resource type="BitMap" uid="uid://dhw27ud03rrup" path="res://home/bg/dyrt/ground_clickarea.png" id="37_tkxui"]
+[ext_resource type="Script" uid="uid://bscasni7svm8x" path="res://home/bg/dyrt/ground.gd" id="38_j2ius"]
 [ext_resource type="Script" uid="uid://dnehhgqtv6ur7" path="res://home/takeoff.gd" id="39_jmo0h"]
 [ext_resource type="Script" uid="uid://bf8lmx7oq3co6" path="res://home/bg/kruos/yeti.gd" id="40_70x0i"]
 [ext_resource type="Texture2D" uid="uid://caomctb2jjk6g" path="res://home/bg/kruos/kruos blizzard.png" id="40_oqqrd"]
@@ -70,13 +87,11 @@
 [ext_resource type="PackedScene" uid="uid://cl3id7v4js6cc" path="res://egg/egg.tscn" id="43_0h2jx"]
 [ext_resource type="Texture2D" uid="uid://b5w8n6jkk4hpy" path="res://home/state button/merchant_come_back.png" id="43_an4tq"]
 [ext_resource type="Texture2D" uid="uid://b3xjo6u1xgwq5" path="res://home/bg/kruos/yeti/face.png" id="43_p2luc"]
-[ext_resource type="Script" uid="uid://bsmwe5wf7rie1" path="res://home/river.gd" id="43_uu66a"]
-[ext_resource type="Texture2D" uid="uid://cpoofrujbv5oa" path="res://home/state button/ingame feedback.png" id="43_vis7q"]
+[ext_resource type="Script" uid="uid://bsmwe5wf7rie1" path="res://home/bg/dyrt/river.gd" id="43_uu66a"]
 [ext_resource type="AudioStream" uid="uid://dpaaoy6wb3lwa" path="res://resources/music/dyrt.mp3" id="44_0vo7o"]
 [ext_resource type="Texture2D" uid="uid://1ucwp7mr44wg" path="res://home/bg/kruos/yeti/eyes.png" id="44_5xksc"]
 [ext_resource type="Script" uid="uid://covvg6l8g3did" path="res://home/merchant_return.gd" id="44_kslfk"]
 [ext_resource type="AudioStream" uid="uid://bpo8crbov3ce0" path="res://resources/music/kruos.mp3" id="44_qq6fy"]
-[ext_resource type="Script" uid="uid://kisi5ufm7nrw" path="res://home/feedback.gd" id="45_b3h7h"]
 [ext_resource type="Texture2D" uid="uid://c8wptc4tg1du1" path="res://home/bg/kruos/yeti/exclamation_mark.png" id="45_c5fs0"]
 [ext_resource type="Texture2D" uid="uid://ccu7rqcdtf0qx" path="res://home/bg/kruos/kruos water.png" id="45_nfjx3"]
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="45_shcta"]
@@ -89,10 +104,12 @@
 [ext_resource type="Texture2D" uid="uid://ckouiwpbatap2" path="res://home/state button/bottom_fire.png" id="58_7osjk"]
 [ext_resource type="Texture2D" uid="uid://c1jg3vihoka4j" path="res://home/state button/top_fire.png" id="59_3q408"]
 [ext_resource type="Texture2D" uid="uid://e30i2yrmdibs" path="res://home/state button/amy.png" id="59_dx78i"]
+[ext_resource type="Texture2D" uid="uid://dme71gntejoup" path="res://home/state button/pizza.png" id="60_33wi0"]
 [ext_resource type="PackedScene" uid="uid://ctwc6uj5yietb" path="res://amy/amy.tscn" id="60_dnytk"]
 [ext_resource type="AudioStream" uid="uid://5irysxo8b1hm" path="res://resources/ambience/running_water.mp3" id="61_kidah"]
 [ext_resource type="Script" uid="uid://cceq6ltsfd1cv" path="res://home/houses.gd" id="62_hftu6"]
 [ext_resource type="PackedScene" uid="uid://bvauyy1gmkio2" path="res://home/bg/kruos/smoke.tscn" id="64_hftu6"]
+[ext_resource type="Texture2D" uid="uid://bgh0a36ru1wwm" path="res://home/state button/bar.png" id="66_bq8os"]
 [ext_resource type="Script" uid="uid://dc2kqyal5oyhi" path="res://home/bg/vulcan/eruption.gd" id="67_002lo"]
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="67_dnytk"]
 [ext_resource type="Script" uid="uid://b153m77obmyn6" path="res://home/vulcan_embark.gd" id="67_vo624"]
@@ -102,20 +119,58 @@
 [ext_resource type="Texture2D" uid="uid://crcernrtfsjlm" path="res://home/state button/repairs.png" id="69_uknij"]
 [ext_resource type="PackedScene" uid="uid://dn32wtt5xmmuk" path="res://bunker/bunker.tscn" id="70_kslfk"]
 [ext_resource type="PackedScene" uid="uid://cpstjciclc214" path="res://common/ui/paused/pause_menu.tscn" id="72_q0qpd"]
+[ext_resource type="Shader" uid="uid://b88yfqk2sa3th" path="res://common/shaders/ice_break.gdshader" id="73_j7ug2"]
 [ext_resource type="Texture2D" uid="uid://wiexjldhkc23" path="res://home/state button/bunker.png" id="73_koscc"]
 [ext_resource type="Texture2D" uid="uid://vtpruia6v4ta" path="res://home/bg/vulcan/volcano_top.png" id="73_vo624"]
+[ext_resource type="Texture2D" uid="uid://c4fxvmq7pbys0" path="res://home/bg/kruos/ice.png" id="74_wb4i0"]
 [ext_resource type="Shader" uid="uid://cdmcopg8wt56w" path="res://common/shaders/pulsating_ring.gdshader" id="75_bq8os"]
-[ext_resource type="Texture2D" uid="uid://cn8vcrxj14whs" path="res://common/camera/discord.png" id="78_kx1t8"]
-[ext_resource type="Texture2D" uid="uid://djl5yai72p1cw" path="res://common/camera/steam.png" id="78_qaylb"]
-[ext_resource type="Texture2D" uid="uid://c3lgy1qvp1vwh" path="res://common/camera/steam_outline.png" id="79_4c3x1"]
-[ext_resource type="Texture2D" uid="uid://dubwyemah2lmi" path="res://common/camera/discord_outline.png" id="79_eyjtd"]
+[ext_resource type="Script" uid="uid://cawnulh4m6imn" path="res://home/ice.gd" id="75_wb4i0"]
+[ext_resource type="Texture2D" uid="uid://ctrght1vs5ywx" path="res://home/state button/ufo.png" id="76_gamsq"]
+[ext_resource type="Script" uid="uid://dxmsaybdelqq7" path="res://home/click areas/click_areas.gd" id="76_ix4l8"]
+[ext_resource type="BitMap" uid="uid://cubos8ojvgclf" path="res://home/bg/kruos/click areas/green.png" id="76_un3v5"]
+[ext_resource type="Texture2D" uid="uid://dcarnt2age3tn" path="res://home/bg/kruos/mountain.png" id="76_yt82k"]
+[ext_resource type="BitMap" uid="uid://caawfuufe8awm" path="res://home/bg/kruos/click areas/path.png" id="77_ix4l8"]
+[ext_resource type="BitMap" uid="uid://bt2467onehks8" path="res://home/bg/kruos/click areas/snow.png" id="78_cvi1a"]
+[ext_resource type="Script" uid="uid://bh7ky4g5v0qb7" path="res://home/bg/kruos/ufo.gd" id="78_oad3h"]
+[ext_resource type="BitMap" uid="uid://cbdw2io3fb4sd" path="res://home/bg/kruos/click areas/water.png" id="79_2qbvf"]
 [ext_resource type="PackedScene" uid="uid://b84qd8gcgncry" path="res://floatie/floatie.tscn" id="80_5xksc"]
+[ext_resource type="Script" uid="uid://1imaeyc5f3uk" path="res://home/click areas/click_area.gd" id="83_6t7nd"]
 [ext_resource type="AudioStream" uid="uid://dc11knm7fg488" path="res://resources/music/thirdplanet.mp3" id="88_skscp"]
+[ext_resource type="Texture2D" uid="uid://biqw6gndusx53" path="res://home/bg/vulcan/lava.png" id="93_o8f3d"]
+[ext_resource type="Script" uid="uid://dcyigl8x0jcq7" path="res://home/rocks.gd" id="93_oc82m"]
+[ext_resource type="Texture2D" uid="uid://c4sqf0t7waxpc" path="res://home/bg/vulcan/rocks/1.png" id="93_oo648"]
+[ext_resource type="Shader" uid="uid://7k8808qqc0nc" path="res://common/shaders/remove_antialising.gdshader" id="93_wfv2r"]
+[ext_resource type="Texture2D" uid="uid://d4nmlqq7k1kco" path="res://home/bg/vulcan/volcano.png" id="94_neb3f"]
+[ext_resource type="Texture2D" uid="uid://v8brnlddj123" path="res://home/bg/vulcan/rocks/2.png" id="94_oc82m"]
 [ext_resource type="PackedScene" uid="uid://nd1exx4ojrsv" path="res://cutscenes/ending/ending.tscn" id="94_xsgnt"]
+[ext_resource type="Texture2D" uid="uid://djtnryxw6eql2" path="res://home/bg/vulcan/rocks/4.png" id="95_o8f3d"]
+[ext_resource type="Texture2D" uid="uid://dxqdf1egbhvht" path="res://home/bg/vulcan/rocks/5.png" id="96_neb3f"]
+[ext_resource type="Texture2D" uid="uid://2jhdgvh0ea5y" path="res://home/bg/vulcan/rocks/6.png" id="97_33wi0"]
 [ext_resource type="PackedScene" uid="uid://cfib0kvpw2v4q" path="res://home/bg/kruos/skiier.tscn" id="97_hrt0p"]
 [ext_resource type="PackedScene" uid="uid://dspvu71sbkkgc" path="res://stonehouse/stonehouse.tscn" id="97_uu66a"]
+[ext_resource type="Texture2D" uid="uid://d0c6nbn7y1h3u" path="res://home/bg/vulcan/rocks/7.png" id="98_wot4j"]
+[ext_resource type="Texture2D" uid="uid://bc6yhukbbr6kg" path="res://home/bg/vulcan/rocks/8.png" id="99_nb8b3"]
+[ext_resource type="Texture2D" uid="uid://cprnentfp5dc6" path="res://home/bg/vulcan/rocks/9.png" id="100_gamsq"]
+[ext_resource type="Texture2D" uid="uid://cff50vgrdv06j" path="res://home/bg/vulcan/rocks/11.png" id="101_yt82k"]
+[ext_resource type="Shader" uid="uid://dj6cbclt4vbgy" path="res://common/shaders/mission_progress.gdshader" id="102_mes0e"]
+[ext_resource type="Texture2D" uid="uid://db0m7vyee1kyu" path="res://home/bg/vulcan/rocks/12.png" id="102_oad3h"]
 [ext_resource type="PackedScene" uid="uid://dcmmvxkccix07" path="res://repairs/repairs.tscn" id="103_4c3x1"]
+[ext_resource type="Texture2D" uid="uid://covp2omo8b3kt" path="res://home/bg/vulcan/rocks/13.png" id="103_s872n"]
+[ext_resource type="Texture2D" uid="uid://cy0fh32afrud0" path="res://home/bg/vulcan/floatie_volcano_1.png" id="104_7gfx4"]
+[ext_resource type="Script" uid="uid://brrtvnokwwgm0" path="res://home/floatie_arms.gd" id="105_evnr1"]
+[ext_resource type="Texture2D" uid="uid://yckd71bxo2h3" path="res://home/state button/floatie_arms.png" id="106_jeqvh"]
+[ext_resource type="PackedScene" uid="uid://g1pr6mwwdmlc" path="res://bar/bar.tscn" id="110_xsgnt"]
+[ext_resource type="Texture2D" uid="uid://dvxjeqky73gxf" path="res://home/state button/upgrader.png" id="117_lyg3r"]
 [ext_resource type="AudioStream" uid="uid://ccupma0sn28x1" path="res://resources/music/thanks.mp3" id="119_wfv2r"]
+[ext_resource type="Script" uid="uid://dviy6nlkowxwi" path="res://home/bg/vulcan/lily.gd" id="123_6t7nd"]
+[ext_resource type="BitMap" uid="uid://b3u4gyc6dl152" path="res://home/bg/vulcan/lava_click.png" id="123_a5cao"]
+[ext_resource type="BitMap" uid="uid://dcq0iksqii6js" path="res://home/bg/vulcan/rock_click.png" id="124_o5xfh"]
+[ext_resource type="Texture2D" uid="uid://bai0qk0itc1le" path="res://home/state button/lily.png" id="125_o5xfh"]
+[ext_resource type="Script" uid="uid://onkobs4vviwv" path="res://home/floatie.gd" id="129_evnr1"]
+[ext_resource type="PackedScene" uid="uid://bxo0727w7h104" path="res://pizza shop/pizza_shop.tscn" id="146_nb8b3"]
+[ext_resource type="PackedScene" uid="uid://i1n6nf2uf6ka" path="res://ufo/ufo.tscn" id="150_s872n"]
+[ext_resource type="PackedScene" uid="uid://2ex60rcjma5i" path="res://lily/lily.tscn" id="156_63iki"]
+[ext_resource type="PackedScene" uid="uid://dmory6mcboqun" path="res://merging/merging.tscn" id="159_bylpf"]
 
 [sub_resource type="Resource" id="Resource_kbb8m"]
 script = ExtResource("3_dwb1f")
@@ -225,6 +280,7 @@ state_button = NodePath("Background/Dyrt/StateButtons/Settings")
 state = 9
 fade_inventory = true
 popup = NodePath("Popups/Settings")
+use_new_thing = false
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="Resource" id="Resource_alo3l"]
@@ -299,6 +355,7 @@ state_button = NodePath("Background/Kruos/StateButtons/Embark")
 state = 5
 popup_requirement = SubResource("Resource_an4tq")
 popup = NodePath("Popups/Launch")
+use_new_thing = false
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="Resource" id="Resource_shcta"]
@@ -306,6 +363,7 @@ script = ExtResource("2_3fn5m")
 state_button = NodePath("Background/Kruos/StateButtons/Settings")
 state = 9
 popup = NodePath("Popups/Settings")
+use_new_thing = false
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="Resource" id="Resource_2uwvr"]
@@ -316,10 +374,12 @@ metadata/_custom_type_script = "uid://bt4osawyjbmwf"
 
 [sub_resource type="Resource" id="Resource_skscp"]
 script = ExtResource("2_3fn5m")
-state_button = NodePath("Background/Vulcan/StateButtons/Embark")
+state_button = NodePath("Background/Vulcan/Rocks/TextureButton11/Embark")
 state = 5
+mineral = 11
 popup_requirement = SubResource("Resource_2uwvr")
 popup = NodePath("Popups/Launch")
+use_new_thing = false
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="Resource" id="Resource_5xksc"]
@@ -346,7 +406,7 @@ metadata/_custom_type_script = "uid://bt4osawyjbmwf"
 
 [sub_resource type="Resource" id="Resource_cbgn4"]
 script = ExtResource("2_3fn5m")
-state_button = NodePath("Background/Vulcan/StateButtons/Amy")
+state_button = NodePath("Background/Vulcan/Rocks/TextureButton8/Amy")
 state = 17
 mineral = 12
 show_requirement = SubResource("Resource_dnytk")
@@ -359,6 +419,7 @@ state_button = NodePath("Background/Vulcan/StateButtons/Settings")
 state = 9
 fade_inventory = true
 popup = NodePath("Popups/Settings")
+use_new_thing = false
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="Resource" id="Resource_iudsh"]
@@ -369,7 +430,7 @@ metadata/_custom_type_script = "uid://bt4osawyjbmwf"
 
 [sub_resource type="Resource" id="Resource_uknij"]
 script = ExtResource("2_3fn5m")
-state_button = NodePath("Background/Vulcan/StateButtons/Spire")
+state_button = NodePath("Background/Vulcan/Rocks/TextureButton6/Spire")
 state = 18
 mineral = 14
 show_requirement = SubResource("Resource_iudsh")
@@ -384,7 +445,7 @@ metadata/_custom_type_script = "uid://bt4osawyjbmwf"
 
 [sub_resource type="Resource" id="Resource_hftu6"]
 script = ExtResource("2_3fn5m")
-state_button = NodePath("Background/Vulcan/StateButtons/Repairs")
+state_button = NodePath("Background/Vulcan/Rocks/TextureButton4/Repairs")
 state = 19
 mineral = 15
 show_requirement = SubResource("Resource_nfjx3")
@@ -403,6 +464,60 @@ state = 15
 mineral = 10
 show_requirement = SubResource("Resource_002lo")
 popup = NodePath("Popups/Bunker")
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_wfv2r"]
+script = ExtResource("3_dwb1f")
+requirement_type = 1
+mineral = 13
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
+[sub_resource type="Resource" id="Resource_3fwns"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Kruos/StateButtons/Bar")
+state = 20
+mineral = 13
+show_requirement = SubResource("Resource_wfv2r")
+popup = NodePath("Popups/Bar")
+popup_direction = 1
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_jeqvh"]
+script = ExtResource("3_dwb1f")
+requirement_type = 2
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
+[sub_resource type="Resource" id="Resource_mes0e"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Kruos/Kruos/Mountain/UFO")
+state = 22
+mineral = 7
+show_requirement = SubResource("Resource_jeqvh")
+fade_inventory = true
+popup = NodePath("Popups/UFO")
+use_new_thing = false
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_lyg3r"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Vulcan/Rocks/Lily/Lily")
+state = 23
+mineral = 11
+popup = NodePath("Popups/Lily")
+metadata/_custom_type_script = "uid://6b5b7sasy01d"
+
+[sub_resource type="Resource" id="Resource_7tni5"]
+script = ExtResource("3_dwb1f")
+requirement_type = 2
+metadata/_custom_type_script = "uid://bt4osawyjbmwf"
+
+[sub_resource type="Resource" id="Resource_oholg"]
+script = ExtResource("2_3fn5m")
+state_button = NodePath("Background/Vulcan/Rocks/TextureButton7/Upgrader")
+state = 24
+mineral = 11
+show_requirement = SubResource("Resource_7tni5")
+popup = NodePath("Popups/Upgrading")
 metadata/_custom_type_script = "uid://6b5b7sasy01d"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vy7jp"]
@@ -440,6 +555,25 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nb8b3"]
+shader = ExtResource("15_vwkex")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_6t7nd"]
+colors = PackedColorArray(0.13725491, 0.56078434, 0.37254903, 1, 0.61960787, 0.27058825, 0.22352941, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_63iki"]
+gradient = SubResource("Gradient_6t7nd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wswvb"]
+shader = ExtResource("12_jdlwr")
+shader_parameter/progress = 1.0
 
 [sub_resource type="Resource" id="Resource_kidah"]
 script = ExtResource("10_h5clw")
@@ -1116,7 +1250,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"default",
-"speed": 3.0
+"speed": 2.0
 }]
 
 [sub_resource type="Gradient" id="Gradient_txunx"]
@@ -1394,6 +1528,98 @@ _data = {
 &"go down the mountain": SubResource("Animation_7osjk")
 }
 
+[sub_resource type="Animation" id="Animation_yt82k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(253, 3350)]
+}
+
+[sub_resource type="Animation" id="Animation_oad3h"]
+resource_name = "floatin"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(253, 12), Vector2(253, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s872n"]
+_data = {
+&"RESET": SubResource("Animation_yt82k"),
+&"floatin": SubResource("Animation_oad3h")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h7gmb"]
+shader = ExtResource("73_j7ug2")
+shader_parameter/cracks = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/water_colour = Color(0.3019608, 0.39607844, 0.7058824, 1)
+shader_parameter/pull_towards = Vector2(1, 0.6)
+
+[sub_resource type="Gradient" id="Gradient_ix4l8"]
+colors = PackedColorArray(0.08627451, 0.3529412, 0.29803923, 1, 0.13725491, 0.5647059, 0.3882353, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cvi1a"]
+gradient = SubResource("Gradient_ix4l8")
+
+[sub_resource type="Resource" id="Resource_63iki"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_cvi1a")
+sfx = 67
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
+[sub_resource type="Gradient" id="Gradient_2qbvf"]
+colors = PackedColorArray(0.5882353, 0.42352942, 0.42352942, 1, 0.48, 0.3456, 0.3456, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5egjt"]
+gradient = SubResource("Gradient_2qbvf")
+
+[sub_resource type="Resource" id="Resource_bylpf"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_5egjt")
+sfx = 68
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
+[sub_resource type="Gradient" id="Gradient_6nak2"]
+colors = PackedColorArray(0.78039217, 0.8627451, 0.8156863, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d5ta3"]
+gradient = SubResource("Gradient_6nak2")
+
+[sub_resource type="Resource" id="Resource_o7eif"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_d5ta3")
+sfx = 67
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
+[sub_resource type="Gradient" id="Gradient_3hl48"]
+colors = PackedColorArray(0.28235295, 0.2901961, 0.46666667, 1, 0.3019608, 0.39607844, 0.7058824, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4ixg7"]
+gradient = SubResource("Gradient_3hl48")
+
+[sub_resource type="Resource" id="Resource_6hj51"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_4ixg7")
+sfx = 46
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_un3v5"]
 atlas = ExtResource("37_ifpeg")
 region = Rect2(9, 0, 5, 5)
@@ -1546,6 +1772,88 @@ colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 [sub_resource type="Gradient" id="Gradient_vo624"]
 colors = PackedColorArray(0.17211533, 0.1721153, 0.1721153, 1, 0.8192276, 0.81922776, 0.8192277, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_33wi0"]
+atlas = ExtResource("93_o8f3d")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wot4j"]
+atlas = ExtResource("93_o8f3d")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb8b3"]
+atlas = ExtResource("93_o8f3d")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gamsq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33wi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wot4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb8b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wot4j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_vwddu"]
+colors = PackedColorArray(0.68235296, 0.13725491, 0.20392157, 1, 0.9843137, 0.41960785, 0.11372549, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6t7nd"]
+gradient = SubResource("Gradient_vwddu")
+
+[sub_resource type="Resource" id="Resource_7gfx4"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_6t7nd")
+sfx = 71
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
+[sub_resource type="Gradient" id="Gradient_63iki"]
+colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 0.24313726, 0.20784314, 0.27450982, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lyg3r"]
+gradient = SubResource("Gradient_63iki")
+
+[sub_resource type="Resource" id="Resource_evnr1"]
+script = ExtResource("83_6t7nd")
+gradient = SubResource("GradientTexture1D_lyg3r")
+sfx = 72
+metadata/_custom_type_script = "uid://1imaeyc5f3uk"
+
+[sub_resource type="Gradient" id="Gradient_a5cao"]
+colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 0.24313726, 0.20784314, 0.27450982, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o5xfh"]
+gradient = SubResource("Gradient_a5cao")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ckbgr"]
+shader = ExtResource("102_mes0e")
+shader_parameter/progress = 0.0
+shader_parameter/color = Color(0, 0, 0, 0)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vwddu"]
+shader = ExtResource("102_mes0e")
+shader_parameter/progress = 0.0
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
 [sub_resource type="Animation" id="Animation_c5fs0"]
 length = 0.001
 tracks/0/type = "value"
@@ -1558,19 +1866,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(40, -624)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../FloatieShadow:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(40, -623)]
 }
 
 [sub_resource type="Animation" id="Animation_jp1cr"]
@@ -1587,19 +1883,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(40, -620), Vector2(40, -625)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../FloatieShadow:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 2.9666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.3, 1)]
+"values": [Vector2(40, -623), Vector2(40, -620)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dx78i"]
@@ -1660,14 +1944,10 @@ shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xmqgs"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g7p1l"]
-shader = ExtResource("15_vwkex")
-shader_parameter/color = Color(0.9843137, 1, 0.5254902, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 1
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3fwns"]
+shader = ExtResource("93_wfv2r")
+shader_parameter/colour = Color(0.13725491, 0.5647059, 0.3882353, 1)
+shader_parameter/opaque = 0.0
 
 [sub_resource type="AudioEffectEQ" id="AudioEffectEQ_qq6fy"]
 band_db/32_hz = 15.0
@@ -1679,14 +1959,11 @@ band_db/10000_hz = -30.0
 [node name="Home" type="Node2D" unique_id=1286417507]
 process_mode = 3
 script = ExtResource("1_j7a05")
-default_planet = 2
 clicky_positions = Array[Vector2]([Vector2(122, 1431), Vector2(42, 1481), Vector2(7, 1469), Vector2(6, 1427), Vector2(214, 1397), Vector2(305, 1426), Vector2(122, 1431), Vector2(122, 1431)])
 skip_opening = true
-demo_mode = true
-managed_states = Array[ExtResource("2_3fn5m")]([SubResource("Resource_w81oj"), SubResource("Resource_vwkex"), SubResource("Resource_3fn5m"), SubResource("Resource_ua3a1"), SubResource("Resource_hqhiy"), SubResource("Resource_c53dv"), SubResource("Resource_cop0e"), SubResource("Resource_x1dwa"), SubResource("Resource_j36fg"), SubResource("Resource_6x0py"), SubResource("Resource_xmvcx"), SubResource("Resource_k6pjq"), SubResource("Resource_kslfk"), SubResource("Resource_shcta"), SubResource("Resource_skscp"), SubResource("Resource_c5fs0"), SubResource("Resource_cbgn4"), SubResource("Resource_7osjk"), SubResource("Resource_uknij"), SubResource("Resource_hftu6"), SubResource("Resource_bq8os")])
+managed_states = Array[ExtResource("2_3fn5m")]([SubResource("Resource_w81oj"), SubResource("Resource_vwkex"), SubResource("Resource_3fn5m"), SubResource("Resource_ua3a1"), SubResource("Resource_hqhiy"), SubResource("Resource_c53dv"), SubResource("Resource_cop0e"), SubResource("Resource_x1dwa"), SubResource("Resource_j36fg"), SubResource("Resource_6x0py"), SubResource("Resource_xmvcx"), SubResource("Resource_k6pjq"), SubResource("Resource_kslfk"), SubResource("Resource_shcta"), SubResource("Resource_skscp"), SubResource("Resource_c5fs0"), SubResource("Resource_cbgn4"), SubResource("Resource_7osjk"), SubResource("Resource_uknij"), SubResource("Resource_hftu6"), SubResource("Resource_bq8os"), SubResource("Resource_3fwns"), SubResource("Resource_mes0e"), SubResource("Resource_lyg3r"), SubResource("Resource_oholg")])
 
 [node name="Lazy" type="Node2D" parent="." unique_id=1111754405]
-visible = false
 z_index = -5
 position = Vector2(1291, -641)
 
@@ -1788,10 +2065,283 @@ attenuation = 1.5691682
 position = Vector2(160, 3085)
 texture = ExtResource("6_j0e3q")
 
-[node name="Trees" type="Sprite2D" parent="Background/Dyrt/Sky" unique_id=271197856]
+[node name="GroundClick" type="TextureButton" parent="Background/Dyrt/Sky" unique_id=1188029819]
+offset_top = 2970.0
+offset_right = 321.0
+offset_bottom = 3200.0
+texture_click_mask = ExtResource("37_tkxui")
+script = ExtResource("38_j2ius")
+
+[node name="River" type="TextureButton" parent="Background/Dyrt/Sky" unique_id=529298414]
+offset_top = 3020.0
+offset_right = 320.0
+offset_bottom = 3200.0
+texture_click_mask = ExtResource("42_ub4s1")
+script = ExtResource("43_uu66a")
+
+[node name="PizzaShop" type="TextureButton" parent="Background/Dyrt/Sky" unique_id=2007908022]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_nb8b3")
+offset_left = 280.0
+offset_top = 3111.0
+offset_right = 320.0
+offset_bottom = 3171.0
+texture_normal = ExtResource("60_33wi0")
+script = ExtResource("17_wot4j")
+
+[node name="Trees" type="Control" parent="Background/Dyrt/Sky" unique_id=1208931721]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 3026.0
+offset_right = 40.0
+offset_bottom = 3066.0
+script = ExtResource("11_cfc8j")
+c = SubResource("GradientTexture1D_63iki")
+
+[node name="TextureButton" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=1501806669]
+material = SubResource("ShaderMaterial_wswvb")
+layout_mode = 0
+offset_left = 155.0
+offset_top = 126.0
+offset_right = 195.0
+offset_bottom = 184.0
+texture_normal = ExtResource("12_8orep")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton" unique_id=1031680852]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 28.0
+offset_right = 31.0
+offset_bottom = 48.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureButton2" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=819317550]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 125.0
+offset_right = 159.0
+offset_bottom = 181.0
+texture_normal = ExtResource("13_jdlwr")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton2" unique_id=1494848903]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 29.0
+offset_right = 23.0
+offset_bottom = 49.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
+
+[node name="TextureButton3" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=2133411357]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 97.0
+offset_right = 151.0
+offset_bottom = 171.0
+texture_normal = ExtResource("14_wswvb")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton3" unique_id=876547432]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 41.0
+offset_right = 23.0
+offset_bottom = 59.0
+texture = ExtResource("18_tkxui")
+
+[node name="TextureButton4" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=2002821674]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 112.0
+offset_right = 126.0
+offset_bottom = 186.0
+texture_normal = ExtResource("15_q2evk")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton4" unique_id=378452450]
+visible = false
+layout_mode = 0
+offset_left = 11.0
+offset_top = 36.0
+offset_right = 25.0
+offset_bottom = 56.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureButton5" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=244223353]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 78.0
+offset_right = 115.0
+offset_bottom = 152.0
+texture_normal = ExtResource("16_tkxui")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton5" unique_id=535567357]
+visible = false
+layout_mode = 0
+offset_top = 17.0
+offset_right = 40.0
+offset_bottom = 57.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
+
+[node name="TextureButton6" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=901157003]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 63.0
+offset_right = 123.0
+offset_bottom = 108.0
+texture_normal = ExtResource("17_j2ius")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton6" unique_id=518504569]
+visible = false
+layout_mode = 0
+offset_left = -13.0
+offset_top = 10.0
+offset_right = 27.0
+offset_bottom = 50.0
+texture = ExtResource("18_tkxui")
+stretch_mode = 3
+
+[node name="TextureButton7" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=1313784200]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 56.0
+offset_right = 97.0
+offset_bottom = 96.0
+texture_normal = ExtResource("18_hdttq")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton7" unique_id=643458880]
+visible = false
+layout_mode = 0
+offset_left = -6.0
+offset_top = 7.0
+offset_right = 34.0
+offset_bottom = 47.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureButton8" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=1074034174]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 43.0
+offset_right = 113.0
+offset_bottom = 87.0
+texture_normal = ExtResource("19_j7ug2")
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton8" unique_id=1983386755]
+visible = false
+layout_mode = 0
+offset_left = -8.0
+offset_top = 16.0
+offset_right = 32.0
+offset_bottom = 56.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
+
+[node name="TextureButton9" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=563185365]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 75.0
+offset_right = 320.0
+offset_bottom = 159.0
+texture_normal = ExtResource("20_wb4i0")
+
+[node name="Control" type="Control" parent="Background/Dyrt/Sky/Trees/TextureButton9" unique_id=1621742442]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton9/Control" unique_id=1563306596]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 39.0
+offset_right = 29.0
+offset_bottom = 59.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton9/Control" unique_id=702129494]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 47.0
+offset_right = 50.0
+offset_bottom = 67.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton9/Control" unique_id=686258767]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 30.0
+offset_right = 43.0
+offset_bottom = 50.0
+texture = ExtResource("18_tkxui")
+stretch_mode = 3
+
+[node name="TextureButton10" type="TextureButton" parent="Background/Dyrt/Sky/Trees" unique_id=1512250070]
 z_index = 1
-position = Vector2(160, 3085)
-texture = ExtResource("23_lmfty")
+layout_mode = 0
+offset_top = 96.0
+offset_right = 60.0
+offset_bottom = 174.0
+texture_normal = ExtResource("21_h7gmb")
+
+[node name="Control2" type="Control" parent="Background/Dyrt/Sky/Trees/TextureButton10" unique_id=1984632702]
+visible = false
+anchors_preset = 0
+offset_left = -8.0
+offset_top = 14.0
+offset_right = 32.0
+offset_bottom = 54.0
+
+[node name="TextureRect" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton10/Control2" unique_id=1635499524]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 39.0
+offset_right = 29.0
+offset_bottom = 59.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton10/Control2" unique_id=369407189]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 47.0
+offset_right = 50.0
+offset_bottom = 67.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton10/Control2" unique_id=750351400]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 30.0
+offset_right = 43.0
+offset_bottom = 50.0
+texture = ExtResource("18_tkxui")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton10/Control2" unique_id=1682357006]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 22.0
+offset_right = 26.0
+offset_bottom = 42.0
+texture = ExtResource("14_jdlwr")
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="Background/Dyrt/Sky/Trees/TextureButton10/Control2" unique_id=851534880]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 9.0
+offset_right = 29.0
+offset_bottom = 29.0
+texture = ExtResource("16_q2evk")
+stretch_mode = 3
 
 [node name="SkyAnim" type="Node2D" parent="Background/Dyrt/Sky" unique_id=1014778286]
 z_index = 1
@@ -1844,12 +2394,35 @@ position = Vector2(28, -15)
 rotation = -2.7783682
 texture = ExtResource("14_vwkex")
 
-[node name="River" type="TextureButton" parent="Background/Dyrt" unique_id=529298414]
-offset_top = 3020.0
-offset_right = 320.0
-offset_bottom = 3200.0
-texture_click_mask = ExtResource("42_ub4s1")
-script = ExtResource("43_uu66a")
+[node name="SkyLeft" type="Sprite2D" parent="Background/Dyrt" unique_id=1271992425]
+position = Vector2(-320, 0)
+texture = ExtResource("5_alo3l")
+centered = false
+
+[node name="SkyRight" type="Sprite2D" parent="Background/Dyrt" unique_id=371760341]
+position = Vector2(320, 0)
+texture = ExtResource("5_alo3l")
+centered = false
+
+[node name="SkyLeft2" type="Sprite2D" parent="Background/Dyrt" unique_id=1018022913]
+position = Vector2(-320, -3679)
+texture = ExtResource("5_alo3l")
+centered = false
+
+[node name="SkyRight2" type="Sprite2D" parent="Background/Dyrt" unique_id=1555520842]
+position = Vector2(320, -3679)
+texture = ExtResource("5_alo3l")
+centered = false
+
+[node name="SkyLeft3" type="Sprite2D" parent="Background/Dyrt" unique_id=1226704159]
+position = Vector2(-320, -7576)
+texture = ExtResource("5_alo3l")
+centered = false
+
+[node name="SkyRight3" type="Sprite2D" parent="Background/Dyrt" unique_id=1323066622]
+position = Vector2(320, -7576)
+texture = ExtResource("5_alo3l")
+centered = false
 
 [node name="StateButtons" type="Control" parent="Background/Dyrt" unique_id=1625484289]
 layout_mode = 3
@@ -2010,7 +2583,7 @@ centered = false
 position = Vector2(160, 3406)
 sprite_frames = SubResource("SpriteFrames_60pte")
 autoplay = "default"
-frame_progress = 0.3736575
+frame_progress = 0.97444385
 
 [node name="KruosBlizzard" type="Sprite2D" parent="Background/Kruos/Kruos" unique_id=531889558]
 visible = false
@@ -2151,6 +2724,81 @@ offset_bottom = 3363.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background/Kruos/Kruos/Skiiers/Skiier2" unique_id=320625391]
 libraries/ = SubResource("AnimationLibrary_3q408")
+
+[node name="Mountain" type="TextureRect" parent="Background/Kruos/Kruos" unique_id=1196865190]
+offset_top = 3336.0
+offset_right = 86.0
+offset_bottom = 3426.0
+texture = ExtResource("76_yt82k")
+
+[node name="UFO" type="TextureButton" parent="Background/Kruos/Kruos/Mountain" unique_id=1435163381]
+visible = false
+show_behind_parent = true
+layout_mode = 0
+offset_left = 253.0
+offset_top = 3350.0
+offset_right = 285.0
+offset_bottom = 3368.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("76_gamsq")
+stretch_mode = 3
+script = ExtResource("78_oad3h")
+offscreen_pos = Vector2(327, -16)
+final_pos = Vector2(253, 12)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/Kruos/Kruos/Mountain/UFO" unique_id=913683428]
+libraries/ = SubResource("AnimationLibrary_s872n")
+
+[node name="Ice" type="TextureButton" parent="Background/Kruos" unique_id=960005190]
+material = SubResource("ShaderMaterial_h7gmb")
+offset_left = 80.0
+offset_top = 3316.0
+offset_right = 320.0
+offset_bottom = 3556.0
+texture_normal = ExtResource("74_wb4i0")
+script = ExtResource("75_wb4i0")
+
+[node name="ClickAreas" type="Control" parent="Background/Kruos" unique_id=105219055 node_paths=PackedStringArray("click_areas")]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -27.0
+offset_right = 40.0
+offset_bottom = 13.0
+script = ExtResource("76_ix4l8")
+click_areas = {
+NodePath("Green"): SubResource("Resource_63iki"),
+NodePath("Path"): SubResource("Resource_bylpf"),
+NodePath("Snow"): SubResource("Resource_o7eif"),
+NodePath("Water"): SubResource("Resource_6hj51")
+}
+
+[node name="Green" type="TextureButton" parent="Background/Kruos/ClickAreas" unique_id=240485871]
+layout_mode = 0
+offset_top = 3343.0
+offset_right = 320.0
+offset_bottom = 3523.0
+texture_click_mask = ExtResource("76_un3v5")
+
+[node name="Path" type="TextureButton" parent="Background/Kruos/ClickAreas" unique_id=285443510]
+layout_mode = 0
+offset_top = 3343.0
+offset_right = 320.0
+offset_bottom = 3523.0
+texture_click_mask = ExtResource("77_ix4l8")
+
+[node name="Snow" type="TextureButton" parent="Background/Kruos/ClickAreas" unique_id=1079441475]
+layout_mode = 0
+offset_top = 3343.0
+offset_right = 320.0
+offset_bottom = 3523.0
+texture_click_mask = ExtResource("78_cvi1a")
+
+[node name="Water" type="TextureButton" parent="Background/Kruos/ClickAreas" unique_id=637273818]
+layout_mode = 0
+offset_top = 3343.0
+offset_right = 320.0
+offset_bottom = 3523.0
+texture_click_mask = ExtResource("79_2qbvf")
 
 [node name="StateButtons" type="Control" parent="Background/Kruos" unique_id=1345848168]
 layout_mode = 3
@@ -2390,6 +3038,14 @@ offset_right = 315.0
 offset_bottom = 1491.0
 texture_normal = ExtResource("19_x1dwa")
 
+[node name="Bar" type="TextureButton" parent="Background/Kruos/StateButtons" unique_id=1458481932]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 1415.0
+offset_right = 248.0
+offset_bottom = 1481.0
+texture_normal = ExtResource("66_bq8os")
+
 [node name="Embark" type="TextureButton" parent="Background/Kruos/StateButtons" unique_id=800016226]
 layout_mode = 0
 offset_left = 139.0
@@ -2421,11 +3077,11 @@ offset_bottom = 1504.0
 position = Vector2(0, -7803)
 
 [node name="VulcanFull" type="Sprite2D" parent="Background/Vulcan" unique_id=2111068645]
-position = Vector2(160, -1000)
+position = Vector2(160, -200)
 texture = ExtResource("54_jp1cr")
 
 [node name="Smoke" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull" unique_id=230007315]
-position = Vector2(78, 1162)
+position = Vector2(79, 363)
 amount = 1000
 lifetime = 6.0
 visibility_rect = Rect2(-25, -100, 50, 200)
@@ -2433,6 +3089,7 @@ process_material = SubResource("ParticleProcessMaterial_3fwns")
 
 [node name="Eruption" type="Node2D" parent="Background/Vulcan/VulcanFull" unique_id=644132525]
 visible = false
+position = Vector2(1, -797)
 script = ExtResource("67_002lo")
 
 [node name="LavaLeft" type="GPUParticles2D" parent="Background/Vulcan/VulcanFull/Eruption" unique_id=963091532]
@@ -2522,6 +3179,245 @@ angle_min = -35.0
 angle_max = -35.0
 color_initial_ramp = SubResource("Gradient_vo624")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background/Vulcan/VulcanFull" unique_id=342002691]
+position = Vector2(0, 409)
+sprite_frames = SubResource("SpriteFrames_gamsq")
+autoplay = "default"
+
+[node name="Volcano" type="Sprite2D" parent="Background/Vulcan/VulcanFull" unique_id=2120501940]
+position = Vector2(0, 409)
+texture = ExtResource("94_neb3f")
+
+[node name="ClickAreas" type="Control" parent="Background/Vulcan" unique_id=1069147460 node_paths=PackedStringArray("click_areas")]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -27.0
+offset_right = 40.0
+offset_bottom = 13.0
+script = ExtResource("76_ix4l8")
+click_areas = {
+NodePath("Lava"): SubResource("Resource_7gfx4"),
+NodePath("Rocks"): SubResource("Resource_evnr1")
+}
+
+[node name="Lava" type="TextureButton" parent="Background/Vulcan/ClickAreas" unique_id=1416163421]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 332.0
+texture_click_mask = ExtResource("123_a5cao")
+
+[node name="Rocks" type="TextureButton" parent="Background/Vulcan/ClickAreas" unique_id=2113733225]
+layout_mode = 0
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 332.0
+texture_click_mask = ExtResource("124_o5xfh")
+
+[node name="FloatieArms" type="TextureButton" parent="Background/Vulcan" unique_id=1007770833]
+offset_left = 286.0
+offset_top = 153.0
+offset_right = 320.0
+offset_bottom = 183.0
+texture_normal = ExtResource("104_7gfx4")
+script = ExtResource("105_evnr1")
+gradient = SubResource("GradientTexture1D_lyg3r")
+
+[node name="FloatieArms2" type="Sprite2D" parent="Background/Vulcan/FloatieArms" unique_id=285347890]
+show_behind_parent = true
+position = Vector2(17, 21)
+texture = ExtResource("106_jeqvh")
+
+[node name="Rocks" type="Control" parent="Background/Vulcan" unique_id=773897836]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2.0
+offset_top = 185.0
+offset_right = 38.0
+offset_bottom = 225.0
+script = ExtResource("93_oc82m")
+gradient = SubResource("GradientTexture1D_o5xfh")
+
+[node name="TextureButton" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=2038843959]
+material = SubResource("ShaderMaterial_ckbgr")
+layout_mode = 0
+offset_left = 35.0
+offset_top = 41.0
+offset_right = 75.0
+offset_bottom = 71.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("93_oo648")
+
+[node name="Lily" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1637225697]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 41.0
+offset_right = 137.0
+offset_bottom = 71.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("94_oc82m")
+
+[node name="Lily" type="TextureButton" parent="Background/Vulcan/Rocks/Lily" unique_id=1215247785]
+material = SubResource("ShaderMaterial_vwddu")
+layout_mode = 0
+offset_left = 10.0
+offset_top = -26.0
+offset_right = 34.0
+offset_bottom = -4.0
+texture_normal = ExtResource("125_o5xfh")
+script = ExtResource("123_6t7nd")
+
+[node name="TextureButton3" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1004530372]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 43.0
+offset_right = 183.0
+offset_bottom = 65.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("95_o8f3d")
+
+[node name="TextureButton4" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1030591949]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 53.0
+offset_right = 243.0
+offset_bottom = 93.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("96_neb3f")
+
+[node name="Repairs" type="TextureButton" parent="Background/Vulcan/Rocks/TextureButton4" unique_id=929011578]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -16.0
+offset_right = 73.0
+offset_bottom = 24.0
+texture_normal = ExtResource("69_uknij")
+
+[node name="TextureButton5" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=397436918]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 39.0
+offset_right = 322.0
+offset_bottom = 57.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("97_33wi0")
+
+[node name="TextureButton6" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1560646873]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 70.0
+offset_right = 322.0
+offset_bottom = 114.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("98_wot4j")
+
+[node name="Spire" type="TextureButton" parent="Background/Vulcan/Rocks/TextureButton6" unique_id=1104982434]
+layout_mode = 0
+offset_left = 29.0
+offset_top = -88.0
+offset_right = 81.0
+offset_bottom = 18.0
+texture_normal = ExtResource("68_ub4s1")
+
+[node name="TextureButton7" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1196621339]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 93.0
+offset_right = 190.0
+offset_bottom = 123.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("99_nb8b3")
+
+[node name="Upgrader" type="TextureButton" parent="Background/Vulcan/Rocks/TextureButton7" unique_id=1044388870]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -15.0
+offset_right = 51.0
+offset_bottom = 15.0
+texture_normal = ExtResource("117_lyg3r")
+
+[node name="CPUParticles2D2" parent="Background/Vulcan/Rocks/TextureButton7/Upgrader" unique_id=537333192 instance=ExtResource("64_hftu6")]
+show_behind_parent = true
+position = Vector2(41, 4)
+amount = 8
+direction = Vector2(0, -1)
+
+[node name="TextureButton8" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=633469547]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 90.0
+offset_right = 120.0
+offset_bottom = 114.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("100_gamsq")
+
+[node name="Amy" type="TextureButton" parent="Background/Vulcan/Rocks/TextureButton8" unique_id=1102981598]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -29.0
+offset_right = 50.0
+offset_bottom = 17.0
+texture_normal = ExtResource("59_dx78i")
+
+[node name="TextureButton9" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=1912262005]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 19.0
+offset_right = 150.0
+offset_bottom = 49.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("101_yt82k")
+
+[node name="TextureButton10" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=56507841]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 25.0
+offset_right = 77.0
+offset_bottom = 39.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("102_oad3h")
+
+[node name="FloatieShadow" type="TextureRect" parent="Background/Vulcan/Rocks/TextureButton10" unique_id=1625851102]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 1.0
+offset_right = 30.0
+offset_bottom = 7.0
+pivot_offset_ratio = Vector2(0.5, 0)
+mouse_filter = 2
+texture = ExtResource("55_p2luc")
+stretch_mode = 3
+
+[node name="TextureButton11" type="TextureButton" parent="Background/Vulcan/Rocks" unique_id=2118365495]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 21.0
+offset_right = 191.0
+offset_bottom = 51.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("103_s872n")
+
+[node name="Embark" type="TextureButton" parent="Background/Vulcan/Rocks/TextureButton11" unique_id=6644442]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -54.0
+offset_right = 60.0
+offset_bottom = 10.0
+texture_normal = ExtResource("14_vwkex")
+script = ExtResource("67_vo624")
+
+[node name="BottomFire" type="AnimatedSprite2D" parent="Background/Vulcan/Rocks/TextureButton11/Embark" unique_id=1761985108]
+position = Vector2(17, 31)
+sprite_frames = SubResource("SpriteFrames_4c3x1")
+autoplay = "default"
+frame_progress = 0.6495634
+
+[node name="TopFire" type="AnimatedSprite2D" parent="Background/Vulcan/Rocks/TextureButton11/Embark" unique_id=566966887]
+position = Vector2(48, 15)
+sprite_frames = SubResource("SpriteFrames_c8plj")
+autoplay = "default"
+frame_progress = 0.35006416
+
 [node name="StateButtons" type="Control" parent="Background/Vulcan" unique_id=2128330179]
 layout_mode = 3
 anchors_preset = 0
@@ -2529,56 +3425,18 @@ offset_top = 798.0
 offset_right = 40.0
 offset_bottom = 838.0
 
-[node name="Embark" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=6644442]
-layout_mode = 0
-offset_left = 117.0
-offset_top = -646.0
-offset_right = 181.0
-offset_bottom = -582.0
-texture_normal = ExtResource("14_vwkex")
-script = ExtResource("67_vo624")
-
-[node name="BottomFire" type="AnimatedSprite2D" parent="Background/Vulcan/StateButtons/Embark" unique_id=1761985108]
-position = Vector2(17, 31)
-sprite_frames = SubResource("SpriteFrames_4c3x1")
-autoplay = "default"
-frame_progress = 0.6495634
-
-[node name="TopFire" type="AnimatedSprite2D" parent="Background/Vulcan/StateButtons/Embark" unique_id=566966887]
-position = Vector2(48, 15)
-sprite_frames = SubResource("SpriteFrames_c8plj")
-autoplay = "default"
-frame_progress = 0.35006416
-
-[node name="FloatieShadow" type="TextureRect" parent="Background/Vulcan/StateButtons" unique_id=1625851102]
-layout_mode = 0
-offset_left = 44.0
-offset_top = -587.0
-offset_right = 63.0
-offset_bottom = -581.0
-pivot_offset_ratio = Vector2(0.5, 0)
-texture = ExtResource("55_p2luc")
-stretch_mode = 3
-
 [node name="Floatie" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=337178871]
 layout_mode = 0
 offset_left = 40.0
-offset_top = -624.0
+offset_top = -623.0
 offset_right = 66.0
-offset_bottom = -590.0
+offset_bottom = -589.0
 texture_normal = ExtResource("56_5xksc")
+script = ExtResource("129_evnr1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background/Vulcan/StateButtons/Floatie" unique_id=1631851045]
 libraries/ = SubResource("AnimationLibrary_dx78i")
 autoplay = &"floatin"
-
-[node name="Amy" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=1102981598]
-layout_mode = 0
-offset_left = 76.0
-offset_top = -552.0
-offset_right = 112.0
-offset_bottom = -506.0
-texture_normal = ExtResource("59_dx78i")
 
 [node name="Settings" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=1349925646]
 layout_mode = 0
@@ -2587,22 +3445,6 @@ offset_top = -519.0
 offset_right = 316.0
 offset_bottom = -503.0
 texture_normal = ExtResource("19_x1dwa")
-
-[node name="Spire" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=1104982434]
-layout_mode = 0
-offset_left = 265.0
-offset_top = -631.0
-offset_right = 317.0
-offset_bottom = -525.0
-texture_normal = ExtResource("68_ub4s1")
-
-[node name="Repairs" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=929011578]
-layout_mode = 0
-offset_left = 170.0
-offset_top = -576.0
-offset_right = 234.0
-offset_bottom = -536.0
-texture_normal = ExtResource("69_uknij")
 
 [node name="Bunker" type="TextureButton" parent="Background/Vulcan/StateButtons" unique_id=1160662174]
 layout_mode = 0
@@ -2699,42 +3541,30 @@ offset_top = -90.0
 offset_right = -160.0
 offset_bottom = -90.0
 
-[node name="Steam" type="TextureButton" parent="MainCamera" unique_id=1882155848]
-visible = false
-offset_left = 59.0
-offset_top = 61.0
-offset_right = 83.0
-offset_bottom = 85.0
-texture_normal = ExtResource("78_qaylb")
-texture_hover = ExtResource("79_4c3x1")
-
-[node name="Discord" type="TextureButton" parent="MainCamera" unique_id=101867124]
-visible = false
-offset_left = 84.0
-offset_top = 62.0
-offset_right = 108.0
-offset_bottom = 86.0
-texture_normal = ExtResource("78_kx1t8")
-texture_hover = ExtResource("79_eyjtd")
-
-[node name="Feedback" type="TextureButton" parent="MainCamera" unique_id=1395022760]
-visible = false
-material = SubResource("ShaderMaterial_g7p1l")
-offset_left = 113.0
-offset_top = 61.0
-offset_right = 129.0
-offset_bottom = 87.0
-tooltip_text = "feedback"
-theme = ExtResource("67_dnytk")
-texture_normal = ExtResource("43_vis7q")
-script = ExtResource("45_b3h7h")
-
-[node name="Ending" parent="MainCamera" unique_id=29167128 instance=ExtResource("94_xsgnt")]
+[node name="Ending" parent="MainCamera" unique_id=29167128 node_paths=PackedStringArray("discovered_states") instance=ExtResource("94_xsgnt")]
 visible = false
 position = Vector2(-160, -90)
+discovered_states = {
+4: NodePath("BG/Characters/Characters/FullSprite"),
+6: NodePath("BG/Characters/Characters/Bleg"),
+7: NodePath("BG/Characters/Characters/Jack"),
+8: NodePath("BG/Characters/Characters/Ayi"),
+10: NodePath("BG/Characters/Characters/BigShikoba"),
+11: NodePath("BG/Characters/Characters/Clicky"),
+12: NodePath("BG/Characters/Characters/Egg"),
+13: NodePath("BG/Characters/Characters/Elf"),
+15: NodePath("BG/Characters/Characters/Indali"),
+16: NodePath("BG/Characters/Characters/Neither"),
+17: NodePath("BG/Characters/Characters/Amy"),
+18: NodePath("BG/Characters/Characters/Satoshi"),
+20: NodePath("BG/Characters/Characters/Tahbo"),
+21: NodePath("BG/Characters/Characters/Tony"),
+22: NodePath("BG/Characters/Characters/Geelb"),
+23: NodePath("BG/Characters/Characters/Full")
+}
 
 [node name="PlanetName" type="RichTextLabel" parent="MainCamera" unique_id=81472623]
-modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_3fwns")
 offset_left = -160.0
 offset_top = -44.0
 offset_right = 160.0
@@ -2745,7 +3575,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/normal_font_size = 72
 bbcode_enabled = true
-text = "[wave]DYRT"
+text = "[wave freq=10 amp=40]DYRT"
 horizontal_alignment = 1
 
 [node name="Popups" type="Node2D" parent="." unique_id=752283461]
@@ -2753,28 +3583,34 @@ process_mode = 1
 z_index = 1
 
 [node name="Garage" parent="Popups" unique_id=1741353642 instance=ExtResource("12_rx7t6")]
+visible = false
 z_index = 2
 position = Vector2(-678, 253)
 metadata/_edit_lock_ = true
 
 [node name="Lab" parent="Popups" unique_id=1636712348 instance=ExtResource("14_sa0j7")]
+visible = false
 z_index = 2
 position = Vector2(344, 34)
 metadata/_edit_lock_ = true
 
 [node name="Scientist" parent="Popups" unique_id=1951242557 instance=ExtResource("21_3fn5m")]
+visible = false
 position = Vector2(-668, 53)
 metadata/_edit_lock_ = true
 
 [node name="Bleeg" parent="Popups" unique_id=1387983765 instance=ExtResource("24_ua3a1")]
+visible = false
 position = Vector2(348, 233)
 metadata/_edit_lock_ = true
 
 [node name="Launch" parent="Popups" unique_id=1030857761 instance=ExtResource("25_vwkex")]
+visible = false
 position = Vector2(-333, 250)
 metadata/_edit_lock_ = true
 
 [node name="Exchange" parent="Popups" unique_id=230714237 instance=ExtResource("23_4gdf1")]
+visible = false
 offset_left = -336.0
 offset_top = 52.0
 offset_right = -336.0
@@ -2782,68 +3618,111 @@ offset_bottom = 52.0
 metadata/_edit_lock_ = true
 
 [node name="Merchant" parent="Popups" unique_id=1416766581 instance=ExtResource("32_51xnn")]
+visible = false
 position = Vector2(339, -156)
 metadata/_edit_lock_ = true
 
 [node name="Settings" parent="Popups" unique_id=1706225113 instance=ExtResource("27_rxtkl")]
+visible = false
 offset_left = -334.0
 offset_top = -154.0
 offset_right = -334.0
 offset_bottom = -154.0
 
 [node name="Shikoba" parent="Popups" unique_id=27598225 instance=ExtResource("33_j36fg")]
+visible = false
 offset_left = -676.0
 offset_top = -151.0
 offset_right = -676.0
 offset_bottom = -151.0
 
 [node name="Clicky" parent="Popups" unique_id=45261779 instance=ExtResource("47_dwb1f")]
+visible = false
 offset_left = 803.0
 offset_top = -158.0
 offset_right = 803.0
 offset_bottom = -158.0
 
 [node name="Egg" parent="Popups" unique_id=1158044715 instance=ExtResource("43_0h2jx")]
+visible = false
 offset_left = -334.0
 offset_top = -347.0
 offset_right = -334.0
 offset_bottom = -347.0
 
 [node name="Alfheim" parent="Popups" unique_id=1469734995 instance=ExtResource("68_ifpeg")]
+visible = false
 offset_left = -343.0
 offset_top = -2731.0
 offset_right = -343.0
 offset_bottom = -2731.0
 
 [node name="Bunker" parent="Popups" unique_id=27953788 instance=ExtResource("70_kslfk")]
+visible = false
 offset_left = 358.0
 offset_top = -390.0
 offset_right = 358.0
 offset_bottom = -390.0
 
 [node name="Floatie" parent="Popups" unique_id=2015910272 instance=ExtResource("80_5xksc")]
+visible = false
 offset_left = -671.0
 offset_top = -352.0
 offset_right = -671.0
 offset_bottom = -352.0
 
 [node name="Amy" parent="Popups" unique_id=1878435160 instance=ExtResource("60_dnytk")]
+visible = false
 offset_left = 369.0
 offset_top = -593.0
 offset_right = 369.0
 offset_bottom = -593.0
 
 [node name="Stonehouse" parent="Popups" unique_id=68292985 instance=ExtResource("97_uu66a")]
+visible = false
 offset_left = 369.0
 offset_top = -791.0
 offset_right = 369.0
 offset_bottom = -791.0
 
 [node name="Repairs" parent="Popups" unique_id=1815971923 instance=ExtResource("103_4c3x1")]
+visible = false
 offset_left = -330.0
 offset_top = -555.0
 offset_right = -330.0
 offset_bottom = -555.0
+
+[node name="Bar" parent="Popups" unique_id=586097174 instance=ExtResource("110_xsgnt")]
+visible = false
+offset_left = 1480.0
+offset_top = 2833.0
+offset_right = 1480.0
+offset_bottom = 2833.0
+
+[node name="PizzaShop" parent="Popups" unique_id=2138576024 instance=ExtResource("146_nb8b3")]
+visible = false
+offset_left = 382.0
+offset_right = 382.0
+
+[node name="UFO" parent="Popups" unique_id=1213118015 instance=ExtResource("150_s872n")]
+visible = false
+offset_left = 351.0
+offset_top = 3293.0
+offset_right = 351.0
+offset_bottom = 3293.0
+
+[node name="Lily" parent="Popups" unique_id=2115100551 instance=ExtResource("156_63iki")]
+visible = false
+offset_left = -364.0
+offset_top = -760.0
+offset_right = -364.0
+offset_bottom = -760.0
+
+[node name="Upgrading" parent="Popups" unique_id=2103165303 instance=ExtResource("159_bylpf")]
+offset_left = -352.0
+offset_top = -478.0
+offset_right = -352.0
+offset_bottom = -478.0
 
 [node name="Debug" type="VBoxContainer" parent="." unique_id=1546442865]
 process_mode = 1
@@ -2934,9 +3813,6 @@ offset_right = 268.0
 offset_bottom = 178.0
 text = "load save"
 
-[connection signal="mouse_entered" from="MainCamera/Feedback" to="MainCamera/Feedback" method="hover"]
-[connection signal="mouse_exited" from="MainCamera/Feedback" to="MainCamera/Feedback" method="off_hover"]
-[connection signal="pressed" from="MainCamera/Feedback" to="MainCamera/Feedback" method="pressed"]
 [connection signal="pressed" from="Debug/LoadDay" to="Debug/LoadDay" method="_on_pressed"]
 [connection signal="pressed" from="Debug/AddMinerals" to="Debug/AddMinerals" method="_on_pressed"]
 [connection signal="pressed" from="Debug/AddMinerals2" to="Debug/AddMinerals2" method="_on_pressed"]

@@ -1,0 +1,421 @@
+[gd_scene format=3 uid="uid://bxo0727w7h104"]
+
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_m2h44"]
+[ext_resource type="Script" uid="uid://b0c73ntcdt10u" path="res://pizza shop/pizza_shop.gd" id="2_as88k"]
+[ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="3_1ms4v"]
+[ext_resource type="Script" uid="uid://07ajl0b262ix" path="res://pizza shop/pizza.gd" id="3_hnbmj"]
+[ext_resource type="Texture2D" uid="uid://b0qmrs2tj81il" path="res://pizza shop/pizza/al taglio.png" id="4_gvc5k"]
+[ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="4_hnbmj"]
+[ext_resource type="Texture2D" uid="uid://bcaqnr05tt7k4" path="res://pizza shop/pizza/aussie.png" id="5_blyg6"]
+[ext_resource type="Texture2D" uid="uid://b3xn3gc6w0iea" path="res://bar/bar/negative_panel.png" id="5_gvc5k"]
+[ext_resource type="Texture2D" uid="uid://cgfy6vh58krrm" path="res://pizza shop/pizza/margherita.png" id="6_88p84"]
+[ext_resource type="Texture2D" uid="uid://l840wvu8hgmi" path="res://pizza shop/pizza/pepperoni.png" id="6_ywb8j"]
+[ext_resource type="Texture2D" uid="uid://r0o7p4hll8dy" path="res://pizza shop/tony.png" id="7_0msqo"]
+[ext_resource type="Texture2D" uid="uid://bqdeg3mx14b3t" path="res://pizza shop/pizza/deep dish.png" id="7_qxbgp"]
+[ext_resource type="Texture2D" uid="uid://dw2xp3tgn7rp" path="res://common/minerals/gold.png" id="8_bn43i"]
+[ext_resource type="Texture2D" uid="uid://c6qosmgk1j0d5" path="res://merchant/assets/price_panel.png" id="9_qsk40"]
+[ext_resource type="Texture2D" uid="uid://st6as51edc2s" path="res://pizza shop/pizza/meatball.png" id="9_wq6oq"]
+[ext_resource type="Texture2D" uid="uid://0v8pjlucdphf" path="res://pizza shop/pizza/meatlovers.png" id="10_n1opo"]
+[ext_resource type="Texture2D" uid="uid://bf4g82a86je21" path="res://pizza shop/pizza/ortalana.png" id="11_25oi2"]
+[ext_resource type="Texture2D" uid="uid://cuiv84m8y2c50" path="res://pizza shop/pizza/patate.png" id="12_181wh"]
+[ext_resource type="Texture2D" uid="uid://c78i708nh1l6x" path="res://pizza shop/pizza/capriccosa.png" id="13_1c11i"]
+[ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="20_n1opo"]
+[ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="21_25oi2"]
+[ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="22_181wh"]
+[ext_resource type="Texture2D" uid="uid://clxeqx14iuqg" path="res://pizza shop/smile.png" id="23_1c11i"]
+[ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="24_25oi2"]
+
+[sub_resource type="Resource" id="Resource_88p84"]
+script = ExtResource("3_hnbmj")
+pizza_name = "al taglio"
+pizza_description = "1.5x mineral value"
+texture = ExtResource("4_gvc5k")
+value = 0.4999999999999985
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_y7c6q"]
+script = ExtResource("3_hnbmj")
+pizza_name = "aussie"
+pizza_description = "2x hit strength"
+texture = ExtResource("5_blyg6")
+value = 0.999999999999997
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_jadat"]
+script = ExtResource("3_hnbmj")
+pizza_name = "pepperoni"
+pizza_description = "equip a random drone"
+texture = ExtResource("6_ywb8j")
+value = 0.999999999999997
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_ow6bc"]
+script = ExtResource("3_hnbmj")
+pizza_name = "deep dish"
+pizza_description = "20% explosion chance on hit"
+texture = ExtResource("7_qxbgp")
+value = 0.1999999999999994
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_v0ahc"]
+script = ExtResource("3_hnbmj")
+pizza_name = "margherita"
+pizza_description = "5 clicks per second"
+texture = ExtResource("6_88p84")
+value = 4.999999999999985
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_nxb1s"]
+script = ExtResource("3_hnbmj")
+pizza_name = "meatball"
+pizza_description = "20% burn chance on hit"
+texture = ExtResource("9_wq6oq")
+value = 0.1999999999999994
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_m1h31"]
+script = ExtResource("3_hnbmj")
+pizza_name = "meatlovers"
+pizza_description = "20% laser chance on hit"
+texture = ExtResource("10_n1opo")
+value = 0.1999999999999994
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_aaked"]
+script = ExtResource("3_hnbmj")
+pizza_name = "ortalana"
+pizza_description = "20% asteroids explode into homing bullets"
+texture = ExtResource("11_25oi2")
+value = 0.1999999999999994
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_nd6wj"]
+script = ExtResource("3_hnbmj")
+pizza_name = "patate"
+pizza_description = "2x hit size"
+texture = ExtResource("12_181wh")
+value = 0.999999999999997
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="Resource" id="Resource_0ah38"]
+script = ExtResource("3_hnbmj")
+pizza_name = "capricciosa"
+pizza_description = "10% golden asteroid chance"
+texture = ExtResource("13_1c11i")
+value = 0.0999999999999997
+metadata/_custom_type_script = "uid://07ajl0b262ix"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bkr0o"]
+shader = ExtResource("4_hnbmj")
+shader_parameter/original_colors = PackedColorArray(0.68235296, 0.13725491, 0.20392157, 1, 0.9098039, 0.23137255, 0.23137255, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blyg6"]
+shader = ExtResource("4_hnbmj")
+shader_parameter/original_colors = PackedColorArray(0.68235296, 0.13725491, 0.20392157, 1, 0.9098039, 0.23137255, 0.23137255, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 0.38431373, 0.33333334, 0.39607844, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ywb8j"]
+shader = ExtResource("4_hnbmj")
+shader_parameter/original_colors = PackedColorArray(0.68235296, 0.13725491, 0.20392157, 1, 0.9098039, 0.23137255, 0.23137255, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0.08627451, 0.3529412, 0.29803923, 1, 0.13725491, 0.5647059, 0.3882353, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
+[sub_resource type="Resource" id="Resource_v42pg"]
+script = ExtResource("22_181wh")
+player = "chopped down some trees"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_3lt4a"]
+script = ExtResource("21_25oi2")
+text = "oh! how'd you find my pizza shop?"
+options = Array[ExtResource("22_181wh")]([SubResource("Resource_v42pg")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_2ahmh"]
+script = ExtResource("22_181wh")
+player = "oh..."
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_l4xkk"]
+script = ExtResource("21_25oi2")
+text = "you're not welcome here."
+options = Array[ExtResource("22_181wh")]([SubResource("Resource_2ahmh")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_7adb6"]
+script = ExtResource("21_25oi2")
+text = "don't come back unless you have something for me."
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_kmfc8"]
+script = ExtResource("22_181wh")
+player = "just a hunch"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_018d4"]
+script = ExtResource("21_25oi2")
+text = "lasagne! how'd you know that's my favourite!"
+options = Array[ExtResource("22_181wh")]([SubResource("Resource_kmfc8")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_hf1jv"]
+script = ExtResource("21_25oi2")
+text = "come in, come in! "
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_n1opo"]
+script = ExtResource("21_25oi2")
+text = "my name's tony"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_abkys"]
+script = ExtResource("21_25oi2")
+text = "i sell pizza! my pizza is the best on the planet!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_pgy0f"]
+script = ExtResource("21_25oi2")
+text = "pizza only effects your next run"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_w02nt"]
+script = ExtResource("21_25oi2")
+text = "mangia! mangia!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[node name="PizzaShop" type="Control" unique_id=2138576024]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_m2h44")
+script = ExtResource("2_as88k")
+pizzas = Array[ExtResource("3_hnbmj")]([SubResource("Resource_88p84"), SubResource("Resource_y7c6q"), SubResource("Resource_jadat"), SubResource("Resource_ow6bc"), SubResource("Resource_v0ahc"), SubResource("Resource_nxb1s"), SubResource("Resource_m1h31"), SubResource("Resource_aaked"), SubResource("Resource_nd6wj"), SubResource("Resource_0ah38")])
+
+[node name="BG" parent="." unique_id=735144602 instance=ExtResource("3_1ms4v")]
+layout_mode = 0
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="." unique_id=100282951]
+visible = false
+material = SubResource("ShaderMaterial_bkr0o")
+layout_mode = 0
+offset_left = 155.0
+offset_top = 8.0
+offset_right = 206.0
+offset_bottom = 29.0
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Label" type="Label" parent="NinePatchRect2" unique_id=851056408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.68235296, 0.13725491, 0.20392157, 1)
+text = "PIZZA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=371885203]
+visible = false
+layout_mode = 0
+offset_left = 97.0
+offset_top = 41.0
+offset_right = 261.0
+offset_bottom = 73.0
+theme_override_constants/separation = 12
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer" unique_id=65364891]
+material = SubResource("ShaderMaterial_blyg6")
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/NinePatchRect" unique_id=475273838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_88p84")
+stretch_mode = 3
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="HBoxContainer" unique_id=130295202]
+material = SubResource("ShaderMaterial_blyg6")
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/NinePatchRect2" unique_id=950388332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_88p84")
+stretch_mode = 3
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="HBoxContainer" unique_id=674014810]
+material = SubResource("ShaderMaterial_blyg6")
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/NinePatchRect3" unique_id=1369987675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_88p84")
+stretch_mode = 3
+
+[node name="NinePatchRect4" type="NinePatchRect" parent="HBoxContainer" unique_id=479490038]
+material = SubResource("ShaderMaterial_blyg6")
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/NinePatchRect4" unique_id=1707145691]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_88p84")
+stretch_mode = 3
+
+[node name="Tony" type="Sprite2D" parent="." unique_id=1403087196]
+position = Vector2(38, 120)
+texture = ExtResource("7_0msqo")
+
+[node name="PricePanel" type="NinePatchRect" parent="." unique_id=1884028094]
+visible = false
+material = SubResource("ShaderMaterial_ywb8j")
+layout_mode = 0
+offset_left = 152.0
+offset_top = 80.0
+offset_right = 210.0
+offset_bottom = 106.0
+texture = ExtResource("5_gvc5k")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PricePanel" unique_id=1102831911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Price" type="Label" parent="PricePanel/HBoxContainer" unique_id=346446422]
+layout_mode = 2
+text = "222"
+
+[node name="TextureRect" type="TextureRect" parent="PricePanel/HBoxContainer" unique_id=729928949]
+layout_mode = 2
+texture = ExtResource("8_bn43i")
+stretch_mode = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=850842532]
+visible = false
+layout_mode = 0
+offset_left = 75.0
+offset_top = 116.0
+offset_right = 285.0
+offset_bottom = 140.0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer2" unique_id=546402596]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer2/MarginContainer" unique_id=23719745]
+layout_mode = 2
+texture = ExtResource("9_qsk40")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer2/MarginContainer" unique_id=943889780]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="RichTextLabel" parent="HBoxContainer2/MarginContainer/MarginContainer2" unique_id=234159052]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="SpeechBubbleLocked" parent="." unique_id=366315583 instance=ExtResource("20_n1opo")]
+visible = false
+layout_mode = 0
+offset_left = 73.0
+offset_top = 10.0
+offset_right = 303.0
+offset_bottom = 74.0
+text_lines = Array[ExtResource("21_25oi2")]([SubResource("Resource_3lt4a"), SubResource("Resource_l4xkk"), SubResource("Resource_7adb6")])
+flipped = true
+person = 5
+
+[node name="SpeechBubbleUnlocked" parent="." unique_id=2022039037 instance=ExtResource("20_n1opo")]
+visible = false
+layout_mode = 0
+offset_left = 73.0
+offset_top = 10.0
+offset_right = 303.0
+offset_bottom = 74.0
+text_lines = Array[ExtResource("21_25oi2")]([SubResource("Resource_018d4"), SubResource("Resource_hf1jv"), SubResource("Resource_n1opo"), SubResource("Resource_abkys"), SubResource("Resource_pgy0f"), SubResource("Resource_w02nt")])
+flipped = true
+person = 1
+
+[node name="Smile" type="Sprite2D" parent="." unique_id=1165506404]
+visible = false
+position = Vector2(36, 81)
+texture = ExtResource("23_1c11i")
+
+[node name="CloseTab" parent="." unique_id=1859496021 instance=ExtResource("24_25oi2")]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 2.0
+offset_right = 318.0
+offset_bottom = 34.0

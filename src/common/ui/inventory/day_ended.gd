@@ -14,6 +14,10 @@ const CHANGES = {1: 0, 10: 1, 100: 2, 1000: 3, 10000: 4}
 @onready var dismiss: TextureButton = $Next/Dismiss
 @onready var calendar: TextureRect = $Next/Calendar
 
+@onready var drones: VBoxContainer = $Drones
+@onready var drone_damage: RichTextLabel = $Drones/MarginContainer/MarginContainer2/VBoxContainer2/HBoxContainer/RichTextLabel
+
+
 # values that are now being shown in the rich text label
 var consolidated_values: Dictionary[Enums.Mineral, int]
 
@@ -24,6 +28,8 @@ var minerals: Dictionary[Enums.Mineral, AtlasTexture]
 var mineral_order: Dictionary[Enums.Mineral, int]
 
 var played_deposit_sfx: int = 0
+
+var show_damage := false
 
 func _ready() -> void:
 	for mineral in Enums.Mineral.keys():
@@ -45,6 +51,22 @@ func _ready() -> void:
 		dismiss.material.set_shader_parameter("width", 1)
 		GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER))
+	
+	GameManager.arms_found.connect(func (): show_damage = true)
+	GameManager.update_drone_damage.connect(update_drone_damage)
+	drones.hide()
+
+func update_drone_damage(d: Array[Drone]) -> void:
+	if GameManager.planet != Enums.Planet.VULCAN || !show_damage: return
+	drones.show()
+	var t = ""
+	
+	for drone in d:
+		var tt = DroneEnums.DroneType.find_key(drone.drone_type).to_lower() + " (lvl " + str(drone.drone_stats.level) + ")"
+		t += "[hint='" + tt + "'][img tooltip='" + tt + "']res://mission/drones/assets/body/" + DroneEnums.DroneType.find_key(drone.drone_type).to_lower() + \
+			".png[/img] " + str(int(ceil(drone.damage_dealt))) + "\n"
+	t.rstrip("\n")
+	drone_damage.text = t
 
 func new_mission() -> void:
 	day.text = str(GameManager.day)
@@ -53,6 +75,7 @@ func new_mission() -> void:
 	dismiss.hide()
 	calendar.hide()
 	amounts.hide()
+	drones.hide()
 	
 	consolidated_values.clear()
 
@@ -168,7 +191,7 @@ func spawn_mineral(m: Enums.Mineral, val: int) -> void:
 	t.tween_property(
 		new_mineral, 
 		"position", 
-		amounts_text.global_position + Vector2(0, mineral_order[m] * 25), 
+		amounts_text.global_position + Vector2(0, mineral_order[m] * 25) + Vector2(randi_range(0, 10), 0), 
 		.6
 	)
 	t.finished.connect(

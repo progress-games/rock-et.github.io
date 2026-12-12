@@ -2,7 +2,7 @@ extends TextureButton
 
 const PRICE_VIS := 95
 const PRICE_HIDE := 60
-const PRICES: Array[int] = [20, 250, 750]
+const PRICES: Array[int] = [20, 250, 1000]
 
 const AFFORD := preload("res://scientist/assets/price_hover.png")
 const BROKE := preload("res://scientist/assets/price_hover_disabled.png")

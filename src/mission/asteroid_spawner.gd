@@ -7,7 +7,7 @@ var asteroids: Array[AsteroidData] = GameManager.asteroid_spawns
 
 const ASTEROID_SCENE := preload("res://mission/asteroid/asteroid.tscn")
 const SPAWN_RATE := 0.23
-const DESPAWN_RATE := 0.5
+const DESPAWN_RATE := 3.
 
 var spawn_timer: Timer = Timer.new()
 
@@ -63,7 +63,7 @@ func random_edge(first: bool = false, indent: int = 50) -> Dictionary:
 
 func clean_up() -> void:
 	despawn_timer = Timer.new()
-	despawn_timer.wait_time = DESPAWN_RATE
+	despawn_timer.wait_time = DESPAWN_RATE * (1. / active_asteroids.get_child_count())
 	despawn_timer.one_shot = false
 	despawn_timer.timeout.connect(despawn_asteroid)
 	add_child(despawn_timer)
@@ -92,9 +92,12 @@ func set_wait_time() -> void:
 		Enums.Planet.DYRT:
 			base *= 1 / GameManager.get_item_stat("binoculars", "asteroid_spawn")
 			base *= 1 / StatManager.get_stat("more_asteroids").value
+			AchievementManager.updatef(AchievementManager.A.ASTEROID_SPAWN_RATE, 
+				GameManager.get_item_stat("binoculars", "asteroid_spawn") * StatManager.get_stat("more_asteroids").value)
 		Enums.Planet.KRUOS: 
 			base *= 0.7
 			base *= 1 / DrinksManager.get_stat(DrinkModifier.ModifyingStat.ASTEROIDS)
+			AchievementManager.updatef(AchievementManager.A.ASTEROID_SPAWN_RATE, DrinksManager.get_stat(DrinkModifier.ModifyingStat.ASTEROIDS))
 		Enums.Planet.VULCAN: 
 			base *= 0.6
 	
@@ -104,6 +107,9 @@ func set_wait_time() -> void:
 func spawn_new_asteroid(first: bool = false, position: Vector2 = Vector2.ZERO,
 		level_override: int = -1, golden_asteroid: bool = false, boost: int = 250) -> Asteroid:
 	if despawn_timer: return
+	
+	if randf() < GameManager.get_pizza_stat("capricciosa"):
+		golden_asteroid = true
 	
 	var edge = random_edge(first, 50)
 	

@@ -18,18 +18,18 @@ const TIER_UPGRADE_SCALE := [
 
 const UNLOCK_PRICES := [
 	5,
-	60,
-	225,
-	720,
-	2205,
-	3164,
-	3821,
-	4263,
-	4449,
-	4883,
-	5402,
-	10000,
-	10000,
+	30,
+	125,
+	240,
+	365,
+	564,
+	821,
+	1263,
+	1449,
+	2283,
+	2902,
+	3402,
+	5602,
 	10000,
 	10000,
 	10000,
@@ -60,6 +60,7 @@ const UPGRADE_SCALE: float = 1.1
 @onready var price: Label = $Details/Price/Price/MarginContainer/HBoxContainer/Price
 @onready var upgrade: TextureButton = $Details/Price/Upgrade
 @onready var unlock: TextureButton = $Details/Price/Unlock
+@onready var bauxite: TextureRect = $Details/Price/Price/MarginContainer/HBoxContainer/Bauxite
 
 var selected_tile: DroneTile
 
@@ -87,6 +88,9 @@ func _ready() -> void:
 	
 
 func get_tile_price(tile: DroneTile) -> int:
+	if tile.drone_effect.effect == DroneEnums.DroneEffect.NOTHING:
+		return 0
+	
 	var tier = DroneManager.drone_shape.get_effect_tier(tile.drone_effect.effect)
 	
 	if !tile.unlocked:
@@ -116,7 +120,7 @@ func upgrade_tile() -> void:
 	StatManager.upgrade_stat("dp_" + drone_effect)
 	
 	GameManager.add_mineral.emit(Enums.Mineral.BAUXITE, -p)
-		
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
 	update_details(selected_tile)
 
 func unlock_tile() -> void:
@@ -130,6 +134,8 @@ func unlock_tile() -> void:
 	
 	GameManager.add_mineral.emit(Enums.Mineral.BAUXITE, -p)
 	DroneManager.drone_shape.unlock_tile(selected_tile.x, selected_tile.y)
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.TILE_UPGRADE)
+	
 	update_details(selected_tile)
 
 func scale_unlock_price(x: int, y: int) -> void:
@@ -144,6 +150,9 @@ func scale_upgrade_price() -> void:
 	price.text = str(get_tile_price(selected_tile))
 
 func update_details(tile: DroneTile) -> void:
+	if tile.drone_effect.effect == DroneEnums.DroneEffect.NOTHING:
+		return
+	
 	selected_tile = tile
 	
 	details.scale = Vector2.ONE * 1.5
@@ -159,13 +168,15 @@ func update_details(tile: DroneTile) -> void:
 		description.text = "not sure what this tile does"
 		return
 	
-	price.text = str(get_tile_price(tile))
 	upgrade.visible = tile.unlocked
 	unlock.visible = !tile.unlocked
 	
 	title.text = tile.drone_effect.name
 	description.text = tile.drone_effect.get_description()
 	next_level_description.text = tile.drone_effect.get_description(true)
+	
+	bauxite.show()
+	price.text = str(get_tile_price(tile))
 
 func show_next_level() -> void:
 	description.modulate = Color.TRANSPARENT

@@ -67,6 +67,17 @@
 [ext_resource type="AudioStream" uid="uid://c0ca2lj7i1dpy" path="res://resources/sfx/reloading.mp3" id="65_te0yi"]
 [ext_resource type="AudioStream" uid="uid://7kvmgylxad3r" path="res://resources/sfx/burn.mp3" id="66_0wv6r"]
 [ext_resource type="AudioStream" uid="uid://bdhlpywf4m4cx" path="res://resources/sfx/freeze.mp3" id="67_e033r"]
+[ext_resource type="AudioStream" uid="uid://c62s3eh30egrf" path="res://resources/sfx/grass.mp3" id="68_yc0ao"]
+[ext_resource type="AudioStream" uid="uid://bxuq85328w7hi" path="res://resources/sfx/path.mp3" id="69_eihnq"]
+[ext_resource type="AudioStream" uid="uid://ca5xxh6sg8tp5" path="res://resources/sfx/wood chop.mp3" id="70_xs1nr"]
+[ext_resource type="AudioStream" uid="uid://dv3ncikmc2b2s" path="res://resources/sfx/ice break.mp3" id="71_c7drw"]
+[ext_resource type="AudioStream" uid="uid://cnm6ecvav3k07" path="res://resources/sfx/sizzle.mp3" id="72_31mvy"]
+[ext_resource type="AudioStream" uid="uid://c54fspfrcqeip" path="res://resources/sfx/rock click.mp3" id="73_q8p2h"]
+[ext_resource type="AudioStream" uid="uid://cuh6jmp4ypf7y" path="res://resources/sfx/fly in.mp3" id="74_nyqyu"]
+[ext_resource type="AudioStream" uid="uid://bp0q45gcqndpi" path="res://resources/sfx/flying back.mp3" id="75_8lnrn"]
+[ext_resource type="AudioStream" uid="uid://uycj1v3pbwok" path="res://resources/sfx/text.mp3" id="76_eihnq"]
+[ext_resource type="AudioStream" uid="uid://tk3hbhy6e08o" path="res://resources/sfx/repaired.mp3" id="77_c7drw"]
+[ext_resource type="AudioStream" uid="uid://dwkrolhyar2et" path="res://resources/sfx/tile upgrade.mp3" id="78_31mvy"]
 
 [sub_resource type="Resource" id="Resource_qne2b"]
 script = ExtResource("2_fegkb")
@@ -116,7 +127,7 @@ metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
 script = ExtResource("2_fegkb")
 type = 7
 sound_effect = ExtResource("10_q7xmv")
-volume = -15.328
+volume = -20.00000000000006
 pitch_randomness = 0.1
 metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
 
@@ -508,6 +519,74 @@ type = 66
 sound_effect = ExtResource("67_e033r")
 metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
 
+[sub_resource type="Resource" id="Resource_ylxmo"]
+script = ExtResource("2_fegkb")
+type = 67
+sound_effect = ExtResource("68_yc0ao")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_ufpw7"]
+script = ExtResource("2_fegkb")
+type = 68
+sound_effect = ExtResource("69_eihnq")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_cr5mp"]
+script = ExtResource("2_fegkb")
+type = 69
+sound_effect = ExtResource("70_xs1nr")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_in6ov"]
+script = ExtResource("2_fegkb")
+type = 70
+sound_effect = ExtResource("71_c7drw")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_0su28"]
+script = ExtResource("2_fegkb")
+type = 71
+sound_effect = ExtResource("72_31mvy")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_xbjqg"]
+script = ExtResource("2_fegkb")
+type = 72
+sound_effect = ExtResource("73_q8p2h")
+volume = -4.000000000000107
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_vq2gi"]
+script = ExtResource("2_fegkb")
+type = 73
+sound_effect = ExtResource("74_nyqyu")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_x22l2"]
+script = ExtResource("2_fegkb")
+type = 74
+sound_effect = ExtResource("75_8lnrn")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_8lnrn"]
+script = ExtResource("2_fegkb")
+type = 75
+sound_effect = ExtResource("76_eihnq")
+volume = -15.000000000000076
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_je0v6"]
+script = ExtResource("2_fegkb")
+type = 76
+sound_effect = ExtResource("77_c7drw")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
+[sub_resource type="Resource" id="Resource_p18jn"]
+script = ExtResource("2_fegkb")
+type = 77
+sound_effect = ExtResource("78_31mvy")
+metadata/_custom_type_script = "uid://bk4eo3pvweiwx"
+
 [node name="AudioManager" type="Node2D" unique_id=1245654943]
 script = ExtResource("1_xc6ar")
-sound_effects = Array[ExtResource("2_fegkb")]([SubResource("Resource_qne2b"), SubResource("Resource_8vpa5"), SubResource("Resource_hcurj"), SubResource("Resource_6ctb3"), SubResource("Resource_1pmjy"), SubResource("Resource_ygeky"), SubResource("Resource_6oo5y"), SubResource("Resource_5vipv"), SubResource("Resource_eyvh4"), SubResource("Resource_wmivu"), SubResource("Resource_wx2r8"), SubResource("Resource_ds416"), SubResource("Resource_lifip"), SubResource("Resource_6ju37"), SubResource("Resource_vy4n5"), SubResource("Resource_buswr"), SubResource("Resource_coxk1"), SubResource("Resource_6nc2e"), SubResource("Resource_qmkxx"), SubResource("Resource_1u8tb"), SubResource("Resource_4e3v4"), SubResource("Resource_pxoiv"), SubResource("Resource_kfqtj"), SubResource("Resource_hss28"), SubResource("Resource_mcv0t"), SubResource("Resource_n54b7"), SubResource("Resource_jyblb"), SubResource("Resource_v7j4l"), SubResource("Resource_y320f"), SubResource("Resource_iu8o5"), SubResource("Resource_jfd7a"), SubResource("Resource_vgmoi"), SubResource("Resource_02dem"), SubResource("Resource_csnd5"), SubResource("Resource_4opea"), SubResource("Resource_x6jjf"), SubResource("Resource_pa44y"), SubResource("Resource_imawt"), SubResource("Resource_aus14"), SubResource("Resource_knr25"), SubResource("Resource_c0bah"), SubResource("Resource_a3q4k"), SubResource("Resource_xkth0"), SubResource("Resource_3nf1y"), SubResource("Resource_ps68n"), SubResource("Resource_qqm3r"), SubResource("Resource_6s0v1"), SubResource("Resource_o2cio"), SubResource("Resource_ex8p0"), SubResource("Resource_g6oqq"), SubResource("Resource_pg3vd"), SubResource("Resource_u7vm1"), SubResource("Resource_h2d43"), SubResource("Resource_qwg0e"), SubResource("Resource_yc0ao"), SubResource("Resource_eihnq"), SubResource("Resource_xs1nr"), SubResource("Resource_c7drw"), SubResource("Resource_31mvy"), SubResource("Resource_l2ymp"), SubResource("Resource_0wv6r"), SubResource("Resource_e033r"), SubResource("Resource_dbkxj"), SubResource("Resource_fpa1l"), SubResource("Resource_q8p2h"), SubResource("Resource_nyqyu")])
+sound_effects = Array[ExtResource("2_fegkb")]([SubResource("Resource_qne2b"), SubResource("Resource_8vpa5"), SubResource("Resource_hcurj"), SubResource("Resource_6ctb3"), SubResource("Resource_1pmjy"), SubResource("Resource_ygeky"), SubResource("Resource_6oo5y"), SubResource("Resource_5vipv"), SubResource("Resource_eyvh4"), SubResource("Resource_wmivu"), SubResource("Resource_wx2r8"), SubResource("Resource_ds416"), SubResource("Resource_lifip"), SubResource("Resource_6ju37"), SubResource("Resource_vy4n5"), SubResource("Resource_buswr"), SubResource("Resource_coxk1"), SubResource("Resource_6nc2e"), SubResource("Resource_qmkxx"), SubResource("Resource_1u8tb"), SubResource("Resource_4e3v4"), SubResource("Resource_pxoiv"), SubResource("Resource_kfqtj"), SubResource("Resource_hss28"), SubResource("Resource_mcv0t"), SubResource("Resource_n54b7"), SubResource("Resource_jyblb"), SubResource("Resource_v7j4l"), SubResource("Resource_y320f"), SubResource("Resource_iu8o5"), SubResource("Resource_jfd7a"), SubResource("Resource_vgmoi"), SubResource("Resource_02dem"), SubResource("Resource_csnd5"), SubResource("Resource_4opea"), SubResource("Resource_x6jjf"), SubResource("Resource_pa44y"), SubResource("Resource_imawt"), SubResource("Resource_aus14"), SubResource("Resource_knr25"), SubResource("Resource_c0bah"), SubResource("Resource_a3q4k"), SubResource("Resource_xkth0"), SubResource("Resource_3nf1y"), SubResource("Resource_ps68n"), SubResource("Resource_qqm3r"), SubResource("Resource_6s0v1"), SubResource("Resource_o2cio"), SubResource("Resource_ex8p0"), SubResource("Resource_g6oqq"), SubResource("Resource_pg3vd"), SubResource("Resource_u7vm1"), SubResource("Resource_h2d43"), SubResource("Resource_qwg0e"), SubResource("Resource_yc0ao"), SubResource("Resource_eihnq"), SubResource("Resource_xs1nr"), SubResource("Resource_c7drw"), SubResource("Resource_31mvy"), SubResource("Resource_l2ymp"), SubResource("Resource_0wv6r"), SubResource("Resource_e033r"), SubResource("Resource_dbkxj"), SubResource("Resource_fpa1l"), SubResource("Resource_q8p2h"), SubResource("Resource_nyqyu"), SubResource("Resource_ylxmo"), SubResource("Resource_ufpw7"), SubResource("Resource_cr5mp"), SubResource("Resource_in6ov"), SubResource("Resource_0su28"), SubResource("Resource_xbjqg"), SubResource("Resource_vq2gi"), SubResource("Resource_x22l2"), SubResource("Resource_8lnrn"), SubResource("Resource_je0v6"), SubResource("Resource_p18jn")])

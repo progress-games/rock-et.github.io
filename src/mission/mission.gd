@@ -243,18 +243,10 @@ func asteroid_hit(asteroid: Asteroid, hit_data: HitData) -> void:
 			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.CRITICAL_HIT)
 	
 		damage *= StatManager.get_portion_power(colour, "damage")
-		
-		if spawn_hit_bar:
-			spawn_hit_bar = false
-			
-			var new_particles = ParticleManager.get_particles(ParticleManager.ParticleType.BAR_HIT)
-			new_particles.colour = colour
-			$Effects.add_child(new_particles)
-			new_particles.global_position = asteroid.global_position
-			new_particles.emitting = true
+	
 	
 	if GameManager.player.combo_amount != 0:
-		damage = damage * GameManager.player.combo_amount * GameManager.get_item_stat("combo", "damage_multiplier")
+		damage += GameManager.player.combo_amount * GameManager.get_item_stat("combo", "damage_multiplier")
 	
 	if boxing_gloves.visible:
 		damage *= GameManager.get_item_stat("boxing_gloves", "damage_multiplier")
@@ -277,7 +269,7 @@ func asteroid_hit(asteroid: Asteroid, hit_data: HitData) -> void:
 		if GameManager.player.has_equipped("refined_tech"):
 			p.texture = MULTIHIT_REFINED
 	
-	if randf() <= StatManager.get_stat("freeze_chance").value:
+	if randf() <= StatManager.get_stat("freeze_chance").value && GameManager.planet == Enums.Planet.KRUOS:
 		asteroid.set_frozen()
 	
 	if hit_data.freeze_dur > 0:
@@ -285,6 +277,12 @@ func asteroid_hit(asteroid: Asteroid, hit_data: HitData) -> void:
 	
 	if hit_data.burn_dur > 0:
 		asteroid.start_burning(hit_data.burn_damage)
+	
+	if randf() < GameManager.get_pizza_stat("meatball"):
+		asteroid.start_burning(.5)
+	
+	if randf() < GameManager.get_pizza_stat("meatlovers"):
+		spawners.powerup.spawn_lasers(1)
 	
 	if randf() < hit_data.bauxite_chance:
 		spawners.mineral.spawn_bauxite(asteroid, 3)
@@ -294,17 +292,28 @@ func asteroid_hit(asteroid: Asteroid, hit_data: HitData) -> void:
 		asteroid.show_crit()
 	
 	damage *= DrinksManager.get_stat(DrinkModifier.ModifyingStat.HIT_STRENGTH)
+	damage *= (1. + GameManager.get_pizza_stat("aussie"))
+	
+	AchievementManager.update(AchievementManager.A.DAMAGE, damage)
 	
 	asteroid.hit(damage)
+
+	var new_particles = ParticleManager.get_particles(ParticleManager.ParticleType.BAR_HIT)
+	new_particles.damage = damage
+	$Effects.add_child(new_particles)
+	new_particles.global_position = asteroid.global_position
+	new_particles.emitting = true
 	
 	if randf() < hit_data.tephra_chance:
 		spawners.bullets.spawn_tephra(asteroid)
 	
-	if randf() < hit_data.explosion_chance:
+	if randf() < hit_data.explosion_chance + GameManager.get_pizza_stat("deep dish"):
 		create_explosion(asteroid)
 	
 	if asteroid.hits <= 0:
-		if randf() < StatManager.get_stat("shard_chance").value:
+		if randf() < GameManager.get_pizza_stat("ortalana"):
+			spawners.bullet.spawn_ortalana(asteroid)
+		if randf() < StatManager.get_stat("shard_chance").value && GameManager.planet == Enums.Planet.KRUOS:
 			spawners.bullets.spawn_shards(asteroid)
 		if randf() < hit_data.life_steal_chance:
 			GameManager.add_ship_hp(StatManager.get_stat("dp_life_steal").value)
@@ -346,7 +355,7 @@ func add_time(x: float) -> void:
 func _chain_lightning(asteroid: Asteroid, chance: float, dmg: float, hit: Array[Area2D] = []) -> void:
 	if randf() > chance:
 		return
-		
+	AchievementManager.increment(AchievementManager.A.LIGHTNING)
 	var idx = randi_range(0, spawners.asteroid.active_asteroids.get_child_count() - 1)
 	var closest = spawners.asteroid.active_asteroids.get_child(idx) as Asteroid
 	

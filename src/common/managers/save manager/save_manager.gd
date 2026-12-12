@@ -12,6 +12,7 @@ const AUTOSAVE_FREQUENCY := 60 # every minute
 const CURRENT_VERSION := "1.1"
 
 var loading_save: bool = true
+var demo_mode: bool = true
 
 signal get_unlocked_nodes(dict: Dictionary)
 signal set_unlocked_nodes(dict: Dictionary)
@@ -35,11 +36,13 @@ func _ready() -> void:
 	GameManager.state_revealed.connect(redirect(state_revealed))
 	GameManager.tutorial_read.connect(redirect(tutorial_read))
 	GameManager.endless_started.connect(redirect(endless_started))
+	GameManager.bought_pizza.connect(redirect(bought_pizza))
 	
 	DroneManager.drone_shape.unlocked_tile.connect(redirect(tile_unlocked))
 	DroneManager.drone_added.connect(redirect(drone_added))
 	DroneManager.scavenged.connect(redirect(scavenged))
 	DroneManager.expedited.connect(redirect(expedited))
+	DroneManager.added_adjacency_bonus.connect(redirect(added_adjacency_bonus))
 	
 	GameManager.player.mineral_discovered.connect(redirect(update_discovered_minerals))
 	GameManager.player.item_upgraded.connect(redirect(item_upgraded))
@@ -56,10 +59,25 @@ func _ready() -> void:
 	
 	BounceEffectManager.node_unlocked.connect(redirect(spire_node_unlocked))
 	
+	DrinksManager.drinks_updated.connect(redirect(drinks_updated))
+	DrinksManager.item_bought.connect(redirect(drink_item_bought))
+	
 	var autosave_timer = Timer.new()
 	autosave_timer.timeout.connect(store_save)
 	add_child(autosave_timer)
 	autosave_timer.start(AUTOSAVE_FREQUENCY)
+
+func added_adjacency_bonus() -> void:
+	save.adjacency_bonuses = DroneManager.adjacency_bonuses
+
+func bought_pizza(p: Pizza) -> void:
+	save.active_pizzas.append(p)
+
+func drink_item_bought(n: String) -> void:
+	save.owned_bar_items.set(n, save.owned_bar_items.get(n, 0) + 1)
+
+func drinks_updated() -> void:
+	save.active_drinks = DrinksManager.active_drinks
 
 func expedited() -> void:
 	save.expedited_today = true
@@ -114,6 +132,8 @@ func day_changed(day: int) -> void:
 	save.merging_days_left -= 1
 	save.scavenged_today = false
 	save.expedited_today = false
+	save.active_pizzas.clear()
+	get_unlocked_nodes.emit(save.nodes)
 
 func planet_changed(planet: Enums.Planet) -> void:
 	save.planet = planet
@@ -147,6 +167,10 @@ func potion_bought(potion_name: String) -> void:
 func potion_used(potion_name: String) -> void:
 	save.owned_potions.erase(potion_name)
 
+func update_spins(s: int) -> void:
+	if loading_save: return
+	save.spins = s
+
 func new_save(save_name: String = "save") -> void:
 	save = SaveData.new()
 	
@@ -154,6 +178,7 @@ func new_save(save_name: String = "save") -> void:
 	seed(save.rng_seed)
 	
 	save.day = GameManager.day
+	save.demo_mode = demo_mode
 	
 	save.states = {}
 	for state in Enums.State.values():
@@ -176,11 +201,11 @@ func store_save(save_name: String = "save") -> void:
 	if save == null: return
 	drone_added()
 	request_next_merchant_day.emit()
-	save.nodes = {}
 	get_unlocked_nodes.emit(save.nodes)
 	save.planet = GameManager.planet
 	save.drone_shape = DroneManager.drone_shape.current_shape
 	save.eruption_progress = GameManager.eruption_progress
+	save.days_taken = GameManager.days_taken
 	ResourceSaver.save(save, "user://" + save_name + ".tres")
 
 func load_save(save_name: String = "save") -> void:
@@ -195,6 +220,10 @@ func load_save(save_name: String = "save") -> void:
 	GameManager.planet_changed.emit(save.planet)
 	save.tutorial_progress.map(GameManager.read_tutorial)
 	GameManager.eruption_progress = save.eruption_progress
+	
+	for i in range(save.days_taken.size()):
+		GameManager.days_taken[i] = save.days_taken[i]
+	
 	if save.eruption_progress == 0.:
 		GameManager.erupted.emit()
 	
@@ -206,6 +235,7 @@ func load_save(save_name: String = "save") -> void:
 			StatManager.upgrade_stat(stat_name) 
 	
 	GameManager.player.owned_items.clear()
+	GameManager.player.set_base_items()
 	for item_name in save.owned_items.keys():
 		for i in range(save.owned_items[item_name]):
 			GameManager.player.upgrade_item(item_name)
@@ -239,6 +269,11 @@ func load_save(save_name: String = "save") -> void:
 		DroneManager.add_drone(drone)
 	
 	DroneManager.drone_shape.load_shape(save.drone_shape)
+	DroneManager.adjacency_bonuses = save.adjacency_bonuses
+	
+	DrinksManager.active_drinks = save.active_drinks
+	
+	GameManager.active_pizzas = save.active_pizzas
 	
 	loaded_save.emit()
 	loading_save = false

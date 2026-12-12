@@ -3,7 +3,8 @@ class_name LaunchPanel
 
 enum PanelRequirement {
 	STATE,
-	BOUGHT_POTION
+	BOUGHT_POTION,
+	DRINK
 }
 
 @export var planets: Array[Enums.Planet]

@@ -1,0 +1,349 @@
+[gd_scene format=3 uid="uid://i1n6nf2uf6ka"]
+
+[ext_resource type="Script" uid="uid://cfhuhkor25bib" path="res://ufo/ufo.gd" id="1_rndac"]
+[ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="1_ucxqs"]
+[ext_resource type="Texture2D" uid="uid://3qit8x7wd1cj" path="res://ufo/geelb.png" id="2_24hnc"]
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="3_80vkh"]
+[ext_resource type="Script" uid="uid://c1h58bn2fs7rj" path="res://ufo/ufo_item_selection.gd" id="4_ucxqs"]
+[ext_resource type="Texture2D" uid="uid://c0c47vfyeijot" path="res://launch/assets/item_panel.png" id="5_rndac"]
+[ext_resource type="Texture2D" uid="uid://conah23ra7nl5" path="res://merchant/items/target_practice.png" id="6_0uqpg"]
+[ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="7_xjwpy"]
+[ext_resource type="Texture2D" uid="uid://btuwt0ty2ti0n" path="res://merchant/items/stopwatch.png" id="8_i6467"]
+[ext_resource type="Texture2D" uid="uid://d3hnthm8nukg1" path="res://merchant/items/pickaxe.png" id="9_0n1p0"]
+[ext_resource type="Texture2D" uid="uid://dsw3qyde546te" path="res://merchant/items/harvesting.png" id="10_4m6ml"]
+[ext_resource type="Texture2D" uid="uid://dnm7872i6jbbf" path="res://merchant/items/combo.png" id="11_qr5bn"]
+[ext_resource type="Texture2D" uid="uid://c8kmoqgdryjcn" path="res://merchant/items/boxing_gloves.png" id="12_i780i"]
+[ext_resource type="Texture2D" uid="uid://c2a56416x4to7" path="res://merchant/items/question_mark.png" id="13_6ch61"]
+[ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="14_fv04g"]
+[ext_resource type="Texture2D" uid="uid://ctp0u7d2j72xr" path="res://launch/assets/circle.png" id="15_f1imb"]
+[ext_resource type="Texture2D" uid="uid://cfc5hw42vjrvi" path="res://merchant/assets/description_panel.png" id="17_kyyd1"]
+[ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="17_ucxqs"]
+[ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="18_eq4cm"]
+[ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="19_rndac"]
+[ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="20_0uqpg"]
+[ext_resource type="Texture2D" uid="uid://wyha4y1p1ry5" path="res://ufo/smile.png" id="22_0uqpg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahe6h"]
+shader = ExtResource("14_fv04g")
+shader_parameter/original_colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0.803922, 0.407843, 0.239216, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
+[sub_resource type="Resource" id="Resource_xjwpy"]
+script = ExtResource("20_0uqpg")
+player = "what?"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_i6467"]
+script = ExtResource("19_rndac")
+text = "of&iad(j pp4\"psfd fis@jd2o "
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_xjwpy")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_0n1p0"]
+script = ExtResource("20_0uqpg")
+player = "huh?"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_4m6ml"]
+script = ExtResource("19_rndac")
+text = "oid98s0 s;.'dsf90)!@(JSpok sojoi"
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_0n1p0")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_qr5bn"]
+script = ExtResource("20_0uqpg")
+player = "umm."
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_i780i"]
+script = ExtResource("19_rndac")
+text = "GJOOEY!"
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_qr5bn")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_eq4cm"]
+script = ExtResource("19_rndac")
+text = "i8f3{}! -- translating --"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_rndac"]
+script = ExtResource("20_0uqpg")
+player = "yeah"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_0uqpg"]
+script = ExtResource("19_rndac")
+text = "you found a translator! "
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_rndac")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_6ch61"]
+script = ExtResource("20_0uqpg")
+player = "cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_fv04g"]
+script = ExtResource("19_rndac")
+text = "nice, now we can speak. my name is geelb"
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_6ch61")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_f1imb"]
+script = ExtResource("20_0uqpg")
+player = "yeah"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_8qbwr"]
+script = ExtResource("19_rndac")
+text = "i noticed you left a bunch of stuff on dyrt"
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_f1imb")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_kyyd1"]
+script = ExtResource("20_0uqpg")
+player = "thanks!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_ahe6h"]
+script = ExtResource("19_rndac")
+text = "i brough some up with me in case it's helpful..."
+options = Array[ExtResource("20_0uqpg")]([SubResource("Resource_kyyd1")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[node name="UFO" type="Control" unique_id=1213118015]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rndac")
+
+[node name="BG" parent="." unique_id=735144602 instance=ExtResource("1_ucxqs")]
+layout_mode = 0
+
+[node name="Geelb" type="Sprite2D" parent="." unique_id=930317053]
+position = Vector2(49, 139)
+texture = ExtResource("2_24hnc")
+
+[node name="ItemSelection" type="Control" parent="." unique_id=887069873]
+visible = false
+anchors_preset = 0
+offset_left = 78.0
+offset_top = 8.0
+offset_right = 190.0
+offset_bottom = 118.0
+theme = ExtResource("3_80vkh")
+script = ExtResource("4_ucxqs")
+
+[node name="Items" type="MarginContainer" parent="ItemSelection" unique_id=1881219959]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 4.0
+offset_right = 202.0
+offset_bottom = 78.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ItemSelection/Items" unique_id=473218117]
+layout_mode = 2
+texture = ExtResource("5_rndac")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="ItemSelection/Items" unique_id=1187395968]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="GridContainer" type="GridContainer" parent="ItemSelection/Items/MarginContainer" unique_id=248104709]
+layout_mode = 2
+columns = 5
+
+[node name="TextureRect" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1552088218]
+self_modulate = Color(1, 1, 1, 0.243137)
+layout_mode = 2
+texture = ExtResource("6_0uqpg")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ItemSelection/Items/MarginContainer/GridContainer/TextureRect" unique_id=1274658409]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 32.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.180392, 0.133333, 0.184314, 1)
+theme_override_fonts/font = ExtResource("7_xjwpy")
+theme_override_font_sizes/font_size = 6
+text = "12"
+
+[node name="TextureRect10" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1957160330]
+self_modulate = Color(1, 1, 1, 0.243137)
+layout_mode = 2
+texture = ExtResource("8_i6467")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ItemSelection/Items/MarginContainer/GridContainer/TextureRect10" unique_id=242060669]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 32.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("7_xjwpy")
+theme_override_font_sizes/font_size = 6
+text = "3"
+
+[node name="TextureRect11" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1958084588]
+self_modulate = Color(1, 1, 1, 0.243137)
+layout_mode = 2
+texture = ExtResource("9_0n1p0")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="ItemSelection/Items/MarginContainer/GridContainer/TextureRect11" unique_id=1590962848]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 26.0
+offset_right = 32.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("7_xjwpy")
+theme_override_font_sizes/font_size = 6
+text = "12"
+
+[node name="TextureRect3" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1311221216]
+z_index = 5
+layout_mode = 2
+texture = ExtResource("9_0n1p0")
+
+[node name="TextureRect4" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1071998755]
+layout_mode = 2
+texture = ExtResource("10_4m6ml")
+
+[node name="TextureRect5" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=1603399077]
+layout_mode = 2
+texture = ExtResource("11_qr5bn")
+
+[node name="TextureRect6" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=659232001]
+layout_mode = 2
+texture = ExtResource("12_i780i")
+
+[node name="TextureRect8" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=254452207]
+layout_mode = 2
+texture = ExtResource("13_6ch61")
+
+[node name="TextureRect9" type="TextureRect" parent="ItemSelection/Items/MarginContainer/GridContainer" unique_id=956664540]
+layout_mode = 2
+texture = ExtResource("13_6ch61")
+
+[node name="Capacity" type="MarginContainer" parent="ItemSelection" unique_id=629278580]
+layout_mode = 0
+offset_left = -31.0
+offset_top = 12.0
+offset_right = 11.0
+offset_bottom = 72.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ItemSelection/Capacity" unique_id=1694859307]
+layout_mode = 2
+texture = ExtResource("5_rndac")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="ItemSelection/Capacity" unique_id=1311882120]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="VBoxContainer" parent="ItemSelection/Capacity/MarginContainer" unique_id=1727833868]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ItemSelection/Capacity/MarginContainer/HBoxContainer" unique_id=1218923651]
+material = SubResource("ShaderMaterial_ahe6h")
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("15_f1imb")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="ItemSelection/Capacity/MarginContainer/HBoxContainer" unique_id=847706642]
+modulate = Color(0.43, 0.15, 0.15, 1)
+layout_mode = 2
+texture = ExtResource("15_f1imb")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="ItemSelection/Capacity/MarginContainer/HBoxContainer" unique_id=1898787183]
+layout_mode = 2
+texture = ExtResource("15_f1imb")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="ItemSelection/Capacity/MarginContainer/HBoxContainer" unique_id=1078003072]
+layout_mode = 2
+texture = ExtResource("15_f1imb")
+stretch_mode = 3
+
+[node name="DescriptionPanel" type="NinePatchRect" parent="ItemSelection" unique_id=367636126]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 94.0
+offset_right = 239.0
+offset_bottom = 172.0
+texture = ExtResource("17_kyyd1")
+patch_margin_left = 2
+patch_margin_top = 4
+patch_margin_right = 4
+
+[node name="DescriptionText" type="RichTextLabel" parent="ItemSelection/DescriptionPanel" unique_id=1670075187]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.431373, 0.152941, 0.152941, 1)
+bbcode_enabled = true
+text = "[color=#2e222f]boxing glove: [/color]first [color=#91db69]5[/color] clicks do 22.2x damage
+test"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeechBubbleLocked" parent="." unique_id=366315583 instance=ExtResource("18_eq4cm")]
+visible = false
+layout_mode = 0
+offset_left = 83.0
+offset_top = 9.0
+offset_right = 313.0
+offset_bottom = 73.0
+text_lines = Array[ExtResource("19_rndac")]([SubResource("Resource_i6467"), SubResource("Resource_4m6ml"), SubResource("Resource_i780i")])
+flipped = true
+person = 3
+
+[node name="SpeechBubbleUnlocked" parent="." unique_id=87555218 instance=ExtResource("18_eq4cm")]
+visible = false
+layout_mode = 0
+offset_left = 83.0
+offset_top = 9.0
+offset_right = 313.0
+offset_bottom = 73.0
+text_lines = Array[ExtResource("19_rndac")]([SubResource("Resource_eq4cm"), SubResource("Resource_0uqpg"), SubResource("Resource_fv04g"), SubResource("Resource_8qbwr"), SubResource("Resource_ahe6h")])
+flipped = true
+person = 3
+
+[node name="CloseTab" parent="." unique_id=1597829020 instance=ExtResource("17_ucxqs")]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 1.0
+offset_right = 317.0
+offset_bottom = 33.0
+
+[node name="Smile" type="Sprite2D" parent="." unique_id=1621812968]
+visible = false
+position = Vector2(48, 140)
+texture = ExtResource("22_0uqpg")

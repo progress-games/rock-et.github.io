@@ -76,7 +76,19 @@ enum SOUND_EFFECT_TYPE {
 	
 	RELOADING,
 	BURN,
-	FREEZE
+	FREEZE,
+	
+	GRASS,
+	PATH,
+	WOOD_CHOP,
+	ICE_BREAK,
+	SIZZLE,
+	ROCK_CLICK,
+	UFO_FLY_IN,
+	UFO_FLY_BACK,
+	TEXT,
+	REPAIRED,
+	TILE_UPGRADE
 }
 
 @export_range(0, 5) var limit: int = 5 ## Maximum number of this SoundEffect to play simultaneously before culled.

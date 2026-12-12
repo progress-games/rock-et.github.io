@@ -74,12 +74,12 @@ func _format_desc() -> String:
 	var s = ""
 	
 	for stat in DESC[focus].keys():
-		s += _format_stat(stat, ClickEffectManager.stats[focus][stat]) + "   "
+		s += _format_stat(stat, ClickEffectManager.stats[focus][stat])
 	
 	return s
 
 func _format_stat(stat_type: ClickEffectManager.StatType, v: Variant) -> String:
-	var s = "[hint='" + DESC[focus][stat_type] + "'][img]res://clicky/symbols/" + \
+	var s = "[hint='" + DESC[focus][stat_type] + "']  [img tooltip='" + DESC[focus][stat_type] + "']res://clicky/symbols/" + \
 	ClickEffectManager.StatType.find_key(stat_type).to_lower() + ".png[/img] "
 	
 	match stat_type:

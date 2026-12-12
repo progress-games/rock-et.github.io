@@ -88,6 +88,8 @@ func setup_shape() -> void:
 			var new_tile = TILE.instantiate() as DroneTile
 			add_child(new_tile)
 			new_tile.set_effect(DroneManager.drone_shape.get_effect(x, y))
+			if DroneManager.drone_shape.current_shape[y][x][1]:
+				new_tile.set_state(DroneTile.State.UNLOCKED)
 			new_tile.coords = Vector2(x, y)
 			new_tile.mouse_entered.connect(func (): entered_tile.emit(new_tile))
 			new_tile.mouse_exited.connect(func (): exited_tile.emit(new_tile))

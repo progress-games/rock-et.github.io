@@ -110,6 +110,7 @@ bg_colour = Color(0.917647, 0.678431, 0.929412, 1)
 text_offset = Vector2(8, 2)
 mineral_enabled = ExtResource("6_10c88")
 mineral_disabled = ExtResource("7_xihve")
+hide_tooltip = false
 disables = true
 
 [node name="FuelStats" parent="UI" unique_id=837026954 node_paths=PackedStringArray("upgrade_button") instance=ExtResource("20_s85v2")]

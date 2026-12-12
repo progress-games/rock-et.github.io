@@ -66,6 +66,7 @@ func z_front() -> int:
 
 func next_line(idx: int) -> void:
 	if idx == 0 && triggered_tut:
+		AudioManager.stop_text()
 		return
 	
 	triggered_tut = true
@@ -81,7 +82,9 @@ func next_line(idx: int) -> void:
 	
 	text_tween = create_tween()
 	text_tween.tween_property(label, "text", full_dialogues[current_idx], 0.015 * full_dialogues[current_idx].length())
+	text_tween.finished.connect(AudioManager.stop_text)
 	
+	AudioManager.start_text()
 	match idx:
 		0:
 			# put orange at front

@@ -43,6 +43,7 @@ var selected_mineral: Enums.Mineral = Enums.Mineral.AMETHYST
 var transfer_amount: int = 10
 
 var exchange_delay_time := 0.
+var consecutive_strong_trades := 0
 
 func _ready() -> void:
 	broker_rating.text = ""
@@ -116,11 +117,22 @@ func exchange() -> void:
 		
 		exchange_delay_time = EXCHANGE_DELAY
 		create_exchange_label(exchange_rates[selected_mineral].current * transfer_amount)
-	else:
-		not_enough.text = NOT_ENOUGH + Enums.Mineral.find_key(selected_mineral).to_lower() + "!"
-		not_enough.modulate = Color.WHITE
-		var t = create_tween()
-		t.tween_property(not_enough, "modulate", Color.TRANSPARENT, 1)
+		
+		if broker_rating.text == STRONG_BUY:
+			consecutive_strong_trades += 1
+			AchievementManager.update(AchievementManager.A.STRONG_TRADER, consecutive_strong_trades)
+		else:
+			consecutive_strong_trades = 0
+		
+		AchievementManager.update(AchievementManager.A.STRONG_TRADE, ceil(exchange_rates[selected_mineral].current * transfer_amount))
+		if ceil(exchange_rates[selected_mineral].current * transfer_amount) == 1:
+			AchievementManager.unlock(AchievementManager.A.TERRIBLE_TRADE)
+		return
+	
+	not_enough.text = NOT_ENOUGH + Enums.Mineral.find_key(selected_mineral).to_lower() + "!"
+	not_enough.modulate = Color.WHITE
+	var t = create_tween()
+	t.tween_property(not_enough, "modulate", Color.TRANSPARENT, 1)
 
 func create_exchange_label(a: float) -> void:
 	var new_label = RichTextLabel.new()

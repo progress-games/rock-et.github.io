@@ -9,10 +9,11 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xtk6x"]
 shader = ExtResource("1_a6s7m")
 shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
+shader_parameter/width = 1.0
+shader_parameter/pattern = 1
 shader_parameter/inside = false
 shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [node name="Drone" type="TextureRect" unique_id=938097321]
 offset_right = 26.0

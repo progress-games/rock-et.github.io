@@ -11,6 +11,8 @@ const TEPHRA = preload("uid://bo1lp8qmrahro")
 
 var homing_bullets: Array[Bullet]
 
+var queued_bullets: Array[Bullet]
+
 func spawn_bullet(pos: Vector2, dir: float) -> Bullet:
 	var b = BULLET.instantiate()
 	b.position = pos
@@ -19,6 +21,12 @@ func spawn_bullet(pos: Vector2, dir: float) -> Bullet:
 	return b
 
 func _process(delta: float) -> void:
+	for b in queued_bullets:
+		add_child(b)
+		print_debug(b.hit_data.damage_mult)
+	
+	queued_bullets.clear()
+	
 	if homing_bullets.size() == 0: 
 		return
 	
@@ -48,11 +56,20 @@ func _process(delta: float) -> void:
 func spawn_bullet_from_bullet(b: Bullet, pos: Vector2, dir: float, homing: float = 0.) -> void:
 	b.position = pos
 	b.rotation = dir
-	call_deferred("add_child", b)
+	queued_bullets.append(b)
+	print_debug(b.hit_data.damage_mult)
 	if homing > 0.: 
 		b.homing_strength = homing
 		homing_bullets.append(b)
 		b.tree_exited.connect(func (): homing_bullets.erase(b))
+
+func spawn_ortalana(asteroid: Asteroid) -> void:
+	var segment = 2 * PI / TEPHRA_AMOUNT
+	
+	for i in range(TEPHRA_AMOUNT):
+		var b = spawn_bullet(asteroid.position, i * segment)
+		b.homing_strength = .2
+		b.set_texture(BULLET)
 
 func spawn_shards(asteroid: Asteroid) -> void:
 	var amount = StatManager.get_stat("shard_amount").value

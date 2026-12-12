@@ -24,9 +24,8 @@ const TEXT_SPEED := 0.02
 	$Labels/Welcome, 
 	$Labels/Limited, 
 	$Labels/Hitbar, 
-	$Labels/Hitbar2,
-	$Labels/Mouse,
-	$Labels/Red
+	$Labels/Hitbar2, 
+	$Labels/Hitbar3
 ]
 @onready var next: Button = $Labels/Next
 @onready var clicks_left: HBoxContainer = $"../UI/ClicksLeft"
@@ -34,17 +33,29 @@ const TEXT_SPEED := 0.02
 @onready var progress: ColorRect = $Labels/MousePointer/ColorRect/Progress
 @onready var clicks_left_arrow: TextureRect = $Labels/ClicksLeft
 
+@onready var corundum_label: Label = $Labels/Corundum
+
 @onready var thruster_labels: Array[Label] = [
 	$Labels/Thruster2,
 	$Labels/Thruster3
 ]
 
+@onready var vulcan_labels: Array[Label] = [
+	$Labels/Vulcan, 
+	$Labels/Vulcan2, 
+	$Labels/Vulcan3
+]
+
+var vulcan_progress := -1
 var kruos_progress := -1
 var thruster_progress := -1
 
 var looking_for_multi := false
 var update_hitbar_text := false
 var triggered_big_rock := false
+var triggered_corundum := false
+
+var focused: Asteroid
 
 var text_tween: Tween
 
@@ -62,11 +73,19 @@ func _ready() -> void:
 		if !has_done(Enums.Tutorial.THRUSTER_SPEED) and StatManager.get_stat("thruster_speed").level > 1:
 			after(1.5, thruster)
 			waiting_for_love = true
+		if !has_done(Enums.Tutorial.CORUNDUM):
+			waiting_for_love = true
+			wait_for_corundum()
 	
-	#if on_planet(Enums.Planet.KRUOS):
-		#if !has_done(Enums.Tutorial.KRUOS_CLICKS):
-			#after(1.15, kruos)
-			#waiting_for_love = true
+	if on_planet(Enums.Planet.KRUOS):
+		if !has_done(Enums.Tutorial.KRUOS_CLICKS):
+			after(1.15, kruos)
+			waiting_for_love = true
+	
+	if on_planet(Enums.Planet.VULCAN):
+		if !has_done(Enums.Tutorial.VULCAN_DRONES):
+			after(3., vulcan)
+			waiting_for_love = true
 	
 	if !waiting_for_love:
 		queue_free()
@@ -87,8 +106,8 @@ func thruster() -> void:
 	
 	if thruster_progress >= thruster_labels.size():
 		GameManager.read_tutorial(Enums.Tutorial.THRUSTER_SPEED)
-		queue_free()
 		play()
+		queue_free()
 		return
 	
 	var t = tween_text(thruster_labels[thruster_progress])
@@ -114,29 +133,52 @@ func advance_kruos() -> void:
 		clicks_left.z_index = 0
 		clicks_left_arrow.hide()
 	
-	if kruos_progress == 4:
-		mouse_pointer.visible = true
-		progress.color = GREEN
-		progress.size.y = FULL.x
-		progress.position.y = FULL.y
-	elif kruos_progress > 4:
-		progress.color = RED
-		progress.size.y = EMPTY.x
-		progress.position.y = EMPTY.y
+	#if kruos_progress == 4:
+		#mouse_pointer.visible = true
+		#progress.color = GREEN
+		#progress.size.y = FULL.x
+		#progress.position.y = FULL.y
+	#elif kruos_progress > 4:
+		#progress.color = RED
+		#progress.size.y = EMPTY.x
+		#progress.position.y = EMPTY.y
 	
 	
 	if kruos_progress == kruos_labels.size():
-		play()
 		GameManager.read_tutorial(Enums.Tutorial.KRUOS_CLICKS)
+		get_children().map(func (x): x.release_focus())
+		release_focus()
+		play()
 		queue_free()
 		return
 	
 	var label = kruos_labels[kruos_progress]
 	label.visible = true
-	var text = label.text
-	label.text = ""
-	var t = create_tween()
-	t.tween_property(label, "text", text, 0.03 * text.length())
+	var t = tween_text(label)
+	t.finished.connect(func (): after(0.3, next.show))
+
+func vulcan() -> void:
+	pause()
+	advance_vulcan()
+	GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
+	next.pressed.connect(advance_vulcan)
+
+func advance_vulcan() -> void:
+	next.hide()
+	vulcan_progress += 1
+	vulcan_labels[max(0, vulcan_progress - 1)].visible = false
+	
+	
+	if vulcan_progress == vulcan_labels.size():
+		play()
+		GameManager.read_tutorial(Enums.Tutorial.VULCAN_DRONES)
+		queue_free()
+		GameManager.set_mouse_state.emit(Enums.MouseState.MISSION)
+		return
+	
+	var label = vulcan_labels[vulcan_progress]
+	label.visible = true
+	var t = tween_text(label)
 	t.finished.connect(func (): after(0.3, next.show))
 
 func wait_for_orange() -> void:
@@ -144,6 +186,43 @@ func wait_for_orange() -> void:
 		return
 	
 	wait_for_big_rock()
+
+func wait_for_corundum() -> void:
+	asteroid_spawner.asteroid_spawned.connect(
+		func (a: Asteroid):
+			if a.asteroid_type == Enums.Asteroid.CORUNDUM && !triggered_corundum:
+				triggered_corundum = true
+				$"..".add_time(5.) # hmm
+				after(1.15, func (): corundum(a)))
+
+func corundum(a: Asteroid) -> void:
+	if a == null: return
+	pause()
+	
+	GameManager.read_tutorial(Enums.Tutorial.CORUNDUM)
+	
+	var t = tween_text(corundum_label)
+	
+	a.set_meta("asteroid", true)
+	a.speed_mult = 0
+	a.material.set_shader_parameter("width", 1)
+	a.z_index = 6
+	
+	a.asteroid_broken.connect(
+		func ():
+			play()
+			corundum_label.hide()
+	)
+	
+	t.finished.connect(func (): 
+		next.show(),
+		CONNECT_ONE_SHOT)
+	
+	next.pressed.connect(
+		func ():
+			play()
+			corundum_label.hide()
+	, CONNECT_ONE_SHOT)
 
 func wait_for_big_rock() -> void:
 	asteroid_spawner.asteroid_spawned.connect(
@@ -207,6 +286,8 @@ func tween_text(label: Label) -> Tween:
 	text_tween = create_tween()
 	text_tween.set_speed_scale(1.)
 	text_tween.tween_property(label, "text", target, TEXT_SPEED * target.length())
+	text_tween.finished.connect(AudioManager.stop_text)
+	AudioManager.start_text()
 	
 	return text_tween
 
@@ -217,7 +298,7 @@ func first() -> void:
 	pause()
 	tween_text(hit_asteroid)
 	
-	var focused: Asteroid = asteroids.get_child(0)
+	focused = asteroids.get_child(0)
 	focused.set_meta("asteroid", true)
 	focused.speed_mult = 0
 	focused.material.set_shader_parameter("width", 1)
@@ -229,10 +310,11 @@ func first() -> void:
 		var t = tween_text(asteroid_ring)
 		t.finished.connect(
 			func ():
-				if focused == null or focused.hits <= 0:
+				if !is_instance_valid(focused) or focused == null or focused.hits <= 0:
 					second()
 				else:
-					GameManager.asteroid_broke.connect(second, CONNECT_ONE_SHOT))
+					GameManager.asteroid_broke.connect(second, CONNECT_ONE_SHOT),
+		CONNECT_ONE_SHOT)
 		asteroid_ring_arrow.global_position = focused.global_position - Vector2(35, 0),
 		CONNECT_ONE_SHOT
 	)
@@ -248,11 +330,13 @@ func _input(event: InputEvent) -> void:
 
 func second() -> void:
 	hide_text(asteroid_ring)
-	after(1, func(): play(); looking_for_multi = true)
+	after(1, func(): 
+		play()
+		looking_for_multi = true)
 
 func third(a: Asteroid, a2: Asteroid, a3: Asteroid) -> void:
 	pause()
-	multi_hit.show()
+	tween_text(multi_hit)
 	
 	a.set_meta("asteroid", true)
 	a.speed_mult = 0
@@ -280,7 +364,7 @@ func fourth(a: Asteroid) -> void:
 	if a == null: return
 	pause()
 	
-	big_asteroid.show()
+	tween_text(big_asteroid)
 	
 	a.set_meta("asteroid", true)
 	a.speed_mult = 0

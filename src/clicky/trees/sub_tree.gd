@@ -10,19 +10,19 @@ enum DependencyLine {
 const MIN_GROW := 3
 
 @export var level_pricing: Array[int] = [
+	15,
+	18,
 	24,
-	28,
+	30,
 	36,
-	48,
-	58,
-	70,
-	86,
-	140,
-	200,
-	249,
-	368,
-	550,
-	700
+	54,
+	68,
+	90,
+	120,
+	349,
+	668,
+	850,
+	1000
 ]
 
 @export var first: SkillNode

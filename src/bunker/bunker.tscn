@@ -13,8 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://bwmilfdkmg5jy" path="res://bunker/cans/3.png" id="6_vt05k"]
 [ext_resource type="Shader" uid="uid://d1sjv3im4myv3" path="res://common/shaders/colour_replacement.gdshader" id="7_76j6f"]
 [ext_resource type="Texture2D" uid="uid://bop88hli7b7gv" path="res://bunker/desc panel.png" id="9_v3uxu"]
-[ext_resource type="Texture2D" uid="uid://nigo6uo775h2" path="res://bunker/back.png" id="13_00p5a"]
-[ext_resource type="Texture2D" uid="uid://d2meic2vnbers" path="res://bunker/next.png" id="14_6so1k"]
 [ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="16_dmmwd"]
 [ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="17_8xuhx"]
 [ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="18_qxgbu"]
@@ -23,8 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="21_8xuhx"]
 [ext_resource type="Texture2D" uid="uid://68r5imoyv11p" path="res://bunker/door_top.png" id="23_00p5a"]
 [ext_resource type="Texture2D" uid="uid://bc3yxfm27qtsc" path="res://bunker/rolling_door.png" id="24_6so1k"]
-[ext_resource type="Texture2D" uid="uid://dclwd3ldojpwk" path="res://alfheim/bar/positive_panel.png" id="25_weyff"]
+[ext_resource type="Texture2D" uid="uid://dclwd3ldojpwk" path="res://bar/bar/positive_panel.png" id="25_weyff"]
+[ext_resource type="Texture2D" uid="uid://dgb7br3oimfhn" path="res://common/managers/hotspot manager/chaos.png" id="26_2f2nh"]
 [ext_resource type="Texture2D" uid="uid://bpibdhtv5kvc2" path="res://common/managers/hotspot manager/rampage.png" id="26_b74wk"]
+[ext_resource type="Texture2D" uid="uid://dsa7fwefni8uk" path="res://common/managers/hotspot manager/precision.png" id="27_00p5a"]
 [ext_resource type="Texture2D" uid="uid://1mtxrhmtughb" path="res://bunker/unlock.png" id="27_3wcad"]
 [ext_resource type="Texture2D" uid="uid://ua3ugnhgda5p" path="res://bunker/unlock_disabled.png" id="28_r8sv6"]
 
@@ -244,21 +244,6 @@ colour_2 = Color(0.05490196, 0.6862745, 0.60784316, 1)
 colour_3 = Color(0.043137256, 0.5411765, 0.56078434, 1)
 metadata/_custom_type_script = "uid://dme78a63pr324"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfofa"]
-shader = ExtResource("7_76j6f")
-shader_parameter/original_colors = PackedColorArray(0.56078434, 0.827451, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/threshold = 0.01
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdchx"]
-shader = ExtResource("3_ndd7e")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_weyff"]
 shader = ExtResource("3_ndd7e")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -267,6 +252,30 @@ shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6so1k"]
+shader = ExtResource("3_ndd7e")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2f2nh"]
+shader = ExtResource("3_ndd7e")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfofa"]
+shader = ExtResource("7_76j6f")
+shader_parameter/original_colors = PackedColorArray(0.56078434, 0.827451, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
 
 [sub_resource type="Shader" id="Shader_v3uxu"]
 code = "shader_type canvas_item;
@@ -456,6 +465,11 @@ script = ExtResource("17_8xuhx")
 text = "a hotspot is a small area where your drones become much more powerful"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
+[sub_resource type="Resource" id="Resource_nx6xd"]
+script = ExtResource("17_8xuhx")
+text = "hotspots move around, try to follow them with your drones"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
 [sub_resource type="Resource" id="Resource_wgppt"]
 script = ExtResource("18_qxgbu")
 player = "wow"
@@ -485,6 +499,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -11.0
+offset_right = -76.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_8xuhx")
@@ -514,6 +532,30 @@ shelf_rows = Dictionary[int, ExtResource("3_v3uxu")]({
 2: SubResource("Resource_6so1k")
 })
 replacement_colours = Array[ExtResource("5_bdchx")]([SubResource("Resource_2hqdu"), SubResource("Resource_ouqwq"), SubResource("Resource_dmmwd"), SubResource("Resource_8xuhx"), SubResource("Resource_qxgbu"), SubResource("Resource_ly2sx"), SubResource("Resource_tixr3"), SubResource("Resource_fv5lw")])
+
+[node name="Tabs" type="HBoxContainer" parent="Items" unique_id=1400166692]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 86.0
+offset_right = 308.0
+offset_bottom = 104.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Rampage" type="TextureButton" parent="Items/Tabs" unique_id=142146466]
+material = SubResource("ShaderMaterial_weyff")
+layout_mode = 2
+texture_normal = ExtResource("26_b74wk")
+
+[node name="Precision" type="TextureButton" parent="Items/Tabs" unique_id=1661196841]
+material = SubResource("ShaderMaterial_6so1k")
+layout_mode = 2
+texture_normal = ExtResource("27_00p5a")
+
+[node name="Chaos" type="TextureButton" parent="Items/Tabs" unique_id=343337274]
+material = SubResource("ShaderMaterial_2f2nh")
+layout_mode = 2
+texture_normal = ExtResource("26_2f2nh")
 
 [node name="SelectedPanel" type="NinePatchRect" parent="Items" unique_id=2043303293]
 material = SubResource("ShaderMaterial_kfofa")
@@ -549,26 +591,6 @@ layout_mode = 2
 text = "rampage"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Back" type="TextureButton" parent="Items" unique_id=1116247495]
-material = SubResource("ShaderMaterial_bdchx")
-layout_mode = 0
-offset_left = 242.0
-offset_top = 83.0
-offset_right = 252.0
-offset_bottom = 103.0
-texture_normal = ExtResource("13_00p5a")
-stretch_mode = 3
-
-[node name="Next" type="TextureButton" parent="Items" unique_id=496673477]
-material = SubResource("ShaderMaterial_weyff")
-layout_mode = 0
-offset_left = 298.0
-offset_top = 85.0
-offset_right = 308.0
-offset_bottom = 101.0
-texture_normal = ExtResource("14_6so1k")
-stretch_mode = 3
 
 [node name="Description" type="HBoxContainer" parent="Items" unique_id=1698502161]
 layout_mode = 0
@@ -823,7 +845,7 @@ offset_left = 64.0
 offset_top = 23.0
 offset_right = 294.0
 offset_bottom = 87.0
-text_lines = Array[ExtResource("17_8xuhx")]([SubResource("Resource_goaeh"), SubResource("Resource_qj4f7"), SubResource("Resource_yujb4"), SubResource("Resource_hl6t5"), SubResource("Resource_1i3hv"), SubResource("Resource_pwvei"), SubResource("Resource_hu62c"), SubResource("Resource_26wtr"), SubResource("Resource_m4h1c"), SubResource("Resource_ornbs"), SubResource("Resource_8n6gb"), SubResource("Resource_l1cq6"), SubResource("Resource_lbp28")])
+text_lines = Array[ExtResource("17_8xuhx")]([SubResource("Resource_goaeh"), SubResource("Resource_qj4f7"), SubResource("Resource_yujb4"), SubResource("Resource_hl6t5"), SubResource("Resource_1i3hv"), SubResource("Resource_pwvei"), SubResource("Resource_hu62c"), SubResource("Resource_26wtr"), SubResource("Resource_m4h1c"), SubResource("Resource_ornbs"), SubResource("Resource_8n6gb"), SubResource("Resource_nx6xd"), SubResource("Resource_l1cq6"), SubResource("Resource_lbp28")])
 person = 11
 
 [node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("19_dmmwd")]

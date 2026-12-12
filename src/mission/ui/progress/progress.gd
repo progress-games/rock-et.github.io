@@ -18,7 +18,8 @@ var mineral_progress: Array[float]
 var target_progress: float
 
 func _ready() -> void:
-	if StatManager.get_stat("thruster_speed").level == 1:
+	if StatManager.get_stat("thruster_speed").level == 1 && \
+		!(GameManager.planet in [Enums.Planet.KRUOS, Enums.Planet.VULCAN]):
 		hide()
 	
 	var spawns = GameManager.asteroid_spawns.filter(

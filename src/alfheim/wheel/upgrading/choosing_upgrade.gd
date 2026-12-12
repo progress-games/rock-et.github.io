@@ -15,325 +15,273 @@ const DESC_ON_HOVER := 155
 const BAR_WIDTH := 50
 
 """
-stats:
-daily spins
-bar discount
-loss chance
-bar reroll
-loss subtraction
-win width
-legendary chance multiplier
-wheel reroll
-common effect mult
+10
+22
+35
+50
+66
+84
+103
+124
+147
+173
+201
+232
 
+ONLY TIME WE ADD 2 IS IF IT'S WIN/LOSS
 
+default
++10 diamonds common
+-10 diamonds common
++15 coins uncommon
 
-LOW:
-+1 daily spin
-new common reward: +10 diamonds | new common reward: +5 coins
-new uncommon reward: +20 diamonds | new uncommon reward: +10 coins
-new rare reward: +100 diamonds | new uncommon loss: -20 diamonds
+low
 losses are 10% less common
-15% bar discount
-new common reward: +15 diamonds | new common loss: -10 diamonds
-new common reward: +10 coins | new uncommon loss: -15 coins 
-new uncommon reward: +50 diamonds | new rare loss: -150 diamonds
++20 diamonds common
++40 diamonds uncommon
++30 coins uncommon
++80 diamonds rare | -40 diamonds uncommon
++60 coins rare | -30 coins uncommon
 
-MED
-all losses are 5 diamonds less
-+1 daily spin
-+1 bar reroll
-new common reward: +20 diamonds | new legendary loss: -999 diamonds
-remove: common reward +5 diamonds
-remove: common loss -5 diamonds
-win portions are 10% wider
-new uncommon reward: +2 spins
-legendary wins & losses are 2x more common
+med
+losses are 5 less
++1 spin
+win portions are 20% wider
++3 spins uncommon
++60 coins uncommon | -30 coins common
++100 diamonds uncommon | -50 diamonds common
 
-HIGH
-+2 daily spins
-new common reward: 2 spins | new uncommon loss: -10 diamonds
-new legendary reward: +999 diamonds | new rare loss: -300 diamonds
-remove the lowest common reward
-remove the lowest common loss
-losses are 10% less common
+high
++2 spins
+remove loss
++60 coins common
++100 diamonds common
+ultra rare is more common
++199 diamonds ultra rare | -199 diamonds ultra rare
++199 coins ultra rare | -199 coins ultra rare
 
-FINAL:
-legendary wins & losses are 4x more common
-you may reroll the wheel once a day
-all common win and loss effects are doubled"""
+final
+common ++
+ultra ++
+conversion chance
+
+"""
 
 var upgrades: Dictionary[UpgradeStrength, Array] = {
 	UpgradeStrength.LOW: [
 		WheelUpgrade.new({
-			"short_desc": "keep spinning [img]res://alfheim/wheel/spin_ticket.png[/img]",
-			"long_desc": "+2 daily spins",
-			"upgrade_func": func (): set_stat("daily_spins", 2)
-		}),
-		WheelUpgrade.new({
 			"portion_1": {
 				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 15,
+				"amount": 20,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.COMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 10,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.COMMON
-			}
+			"uid": 2
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
 				"reward": WheelPortion.Reward.DIAMONDS,
+				"amount": 40,
+				"outcome": WheelPortion.Outcome.WIN,
+				"rarity": WheelPortion.Rarity.UNCOMMON
+			},
+			"uid": 3
+		}),
+		WheelUpgrade.new({
+			"portion_1": {
+				"reward": WheelPortion.Reward.COIN,
 				"amount": 30,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.UNCOMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 199,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			}
-		}),
-		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 50,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.RARE
-			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 10,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.UNCOMMON
-			}
+			"uid": 4
 		}),
 		WheelUpgrade.new({
 			"short_desc": "lose less [img]res://alfheim/wheel/upgrading/icons/lose less.png[/img]",
 			"long_desc": "losses are 10% less common",
-			"upgrade_func": func (): set_stat("loss_chance", .1)
+			"upgrade_func": func (): set_stat("loss_chance"),
+			"uid": 5
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
 				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 30,
+				"amount": 80,
 				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.COMMON
+				"rarity": WheelPortion.Rarity.RARE
 			},
 			"portion_2": {
 				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 10,
+				"amount": 40,
 				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.COMMON
-			}
+				"rarity": WheelPortion.Rarity.UNCOMMON
+			},
+			"uid": 6
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
 				"reward": WheelPortion.Reward.COIN,
-				"amount": 50,
+				"amount": 60,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.RARE
 			},
 			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 150,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			}
-		}),
-		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.SPINS,
-				"amount": 2,
-				"outcome": WheelPortion.Outcome.WIN,
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 30,
+				"outcome": WheelPortion.Outcome.LOSS,
 				"rarity": WheelPortion.Rarity.UNCOMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 150,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.RARE
-			}
+			"uid": 7
 		}),
 	],
 	UpgradeStrength.MED: [
 		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 299,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 299,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			}
+			"short_desc": "keep spinning [img]res://alfheim/wheel/spin_ticket.png[/img]",
+			"long_desc": "+1 daily spin",
+			"upgrade_func": func (): set_stat("daily_spins"),
+			"uid": 1
 		}),
 		WheelUpgrade.new({
 			"short_desc": "better losses [img]res://alfheim/wheel/upgrading/icons/better losses.png[/img]",
-			"long_desc": "all losses are 5 [img]res://common/minerals/diamond.png[/img] less",
-			"upgrade_func": func (): set_stat("loss_subtraction", 5)
-		}),
-		WheelUpgrade.new({
-			"short_desc": "keep spinning [img]res://alfheim/wheel/spin_ticket.png[/img]",
-			"long_desc": "+2 daily spins",
-			"upgrade_func": func (): set_stat("daily_spins", 2)
-		}),
-		WheelUpgrade.new({
-			"short_desc": "another round [img]res://alfheim/wheel/upgrading/icons/another round.png[/img]",
-			"long_desc": "+1 daily bar reroll",
-			"upgrade_func": func (): set_stat("bar_reroll", 1)
+			"long_desc": "all losses are 10 [img]res://common/minerals/diamond.png[/img] less",
+			"upgrade_func": func (): set_stat("loss_subtraction"),
+			"uid": 10
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 25,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.COMMON
-			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 15,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.COMMON
-			}
-		}),
-		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 35,
+				"reward": WheelPortion.Reward.SPINS,
+				"amount": 3,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.UNCOMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 100,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.RARE
-			}
+			"uid": 13
 		}),
 		WheelUpgrade.new({
 			"short_desc": "wider wins [img]res://alfheim/wheel/upgrading/icons/wider wins.png[/img]",
 			"long_desc": "win portions are 20% wider",
-			"upgrade_func": func (): set_stat("win_width", .2)
+			"upgrade_func": func (): set_stat("win_width"),
+			"uid": 14
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
-				"reward": WheelPortion.Reward.SPINS,
-				"amount": 2,
+				"reward": WheelPortion.Reward.DIAMONDS,
+				"amount": 100,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.UNCOMMON
-			}
+			},
+			"portion_2": {
+				"reward": WheelPortion.Reward.DIAMONDS,
+				"amount": 50,
+				"outcome": WheelPortion.Outcome.LOSS,
+				"rarity": WheelPortion.Rarity.COMMON
+			},
+			"uid": 22
 		}),
 		WheelUpgrade.new({
-			"short_desc": "you feel lucky [img]res://alfheim/wheel/upgrading/icons/lucky.png[/img]",
-			"long_desc": "ultra rare wins and losses are 2x more common",
-			"upgrade_func": func (): set_stat("ultra_rare_chance", 2, true)
-		}),
-		WheelUpgrade.new({
-			"short_desc": "become a regular [img]res://alfheim/wheel/upgrading/icons/regular.png[/img]",
-			"long_desc": "15% bar discount",
-			"upgrade_func": func (): set_stat("bar_discount", .15)
+			"portion_1": {
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 80,
+				"outcome": WheelPortion.Outcome.WIN,
+				"rarity": WheelPortion.Rarity.UNCOMMON
+			},
+			"portion_2": {
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 40,
+				"outcome": WheelPortion.Outcome.LOSS,
+				"rarity": WheelPortion.Rarity.COMMON
+			},
+			"uid": 23
 		}),
 	],
 	UpgradeStrength.HIGH: [
 		WheelUpgrade.new({
+			"short_desc": "you feel lucky [img]res://alfheim/wheel/upgrading/icons/lucky.png[/img]",
+			"long_desc": "ultra rare wins and losses are 2x more common",
+			"upgrade_func": func (): set_stat("ultra_rare_chance"),
+			"uid": 16
+		}),
+		WheelUpgrade.new({
 			"portion_1": {
-				"reward": WheelPortion.Reward.SPINS,
-				"amount": 2,
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 200,
+				"outcome": WheelPortion.Outcome.WIN,
+				"rarity": WheelPortion.Rarity.ULTRA_RARE
+			},
+			"portion_2": {
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 400,
+				"outcome": WheelPortion.Outcome.LOSS,
+				"rarity": WheelPortion.Rarity.ULTRA_RARE
+			},
+			"uid": 12
+		}),
+		WheelUpgrade.new({
+			"portion_1": {
+				"reward": WheelPortion.Reward.DIAMONDS,
+				"amount": 300,
+				"outcome": WheelPortion.Outcome.WIN,
+				"rarity": WheelPortion.Rarity.ULTRA_RARE
+			},
+			"portion_2": {
+				"reward": WheelPortion.Reward.DIAMONDS,
+				"amount": 600,
+				"outcome": WheelPortion.Outcome.LOSS,
+				"rarity": WheelPortion.Rarity.ULTRA_RARE
+			},
+			"uid": 9
+		}),
+		WheelUpgrade.new({
+			"portion_1": {
+				"reward": WheelPortion.Reward.COIN,
+				"amount": 80,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.COMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.SPINS,
-				"amount": 3,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.UNCOMMON
-			}
+			"uid": 17
 		}),
 		WheelUpgrade.new({
 			"short_desc": "keep spinning [img]res://alfheim/wheel/spin_ticket.png[/img]",
-			"long_desc": "+3 daily spins",
-			"upgrade_func": func (): set_stat("daily_spins", 3)
+			"long_desc": "+2 daily spins",
+			"upgrade_func": func (): set_stat("daily_spins"); set_stat("daily_spins"),
+			"uid": 18
 		}),
 		WheelUpgrade.new({
 			"portion_1": {
 				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 399,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 300,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.RARE
-			}
-		}),
-		WheelUpgrade.new({
-			"short_desc": "refined [img]res://alfheim/wheel/upgrading/icons/refined.png[/img]",
-			"long_desc": "remove the highest value common loss"
-		}),
-		WheelUpgrade.new({
-			"short_desc": "lose less [img]res://alfheim/wheel/upgrading/icons/lose less.png[/img]",
-			"long_desc": "losses are 10% less common",
-			"upgrade_func": func (): set_stat("loss_chance", .1)
-		}),
-		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 199,
-				"outcome": WheelPortion.Outcome.WIN,
-				"rarity": WheelPortion.Rarity.ULTRA_RARE
-			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.SPINS,
-				"amount": 5,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.RARE
-			}
-		}),
-		WheelUpgrade.new({
-			"portion_1": {
-				"reward": WheelPortion.Reward.COIN,
-				"amount": 30,
+				"amount": 120,
 				"outcome": WheelPortion.Outcome.WIN,
 				"rarity": WheelPortion.Rarity.COMMON
 			},
-			"portion_2": {
-				"reward": WheelPortion.Reward.DIAMONDS,
-				"amount": 100,
-				"outcome": WheelPortion.Outcome.LOSS,
-				"rarity": WheelPortion.Rarity.UNCOMMON
-			}
+			"uid": 19
+		}),
+		WheelUpgrade.new({
+			"short_desc": "refined [img]res://alfheim/wheel/upgrading/icons/refined.png[/img]",
+			"long_desc": "remove the highest value common loss",
+			"uid": 20
 		}),
 	],
 	UpgradeStrength.FINAL: [
 		WheelUpgrade.new({
 			"short_desc": "golden luck [img]res://alfheim/wheel/upgrading/icons/goldenluck.png[/img]",
 			"long_desc": "ultra rare wins and losses are 4x more common",
-			"upgrade_func": func (): set_stat("ultra_rare_chance", 4, true)
+			"upgrade_func": func (): set_stat("ultra_rare_chance"); set_stat("ultra_rare_chance"),
+			"uid": 24
 		}),
-		WheelUpgrade.new({
-			"short_desc": "gamble fate [img]res://alfheim/wheel/upgrading/icons/gamble with fate.png[/img]",
-			"long_desc": "you may reroll the wheel 3x a day",
-			"upgrade_func": func (): set_stat("wheel_reroll", 3)
-		}),
+		#WheelUpgrade.new({
+			#"short_desc": "gamble fate [img]res://alfheim/wheel/upgrading/icons/gamble with fate.png[/img]",
+			#"long_desc": "you may reroll the wheel 3x a day",
+			#"upgrade_func": func (): set_stat("wheel_reroll", 3)
+		#}),
 		WheelUpgrade.new({
 			"short_desc": "powerful commons [img]res://alfheim/wheel/upgrading/icons/powerful commons.png[/img]",
 			"long_desc": "all common win and loss effects are doubled",
-			"upgrade_func": func (): set_stat("common_multiplier", 1)
+			"upgrade_func": func (): set_stat("common_multiplier"),
+			"uid": 25
 		}),
 		WheelUpgrade.new({
 			"short_desc": "resale [img]res://alfheim/wheel/upgrading/icons/conversion.png[/img]",
-			"long_desc": "[img]res://common/minerals/diamond.png[/img] wins have a 10% chance to convert to [img]res://common/minerals/coin.png[/img]",
-			"upgrade_func": func (): set_stat("coin_conversion", .1)
+			"long_desc": "[img]res://common/minerals/diamond.png[/img] wins have a 50% chance to convert to [img]res://common/minerals/coin.png[/img]",
+			"upgrade_func": func (): set_stat("coin_conversion"),
+			"uid": 26
 		}),
 	]
 }
@@ -398,16 +346,28 @@ func _ready() -> void:
 	SaveManager.loaded_save.connect(load_upgrades)
 
 func load_upgrades() -> void:
+	past_upgrades.clear()
 	for i in range(SaveManager.save.wheel_upgrades.size()):
-		var strength = get_current_strength(i)
-		var idx = SaveManager.save.wheel_upgrades[i]
-		var upgrade = upgrades[strength][idx]
+		var id = SaveManager.save.wheel_upgrades[i]
+		var upgrade = get_wheel_upgrade(id)
 		
 		past_upgrades.append(upgrade)
 		upgrade_chosen.emit(upgrade)
-		choices_panel.hide()
-		upgrade_panel.show()
-		refresh_level_desc()
+	
+	choices_panel.hide()
+	upgrade_panel.show()
+	refresh_level_desc()
+	setup_bars()
+
+func get_wheel_upgrade(id: int) -> WheelUpgrade:
+	for strength in upgrades.keys():
+		var i = upgrades[strength].find_custom(
+			func (x):
+				return x.uid == id
+		)
+		if i != -1: return upgrades[strength][i]
+	
+	return upgrades[UpgradeStrength.LOW][0]
 
 func show_choose_one() -> void:
 	if SaveManager.loading_save: return
@@ -463,15 +423,15 @@ func choose_upgrade(idx: int) -> void:
 	choices_panel.hide()
 	upgrade_panel.show()
 	refresh_level_desc()
-	StatManager.upgrade_wheel(idx)
+	StatManager.upgrade_wheel(upgrade.uid)
 
 func get_current_strength(l: int = StatManager.get_stat("wheel_level").level) \
 	-> UpgradeStrength:
 	if l <= 3: return UpgradeStrength.LOW
-	if l <= 7: return UpgradeStrength.MED
-	if l <= 10:
+	if l <= 6: return UpgradeStrength.MED
+	if l <= 11:
 		#extra_choice.show()
-		choices_panel.position = FOUR_CHOICES_POS 
+		#choices_panel.position = FOUR_CHOICES_POS 
 		return UpgradeStrength.HIGH
 	return UpgradeStrength.FINAL
 
@@ -547,11 +507,8 @@ func hide_description() -> void:
 	t.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	t.tween_property(description, "position:y", DESC_OFF_HOVER, 0.3)
 
-func set_stat(stat_name: String, amount: float, mult: bool = false) -> void:
-	var s = StatManager.get_stat(stat_name)
-	if mult: s.value *= amount
-	else: s.value += amount
-	s.level += 1
+func set_stat(stat_name: String) -> void:
+	StatManager.upgrade_stat(stat_name)
 
 func update_outcome_desc(outcome: WheelPortion.Outcome, chances: Dictionary[WheelPortion.Outcome, float]) -> void:
 	show_description(WheelPortion.Outcome.find_key(outcome).to_lower() + " chance: " + \

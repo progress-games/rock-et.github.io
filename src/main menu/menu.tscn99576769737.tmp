@@ -1,0 +1,436 @@
+[gd_scene format=3 uid="uid://dbsbkq57s1vks"]
+
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_lpnkw"]
+[ext_resource type="Texture2D" uid="uid://bsxfi4a1wecy4" path="res://cutscenes/opening/endless_bg.png" id="2_60yap"]
+[ext_resource type="Script" uid="uid://dt0u6tm3skrgr" path="res://main menu/menu.gd" id="2_gunmo"]
+[ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="3_gunmo"]
+[ext_resource type="Texture2D" uid="uid://ckgsbqvuoj1hi" path="res://repairs/ships/9.png" id="4_pgdkw"]
+[ext_resource type="Texture2D" uid="uid://cc2hbtix8yh5b" path="res://resources/theme/rocket_pixel.png" id="5_q47e4"]
+[ext_resource type="Texture2D" uid="uid://dybd5cb6xgerw" path="res://home/flying_spritesheet.png" id="6_gunmo"]
+[ext_resource type="Texture2D" uid="uid://craymid8hxlyg" path="res://mission/asteroid/glow.png" id="6_ld5en"]
+[ext_resource type="Texture2D" uid="uid://nhpunnyhc5ig" path="res://main menu/buttons/play.png" id="6_vewt8"]
+[ext_resource type="Texture2D" uid="uid://teh7hnsguc6u" path="res://main menu/buttons/continue.png" id="7_ld5en"]
+[ext_resource type="Texture2D" uid="uid://drsr3tw3xsm5e" path="res://main menu/buttons/credits.png" id="8_53a15"]
+[ext_resource type="Texture2D" uid="uid://6loenxmx6kr0" path="res://main menu/buttons/settings.png" id="9_2wsgm"]
+[ext_resource type="Shader" uid="uid://b308r1tg3kon2" path="res://common/shaders/ship_hit.gdshader" id="12_4rdly"]
+[ext_resource type="PackedScene" uid="uid://ca4iwt3ldntnp" path="res://common/ui/settings/settings_screen.tscn" id="12_pgdkw"]
+[ext_resource type="Script" uid="uid://bshgx6tgbmg2s" path="res://main menu/ship.gd" id="13_wh5v4"]
+[ext_resource type="Texture2D" uid="uid://34yl48cfsyio" path="res://mission/ui/day recap/next_button.png" id="14_53a15"]
+[ext_resource type="Texture2D" uid="uid://bopjes7tolmy5" path="res://mission/asteroid/assets/amethyst.png" id="15_4rdly"]
+[ext_resource type="PackedScene" uid="uid://bb0or7kpjh8en" path="res://common/ui/mouse/mouse.tscn" id="15_ld5en"]
+[ext_resource type="Texture2D" uid="uid://qh13jl47yud6" path="res://common/ui/calendar.png" id="16_ui5td"]
+[ext_resource type="Texture2D" uid="uid://dncrmtma0o1p4" path="res://cutscenes/opening/vulcan.png" id="17_2ywtq"]
+[ext_resource type="Texture2D" uid="uid://p4t6o7oc5v4a" path="res://cutscenes/opening/endless_save.png" id="18_8jkmp"]
+[ext_resource type="AudioStream" uid="uid://2xvxodr25xiw" path="res://resources/music/mainmenuyyy.mp3" id="19_2ywtq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ytr4m"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0000000475
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_4hy44"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ytr4m"]
+resource_name = "float"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4333334, 5, 7.5333333, 10.166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.17453292519943295, 0.0, -0.17453292519943295, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 5.9666667, 10.133333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l48gv"]
+_data = {
+&"RESET": SubResource("Animation_4hy44"),
+&"float": SubResource("Animation_ytr4m")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q47e4"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vewt8"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ld5en"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_53a15"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kk3ma"]
+shader = ExtResource("12_4rdly")
+shader_parameter/hits = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/hit_radius = 0.3
+shader_parameter/hit_border = 0.05
+shader_parameter/hit_colour = Color(1, 1, 1, 1)
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgdkw"]
+atlas = ExtResource("6_gunmo")
+region = Rect2(0, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q47e4"]
+atlas = ExtResource("6_gunmo")
+region = Rect2(40, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vewt8"]
+atlas = ExtResource("6_gunmo")
+region = Rect2(80, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld5en"]
+atlas = ExtResource("6_gunmo")
+region = Rect2(120, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53a15"]
+atlas = ExtResource("6_gunmo")
+region = Rect2(160, 0, 40, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2wsgm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgdkw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q47e4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vewt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld5en")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53a15")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l3m05"]
+radius = 10.049875
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7swtb"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iy2i"]
+atlas = ExtResource("15_4rdly")
+region = Rect2(0, 0, 38, 38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2wsgm"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wh5v4"]
+shader = ExtResource("3_gunmo")
+shader_parameter/color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+shader_parameter/width = 1.0000000475
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[node name="Menu" type="Control" unique_id=331761152]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_lpnkw")
+script = ExtResource("2_gunmo")
+starting_bg_pos = -150
+end_bg_pos = 330
+demo_planet = 2
+
+[node name="EndlessBg" type="Sprite2D" parent="." unique_id=516472693]
+position = Vector2(160, 30)
+texture = ExtResource("2_60yap")
+
+[node name="EndlessBg2" type="Sprite2D" parent="." unique_id=1170286369]
+position = Vector2(160, -270)
+texture = ExtResource("2_60yap")
+
+[node name="Mouse" parent="." unique_id=968647006 instance=ExtResource("15_ld5en")]
+position = Vector2(27, 22)
+
+[node name="Menu" type="Control" parent="." unique_id=1733492688]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RocketPixel" type="TextureButton" parent="Menu" unique_id=365363744]
+material = SubResource("ShaderMaterial_ytr4m")
+layout_mode = 0
+offset_left = 15.0
+offset_top = 40.0
+offset_right = 251.0
+offset_bottom = 100.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("5_q47e4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Menu/RocketPixel" unique_id=899674142]
+libraries/ = SubResource("AnimationLibrary_l48gv")
+autoplay = &"float"
+
+[node name="Sprite2D" type="Sprite2D" parent="Menu/RocketPixel" unique_id=952034923]
+self_modulate = Color(1, 1, 1, 0.20392157)
+show_behind_parent = true
+position = Vector2(110, 27.999998)
+scale = Vector2(3.9050002, 1.4847909)
+texture = ExtResource("6_ld5en")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Menu" unique_id=1842094372]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 150.0
+offset_right = 233.0
+offset_bottom = 172.0
+
+[node name="TextureButton" type="TextureButton" parent="Menu/HBoxContainer" unique_id=721924196]
+material = SubResource("ShaderMaterial_q47e4")
+layout_mode = 2
+texture_normal = ExtResource("6_vewt8")
+
+[node name="Label" type="Label" parent="Menu/HBoxContainer/TextureButton" unique_id=1856061527]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 65.0
+offset_bottom = 17.0
+text = "new game"
+
+[node name="TextureButton2" type="TextureButton" parent="Menu/HBoxContainer" unique_id=760829832]
+visible = false
+material = SubResource("ShaderMaterial_vewt8")
+layout_mode = 2
+texture_normal = ExtResource("7_ld5en")
+
+[node name="Label" type="Label" parent="Menu/HBoxContainer/TextureButton2" unique_id=1907121864]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 65.0
+offset_bottom = 17.0
+text = "continue"
+
+[node name="TextureButton3" type="TextureButton" parent="Menu/HBoxContainer" unique_id=1544593529]
+visible = false
+material = SubResource("ShaderMaterial_ld5en")
+layout_mode = 2
+texture_normal = ExtResource("8_53a15")
+
+[node name="Label" type="Label" parent="Menu/HBoxContainer/TextureButton3" unique_id=1728426969]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 65.0
+offset_bottom = 18.0
+text = "credits"
+
+[node name="TextureButton4" type="TextureButton" parent="Menu/HBoxContainer" unique_id=1086180520]
+material = SubResource("ShaderMaterial_53a15")
+layout_mode = 2
+texture_normal = ExtResource("9_2wsgm")
+
+[node name="Label" type="Label" parent="Menu/HBoxContainer/TextureButton4" unique_id=577709531]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 65.0
+offset_bottom = 17.0
+text = "settings"
+
+[node name="Ship" type="TextureButton" parent="Menu" unique_id=172113750]
+material = SubResource("ShaderMaterial_kk3ma")
+layout_mode = 0
+offset_left = 248.0
+offset_top = 41.0
+offset_right = 312.0
+offset_bottom = 105.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_pgdkw")
+script = ExtResource("13_wh5v4")
+
+[node name="Flames" type="AnimatedSprite2D" parent="Menu/Ship" unique_id=1538450532]
+show_behind_parent = true
+use_parent_material = true
+position = Vector2(33, 88)
+sprite_frames = SubResource("SpriteFrames_2wsgm")
+autoplay = "default"
+frame_progress = 0.64463913
+
+[node name="Asteroid" type="Area2D" parent="Menu/Ship" unique_id=803389286]
+position = Vector2(-272, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Menu/Ship/Asteroid" unique_id=1320220480]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_l3m05")
+
+[node name="Asteroid" type="Sprite2D" parent="Menu/Ship/Asteroid" unique_id=482189337]
+material = SubResource("ShaderMaterial_7swtb")
+texture = SubResource("AtlasTexture_2iy2i")
+
+[node name="ShipCollision" type="Area2D" parent="Menu/Ship" unique_id=322264227]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Menu/Ship/ShipCollision" unique_id=901059311]
+polygon = PackedVector2Array(32, -1, 16, 14, 16, 34, 4, 50, 9, 63, 22, 54, 33, 63, 54, 64)
+
+[node name="Settings" parent="Menu" unique_id=1892960948 instance=ExtResource("12_pgdkw")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 320.0
+offset_right = 320.0
+offset_bottom = 22.0
+grow_horizontal = 1
+grow_vertical = 1
+show_close_tab = false
+
+[node name="Quit" type="TextureButton" parent="Menu" unique_id=1502628702]
+material = SubResource("ShaderMaterial_2wsgm")
+layout_mode = 0
+offset_left = 289.0
+offset_top = 2.0
+offset_right = 319.0
+offset_bottom = 22.0
+texture_normal = ExtResource("14_53a15")
+
+[node name="Label" type="Label" parent="Menu/Quit" unique_id=990281438]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 24.0
+offset_bottom = 17.0
+theme = ExtResource("1_lpnkw")
+text = "quit"
+
+[node name="SaveInfo" type="HBoxContainer" parent="." unique_id=1194391105]
+material = SubResource("ShaderMaterial_wh5v4")
+layout_mode = 0
+offset_left = -114.0
+offset_top = 108.0
+offset_right = -8.0
+offset_bottom = 148.0
+theme = ExtResource("1_lpnkw")
+alignment = 1
+
+[node name="Calendar" type="TextureRect" parent="SaveInfo" unique_id=551811550]
+use_parent_material = true
+layout_mode = 2
+texture = ExtResource("16_ui5td")
+stretch_mode = 3
+
+[node name="Day" type="Label" parent="SaveInfo/Calendar" unique_id=1849085774]
+layout_mode = 0
+offset_top = 17.0
+offset_right = 28.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+text = "22"
+horizontal_alignment = 1
+
+[node name="Planet" type="TextureRect" parent="SaveInfo" unique_id=2146568860]
+layout_mode = 2
+texture = ExtResource("17_2ywtq")
+stretch_mode = 3
+
+[node name="EndlessSave" type="TextureRect" parent="SaveInfo" unique_id=254710340]
+use_parent_material = true
+layout_mode = 2
+texture = ExtResource("18_8jkmp")
+stretch_mode = 3
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1114246938]
+stream = ExtResource("19_2ywtq")
+autoplay = true
+bus = &"Music"

@@ -165,6 +165,9 @@ func _new_autoclick_mission() -> void:
 	add_child(duration_timer)
 	duration_timer.start()
 	
+	corners.material = corners.material.duplicate()
+	corners.material.set_shader_parameter("width", 1)
+	
 	_set_size(get_stat(ClickEffectManager.StatType.SIZE))
 
 func _new_blackhole_mission() -> void:
@@ -207,6 +210,7 @@ func update_blackhole_scale(f: float = 1.) -> void:
 	collision_shape.scale = mission_scale
 
 func _new_explosion_mission() -> void:
+	AchievementManager.increment(AchievementManager.A.EXPLOSIONS)
 	rotation_degrees = [randi_range(-70, -20), randi_range(20, 70)].pick_random()
 	
 	duration_timer = Timer.new()
@@ -228,6 +232,7 @@ func _new_explosion_mission() -> void:
 func _new_player_mission() -> void:
 	var s = StatManager.get_stat("hit_size").value
 	s *= DrinksManager.get_stat(DrinkModifier.ModifyingStat.HIT_SIZE)
+	s *= (GameManager.get_pizza_stat("patate") + 1)
 	_set_size(s)
 	
 	powerups.visible = GameManager.planet == Enums.Planet.KRUOS
@@ -239,9 +244,11 @@ func _new_player_mission() -> void:
 	GameManager.player.combo_amount = 0
 	combo_rect.visible = using_combo
 	
-	using_autoclick = Settings.get_setting(Settings.SettingType.USE_AUTOCLICKER) && GameManager.planet == Enums.Planet.DYRT
+	var settings_autoclicker = Settings.get_setting(Settings.SettingType.USE_AUTOCLICKER)
+	using_autoclick = settings_autoclicker && GameManager.planet == Enums.Planet.DYRT
 	autoclick.visible = using_autoclick
-	autoclick_speed = Settings.get_setting(Settings.SettingType.AUTOCLICKER_SPEED)
+	autoclick_speed = GameManager.get_pizza_stat("margherita") + (
+		Settings.get_setting(Settings.SettingType.AUTOCLICKER_SPEED) if settings_autoclicker else 0)
 	
 	using_click_timer = false#GameManager.planet == Enums.Planet.KRUOS
 	kruos_hitbar.visible = using_click_timer
@@ -289,6 +296,7 @@ func tick_combo() -> void:
 	combo.amount = min(combo.max, combo.amount + 1)
 	GameManager.player.combo_amount = combo.amount
 	combo_amount.text = "MAX" if combo.amount == combo.max else str(combo.amount) + "x"
+	AchievementManager.update(AchievementManager.A.COMBO_SIZE, combo.amount)
 
 func mission_ended() -> void:
 	in_mission = false
@@ -378,7 +386,7 @@ func _update_size(s: float = 1.) -> void:
 		var current_scale := mission_scale * s
 		if player_controlled:
 			if GameManager.powerup_modifiers[Powerup.PowerupType.SIZE_UP] > 0:
-				current_scale *= 4
+				current_scale *= 3
 			if using_hitbar:
 				current_scale *= StatManager.get_portion_power(
 					StatManager.get_colour(hit_bar.progress * 100),
@@ -395,6 +403,9 @@ func _update_size(s: float = 1.) -> void:
 		
 		hit_area.position = -box_size
 		hit_area.size = box_size * 2
+		
+		if player_controlled:
+			AchievementManager.update(AchievementManager.A.CURSOR_SIZE, hit_area.size.x)
 	else:
 		var r = s * collision_shape.shape.radius * collision_shape.scale * 1.1
 		
@@ -416,6 +427,7 @@ func _process(dt: float) -> void:
 				AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.EXPLOSION)
 				_clicked()
 				has_triggered -= 1
+				GameManager.clicked.emit(7.)
 			else: 
 				has_triggered -= 1
 			if duration_timer.time_left < EXPLOSION_FLASH:
@@ -435,11 +447,12 @@ func update_blackhole() -> void:
 	var time = Time.get_ticks_msec() / 1000.
 	var wave = ((sin(time * BLACKHOLE_INTERVAL) + 1.0) / 2.0) + pull / 15.
 	
-	var bodies = get_overlapping_areas().filter(func (x): return x.has_meta("asteroid"))
+	var bodies = get_overlapping_areas().filter(func (x): return x.has_meta("asteroid") && !x.get_meta("pulled", false))
 	
 	for asteroid in bodies:
 		var to_center = global_position - asteroid.global_position
 		var distance = to_center.length()
+		asteroid.set_meta("pulled", true)
 		
 		if distance == 0: continue
 		
@@ -518,7 +531,10 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 func player_clicked() -> void:
 	if get_tree().paused && !GameManager.pause_locked: return
 	
-	if clicks_left <= 0 || GameManager.planet == Enums.Planet.VULCAN: return
+	if GameManager.planet == Enums.Planet.KRUOS && get_tree().paused: return
+	
+	if clicks_left <= 0 || GameManager.planet == Enums.Planet.VULCAN: 
+		return
 	
 	if GameManager.planet == Enums.Planet.KRUOS:
 		click_timer = 0.
@@ -530,6 +546,7 @@ func player_clicked() -> void:
 	_clicked()
 	
 	clicks_left -= 1
+	
 
 func _clicked(autoclick: bool = false) -> void:
 	scale_tween = create_tween()
@@ -557,17 +574,27 @@ func _clicked(autoclick: bool = false) -> void:
 	var current_hit_data: HitData = hit_data.get_copy()
 	
 	if asteroids.size() >= 3:
-		current_hit_data.damage_mult *= \
-			ClickEffectManager.stats[ClickEffectManager.ClickType.BLACKHOLE][ClickEffectManager.StatType.MULTI_HIT] *\
-			GameManager.get_item_stat("refined_tech", "multihit_multiplier")
+		current_hit_data.damage_mult *= GameManager.get_item_stat("refined_tech", "multihit_multiplier") * 1.5
+		if GameManager.planet == Enums.Planet.KRUOS:
+			current_hit_data.damage_mult *= ClickEffectManager.stats[ClickEffectManager.ClickType.BLACKHOLE][ClickEffectManager.StatType.MULTI_HIT]
+		
 		GameManager.multi_hit.emit()
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.MULTI_HIT)
+	
+	var p := 0
 	
 	for body in bodies:
 		if body.has_meta("asteroid"):
 			GameManager.asteroid_hit.emit(body, current_hit_data)
 		if body.has_meta("powerup") and can_pop_powerups and !autoclick:
+			p += 1
 			GameManager.powerup_hit.emit(body)
+	
+	AchievementManager.update(AchievementManager.A.BROKE_MULTI_IN_1, asteroids.filter(
+		func (a: Asteroid): return a.is_queued_for_deletion() || a.hits <= 0
+	).size())
+	
+	AchievementManager.update(AchievementManager.A.POWERUP_MULTI, p)
 	
 	if click_effect == ClickEffectManager.ClickType.EXPLOSION:
 		exploded.emit(asteroids.size() * hit_data.damage_mult * (3 if asteroids.size() >= 3 else 1))

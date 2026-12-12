@@ -5,7 +5,7 @@ const LINE_COLOUR := Color(0.941, 0.31, 0.471, 1.0)
 var line: Line2D
 var double_line: Line2D
 
-var double_shot_timer: float = .5
+var double_shot_timer: float = .7
 var second_target: Asteroid
 
 var laser_damage: float
@@ -55,6 +55,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(second_target):
 		update_double_shot(delta)
 	
+	request_closest_asteroid.emit()
 	set_angle()
 	closest_asteroid.material.set_shader_parameter("width", 3)
 	closest_asteroid.material.set_shader_parameter("color", LINE_COLOUR)
@@ -75,25 +76,27 @@ func try_double_shot() -> void:
 	double_line.hide()
 	second_target = null
 	
-	if randf() < double_shot_chance:
+	if randf() > double_shot_chance:
 		return
-		
+	
+	get_second_target()
+
+func get_second_target() -> void:
 	set_meta("double_shot", true)
 	request_closest_asteroid.emit()
 	second_target = closest_asteroid
 	set_meta("double_shot", false)
 
 func update_double_shot(delta: float) -> void:
-	if !is_instance_valid(second_target):
-		request_closest_asteroid.emit()
-		second_target = closest_asteroid
-	
 	if second_target == null:
 		return
 	
+	if !is_instance_valid(second_target):
+		get_second_target()
+	
 	set_angle()
-	closest_asteroid.material.set_shader_parameter("width", 3)
-	closest_asteroid.material.set_shader_parameter("color", LINE_COLOUR)
+	second_target.material.set_shader_parameter("width", 3)
+	second_target.material.set_shader_parameter("color", LINE_COLOUR)
 	
 	double_line.show()
 	
@@ -105,4 +108,4 @@ func update_double_shot(delta: float) -> void:
 	double_line.global_position = Vector2.ZERO
 	double_line.clear_points()
 	double_line.add_point(global_position + shot_point.position)
-	double_line.add_point(closest_asteroid.global_position)
+	double_line.add_point(second_target.global_position)

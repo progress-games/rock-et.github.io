@@ -31,7 +31,7 @@ func _ready() -> void:
 	StatManager.get_stat("unlocked_powerups").upgraded.connect(func ():
 		select_powerup(StatManager.get_stat("unlocked_powerups").level - 1)
 		update_tab_vis()
-		update_new_price()
+		update_new_price.call_deferred()
 	)
 	
 	new_powerup.mouse_entered.connect(func ():
@@ -59,8 +59,10 @@ func _ready() -> void:
 	upgrade_button.pressed.connect(
 		func ():
 			var stat = StatManager.get_stat(upgrade_button.stat_name)
-			description.text = stat.tooltip.replace("VALUE", stat.update_display(false))
+			description.text = stat.tooltip.replace("VALUE", stat.update_display())
 	)
+	
+	SaveManager.loaded_save.connect(update_new_price)
 	
 	update_new_price()
 

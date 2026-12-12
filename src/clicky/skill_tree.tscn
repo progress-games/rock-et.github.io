@@ -307,6 +307,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Root" parent="Nodes" unique_id=174025688 instance=ExtResource("1_btvdl")]
+modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = -19.0
 offset_top = -10.0
@@ -376,6 +377,7 @@ points = PackedVector2Array(-26, -70, 109, -72)
 gradient = SubResource("Gradient_nxq5q")
 texture = ExtResource("4_j25xs")
 texture_mode = 2
+end_cap_mode = 1
 
 [node name="LockedGradient2" type="Line2D" parent="." unique_id=2002031824]
 visible = false

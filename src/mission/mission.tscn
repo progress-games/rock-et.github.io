@@ -22,6 +22,7 @@
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="7_4yndu"]
 [ext_resource type="Texture2D" uid="uid://ncghj87iqmgl" path="res://mission/ui/items/boxing_timer.png" id="8_1nmnc"]
 [ext_resource type="Texture2D" uid="uid://d2jjxkrmeolbo" path="res://mission/tempest/snow_trail.png" id="8_q8kcc"]
+[ext_resource type="Texture2D" uid="uid://81x5d3exrqef" path="res://amy/symbols/life_steal.png" id="9_aefun"]
 [ext_resource type="Script" uid="uid://ca1fa7aau4bg1" path="res://mission/potions.gd" id="9_ff2vn"]
 [ext_resource type="Shader" uid="uid://b308r1tg3kon2" path="res://common/shaders/ship_hit.gdshader" id="9_y73om"]
 [ext_resource type="Texture2D" uid="uid://dm3rhsu16y4uk" path="res://mission/asteroid/potions/slot1.png" id="10_b8fqv"]
@@ -100,6 +101,12 @@ shader_parameter/hits = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 shader_parameter/hit_radius = 0.4999999999999985
 shader_parameter/hit_border = 0.0999999999999997
 shader_parameter/hit_colour = Color(1, 1, 1, 1)
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nrjxw"]
 atlas = ExtResource("4_tbhuc")
@@ -360,6 +367,7 @@ shader_parameter/progress = 1.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lblr5"]
 shader = ExtResource("10_bi42m")
 shader_parameter/colour = Color(0.18039216, 0.13333334, 0.18431373, 1)
+shader_parameter/opaque = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5obbe"]
 size = Vector2(319, 180)
@@ -530,6 +538,21 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aefun"]
+shader = ExtResource("10_bi42m")
+shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/opaque = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jfmh"]
+shader = ExtResource("10_bi42m")
+shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/opaque = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aitbq"]
+shader = ExtResource("10_bi42m")
+shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/opaque = 1.0
+
 [node name="Mission" type="Node2D" unique_id=1483749629]
 process_mode = 1
 z_index = 3
@@ -648,6 +671,10 @@ position = Vector2(3, -47)
 scale = Vector2(0.9599985, 0.9599985)
 polygon = PackedVector2Array(0, -35.416725, -14.583356, -22.916702, -15, 2, -22, 10, -21.875034, 22.916702, -18, 30, 21, 30, 27, 23, 27, 11, 16.8, 0, 16.666693, -22.916702)
 
+[node name="LifeSteal" type="Sprite2D" parent="Ship" unique_id=1189478409]
+position = Vector2(6, -62)
+texture = ExtResource("9_aefun")
+
 [node name="Ship" type="Sprite2D" parent="Ship" unique_id=1900363349]
 material = SubResource("ShaderMaterial_00hgi")
 position = Vector2(6, -50)
@@ -673,6 +700,7 @@ sprite_frames = SubResource("SpriteFrames_bmb4a")
 autoplay = "default"
 
 [node name="HP" type="ColorRect" parent="Ship" unique_id=1759033809]
+z_index = 6
 offset_left = -15.0
 offset_top = -86.0
 offset_right = 25.0
@@ -1270,35 +1298,24 @@ offset_right = 118.0
 offset_bottom = -22.0
 text = "every time you click, this number will go down..."
 
-[node name="Hitbar2" type="Label" parent="Tutorial/Labels" unique_id=756768273]
+[node name="Hitbar2" type="Label" parent="Tutorial/Labels" unique_id=1353871636]
 visible = false
 layout_mode = 0
-offset_left = -138.0
-offset_top = -29.0
-offset_right = 95.0
-offset_bottom = 6.0
-text = "if you spend longer than 6s waiting to click, you'll lose a click"
-autowrap_mode = 3
+offset_left = -156.0
+offset_top = -38.0
+offset_right = 118.0
+offset_bottom = -22.0
+text = "instead of thruster speed, each click propels you upward"
+autowrap_mode = 2
 
-[node name="Mouse" type="Label" parent="Tutorial/Labels" unique_id=1107481626]
+[node name="Hitbar3" type="Label" parent="Tutorial/Labels" unique_id=2000504243]
 visible = false
 layout_mode = 0
-offset_left = -138.0
-offset_top = -29.0
-offset_right = 95.0
-offset_bottom = 6.0
-text = "the progress bar next to the mouse shows how long you have left"
-autowrap_mode = 3
-
-[node name="Red" type="Label" parent="Tutorial/Labels" unique_id=9853941]
-visible = false
-layout_mode = 0
-offset_left = -138.0
-offset_top = -29.0
-offset_right = 95.0
-offset_bottom = 6.0
-text = "when it gets to red, that means you're about to lose a click!"
-autowrap_mode = 3
+offset_left = -156.0
+offset_top = -38.0
+offset_right = 118.0
+offset_bottom = -22.0
+text = "that means more clicks = fly higher!"
 
 [node name="Next" type="Button" parent="Tutorial/Labels" unique_id=520001389]
 visible = false
@@ -1419,6 +1436,59 @@ offset_right = 278.0
 offset_bottom = 32.0
 texture = ExtResource("42_n1kbc")
 stretch_mode = 3
+
+[node name="Vulcan" type="Label" parent="Tutorial/Labels" unique_id=1405661055]
+visible = false
+material = SubResource("ShaderMaterial_aefun")
+layout_mode = 0
+offset_left = -120.0
+offset_top = -62.0
+offset_right = 127.0
+offset_bottom = -46.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+text = "you made it to vulcan! few reach this far..."
+
+[node name="Vulcan2" type="Label" parent="Tutorial/Labels" unique_id=476706765]
+visible = false
+material = SubResource("ShaderMaterial_7jfmh")
+layout_mode = 0
+offset_left = -165.0
+offset_top = -23.0
+offset_right = 98.0
+offset_bottom = 12.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+text = "drones follow your cursor and shoot at the nearest asteroid - no clicking required"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Vulcan3" type="Label" parent="Tutorial/Labels" unique_id=1960421041]
+visible = false
+material = SubResource("ShaderMaterial_aitbq")
+layout_mode = 0
+offset_left = -163.0
+offset_top = -14.0
+offset_right = 96.0
+offset_bottom = 21.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+text = "asteroids can damage your ship. the bigger the asteroid, the more damage it does!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Corundum" type="Label" parent="Tutorial/Labels" unique_id=1132573646]
+visible = false
+layout_mode = 0
+offset_left = -162.0
+offset_top = 13.0
+offset_right = 6.0
+offset_bottom = 86.0
+text = "this is corundum
+
+each click of corundum deducts fuel..."
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [connection signal="area_entered" from="Ship" to="Ship" method="_on_area_entered"]
 [connection signal="area_entered" from="Walls" to="Walls" method="_on_area_entered"]

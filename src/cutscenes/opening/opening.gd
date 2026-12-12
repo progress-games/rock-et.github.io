@@ -19,7 +19,7 @@ const ASTEROID_SPEED := 500
 
 @export var starting_bg_pos: int
 @export var end_bg_pos: int
-@onready var ship_sprite: AnimatedSprite2D = $Ship/Ship
+@onready var ship_sprite: Sprite2D = $Ship/Ship
 @onready var flame: AnimatedSprite2D = $Ship/Flame
 
 @onready var bg: Sprite2D = $BG
@@ -47,10 +47,13 @@ var falling: bool = false
 var load_save: bool = false
 var default_planet: Enums.Planet = Enums.Planet.DYRT
 
+var hit_shader: Array[Array]
+
 var m: float
 var a: float
 
 signal skipped
+signal finished
 
 func _ready() -> void:
 	StatManager.upgrade_stat("autocollect")
@@ -87,6 +90,8 @@ func skip_opening() -> void:
 		GameManager.planet_changed.emit(default_planet)
 		SaveManager.new_save.call_deferred()
 	
+	GameManager.planet = default_planet
+	after(1.9, finished.emit)
 	skipped.emit()
 
 func skip_cutscene() -> void:
@@ -182,14 +187,15 @@ func decrement_hit_volume(amt: float, sfx_type = SoundEffect.SOUND_EFFECT_TYPE.H
 			return s.type == sfx_type)]
 	sfx.volume -= amt
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("potion slot 1"):
-		spawn_asteroid()
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("potion slot 1"):
+		#spawn_asteroid()
 
 func end() -> void:
 	GameManager.pause_locked = false
 	GameManager.state_changed.emit(Enums.State.HOME)
 	GameManager.planet_changed.emit(GameManager.planet)
+	finished.emit()
 	
 	var t = Timer.new()
 	t.wait_time = 0.05
@@ -201,6 +207,8 @@ func end() -> void:
 	t2.wait_time = 1.5
 	t2.one_shot = true
 	t2.timeout.connect(queue_free)
+	
+	AchievementManager.unlock(AchievementManager.A.START)
 	
 	add_child(t)
 	add_child(t2)
@@ -261,6 +269,10 @@ func _process(delta: float) -> void:
 	else:
 		move_bg_up(bg, bg_2)
 		move_bg_up(bg_2, bg)
+	
+	hit_shader.map(func (x): x[2] += delta * 2.)
+	hit_shader = hit_shader.filter(func (x): return x[2] <= 1.)
+	ship_sprite.material.set_shader_parameter("hits", hit_shader)
 
 func bounce_asteroid(node: Node2D, dir: float) -> void:
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HIT_SHIP)
@@ -277,21 +289,38 @@ func bounce_asteroid(node: Node2D, dir: float) -> void:
 	y.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	y.tween_property(node, "position:y", node.position.y + 150, 0.5)
 	
-	if !first_hit:
-		first_hit = true
-		after(1.5, 
-			func (): 
-				show_dialogue(
-					"hmm, I'm sure that was nothing", 
-					func (): 
-						dialogue.visible = false
-						next.visible = false
-						after(0.1, spawn_asteroid, false)
-						ship_sprite.play("default")
-						
-						after(3, func (): 
-							set_hit_volume(-27)
-							show_dialogue("uh oh", start_falling))))
+	var o = (ship.global_position - node.global_position + Vector2(32, 32)) / 64
+	
+	hit_shader.append(
+		[
+			1. - o.x,
+			1. - o.y,
+			.5
+		]
+	)
+	
+	if first_hit:
+		return
+		
+	first_hit = true
+	after(1.5, 
+		func (): 
+			show_dialogue(
+				"hmm, I'm sure that was nothing", 
+				func (): 
+					dialogue.visible = false
+					next.visible = false
+					after(0.1, spawn_asteroid, false)
+					
+					var t = create_tween()
+					t.tween_method(set_ship_sprite, 9, 1, 5)
+					
+					after(3, func (): 
+						set_hit_volume(-27)
+						show_dialogue("uh oh", start_falling))))
+
+func set_ship_sprite(i: float) -> void:
+	ship_sprite.texture = load("res://repairs/ships/" + str(ceil(i)).trim_suffix('.0') + ".png")
 
 func start_falling() -> void:
 	falling = true

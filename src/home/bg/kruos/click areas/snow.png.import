@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://bt2467onehks8"
+path="res://.godot/imported/snow.png-f96e02f8fc1f2e1791d32d14b4337b31.res"
+
+[deps]
+
+source_file="res://home/bg/kruos/click areas/snow.png"
+dest_files=["res://.godot/imported/snow.png-f96e02f8fc1f2e1791d32d14b4337b31.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

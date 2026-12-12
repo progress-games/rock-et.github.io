@@ -99,7 +99,7 @@ func spawn_bird(first: bool = false) -> void:
 	add_child(new_bird)
 	new_bird.play("default")
 	new_bird.get_child(0).pressed.connect(func (): 
-		AchievementManager.bird_killed()
+		AchievementManager.unlock(AchievementManager.A.BIRD_KILLED)
 		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BIRD)
 		new_bird.speed_scale = 1.5 
 		new_bird.play("ouch")

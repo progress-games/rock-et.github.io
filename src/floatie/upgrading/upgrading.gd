@@ -50,6 +50,9 @@ var merging: Dictionary[int, DraggingDrone] = {
 
 var hovering: Control
 
+signal drone_dropped(d: DraggingDrone)
+signal drag_started(d: DraggingDrone)
+
 func _ready() -> void:
 	expedite_label.text = "expedite for " + str(EXPEDITE_PRICE) + " [img]res://common/minerals/chromium.png[/img]"
 	
@@ -76,7 +79,6 @@ func _ready() -> void:
 	
 	GameManager.day_changed.connect(
 		func (_d):
-			hide()
 			if !active_upgrade: return
 			#print_debug('what')
 			upgrading_days_left -= 1
@@ -132,6 +134,7 @@ func expedite() -> void:
 		c.tween_method(set_progress_outline, Color.RED, BORDER_COLOUR, 0.5)
 		return
 	
+	AchievementManager.unlock(AchievementManager.A.EXPEDITE)
 	var t = create_tween()
 	t.tween_method(update_progress_bar, 0.5, 1., 0.5)
 	t.finished.connect(
@@ -163,7 +166,6 @@ func can_expedite() -> bool:
 
 func resume_merging() -> void:
 	if SaveManager.save.merging_days_left <= 0:
-		hide()
 		return
 	
 	var first_drone = DroneManager.get_new_drone(SaveManager.save.merging_drone_types[0])
@@ -199,7 +201,6 @@ func resume_merging() -> void:
 		upgrading_days_left)
 	
 	drone_grid.disable_drones()
-	hide()
 	
 	expedite_button.visible = can_expedite()
 
@@ -300,6 +301,8 @@ func start_drag(drone: DisplayedDrone) -> void:
 				hovering = null
 	)
 	
+	drag_started.emit(new_dragging)
+	
 	currently_dragging = new_dragging
 
 func end_drag() -> void:
@@ -336,6 +339,8 @@ func end_drag() -> void:
 	currently_dragging.global_position = hovering.global_position + merging_offsets[idx]
 	
 	merging.set(idx, currently_dragging)
+	
+	drone_dropped.emit(currently_dragging)
 	
 	currently_dragging = null
 	calculate_output()
@@ -477,6 +482,8 @@ func end_upgrade() -> void:
 	for l in upgrades: DroneManager.upgrade_drone(result)
 	
 	DroneManager.add_drone(result)
+	
+	AchievementManager.update(AchievementManager.A.DRONE_LEVEL, result.level)
 	
 	drone_grid.enable_drones()
 	drone_grid.arrange_drones()

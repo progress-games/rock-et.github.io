@@ -50,10 +50,10 @@ const WHITE_OUTLINE := preload("res://common/shaders/white_outline.gdshader")
 @onready var alfheim: TextureButton = $Background/Kruos/StateButtons/Alfheim
 
 # disable these for kruos demo mode
-@onready var embark_vulcan: TextureButton = $Background/Vulcan/StateButtons/Embark
 @onready var floatie: TextureButton = $Background/Vulcan/StateButtons/Floatie
-@onready var amy: TextureButton = $Background/Vulcan/StateButtons/Amy
 @onready var settings_vulcan: TextureButton = $Background/Vulcan/StateButtons/Settings
+@onready var embark_vulcan: TextureButton = $Background/Vulcan/Rocks/TextureButton11/Embark
+@onready var amy: TextureButton = $Background/Vulcan/Rocks/TextureButton8/Amy
 
 @onready var eruption: Node2D = $Background/Vulcan/VulcanFull/Eruption
 @onready var bunker: TextureButton = $Background/Vulcan/StateButtons/Bunker
@@ -79,6 +79,14 @@ var active_state: ManagedState
 var menu = load("uid://dbsbkq57s1vks")
 
 func _ready() -> void:
+	embark.disabled = true
+	settings.disabled = true
+	
+	embark_vulcan.disabled = true
+	floatie.disabled = true
+	amy.disabled = true
+	settings_vulcan.disabled = true
+	
 	if skip_opening:
 		opening.load_save = loading_save
 		opening.default_planet = default_planet
@@ -97,20 +105,24 @@ func _ready() -> void:
 			new.ready.connect(queue_free)
 			get_parent().add_child(new)
 	)
+	
+	GameManager.planet_changed.connect(update_planet)
+
+func update_planet(p: Enums.Planet) -> void:
+	match p:
+		Enums.Planet.KRUOS:
+			embark.disabled = false
+			settings.disabled = false
+		Enums.Planet.VULCAN:
+			embark_vulcan.disabled = false
+			floatie.disabled = false
+			amy.disabled = false
+			settings_vulcan.disabled = false
 
 func activate_demo_mode() -> void:
 	if !demo_mode: return
 	
-	#if GameManager.planet == Enums.Planet.DYRT:
-		#embark.disabled = true
-		#settings.disabled = true
-		#return
-	
-	if GameManager.planet == Enums.Planet.KRUOS:
-		embark_vulcan.disabled = true
-		floatie.disabled = true
-		amy.disabled = true
-		settings_vulcan.disabled = true
+	update_planet(GameManager.planet)
 
 func _state_changed(new_state: Enums.State) -> void:
 	close_active_popup()
@@ -157,6 +169,19 @@ func _reveal_state(managed_state: ManagedState, yellow_outline: bool = true) -> 
 	
 	managed_state.revealed = true
 	var button = get_node(managed_state.state_button) as TextureButton
+	
+	if !managed_state.use_new_thing:
+		button.material.set_shader_parameter("color", Color.WHITE)
+		delete_all_signal_connections(managed_state)
+		# give signals
+		button.mouse_entered.connect(func ():
+			button.material.set_shader_parameter("width", 1)
+			GameManager.set_mouse_state.emit(Enums.MouseState.HOVER))
+		button.mouse_exited.connect(func ():
+			button.material.set_shader_parameter("width", 0)
+			GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT))
+		
+		return
 	
 	# add indicator
 	var new_thing = Sprite2D.new()
@@ -217,13 +242,10 @@ func _custom_show_state(managed_state: ManagedState, day: int) -> bool:
 		Enums.State.MERCHANT:
 			var show_merchant = day == next_merchant_date and GameManager.player.has_discovered_state(Enums.State.EXCHANGE)
 			if next_merchant_date == day - 1: 
-				next_merchant_date += 3 if StatManager.get_stat("stall_level").level < 4 else 2
+				next_merchant_date += 3 if StatManager.get_stat("stall_level").level < 3 else 2
 			return show_merchant
 		Enums.State.EXCHANGE:
-			var show_exchange = get_node(managed_state.state_button).visible or \
-				GameManager.player.has_discovered_state(Enums.State.EXCHANGE) or \
-				GameManager.player.minerals.values().any(func (x): return x >= 100) or \
-				GameManager.day > 10
+			var show_exchange = GameManager.finished_scientist
 			## if we're showing it and we haven't shown the merchant yet and the merchant isn't meant to be shown today
 			if show_exchange && !GameManager.player.has_discovered_state(Enums.State.MERCHANT) &&\
 			next_merchant_date == -1: 
@@ -231,8 +253,12 @@ func _custom_show_state(managed_state: ManagedState, day: int) -> bool:
 			return show_exchange
 		Enums.State.ALFHEIM:
 			return StatManager.get_stat("unlocked_powerups").level > 1
+		Enums.State.UFO:
+			return StatManager.get_stat("unlocked_powerups").level > 1
 		Enums.State.BUNKER:
 			return get_node(managed_state.state_button).visible
+		Enums.State.MERGING:
+			return get_node(managed_state.state_button).visible || DroneManager.owned_drones.size() > 2
 	
 	return true
 

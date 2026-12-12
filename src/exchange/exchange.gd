@@ -103,6 +103,10 @@ func hide_clock_upgrades() -> void:
 	s.tween_property(price_panel, "scale", Vector2(PRICE_SCALE, PRICE_SCALE), PRICE_DUR)
 	d.tween_property(duration_panel, "position:y", HIDE_DUR_Y, PRICE_DUR)
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("quit") && !exchange_running && GameManager.state == Enums.State.EXCHANGE:
+		GameManager.state_changed.emit.call_deferred(Enums.State.HOME)
+
 func enable_market() -> void:
 	open_board.disabled = false
 	open_board.position.x = nail.position.x - open_board.size.x / 2

@@ -65,7 +65,7 @@ steps to make this work:
 func _ready() -> void:
 	#GameManager.add_mineral.emit(Enums.Mineral.QUARTZ, 1000000)
 	next.visible = false
-	root.set_base_price(10)
+	root.set_base_price(6)
 	root.bought.connect(setup_next)
 	
 	SaveManager.set_unlocked_nodes.connect(load_nodes)
@@ -100,6 +100,7 @@ func _ready() -> void:
 		if e is InputEventMouseButton and e.is_pressed() and e.button_index == MOUSE_BUTTON_LEFT: chose(explosion))
 
 func save_nodes(nodes_dict) -> void:
+	nodes_dict.clear()
 	nodes_dict.set("root", root.level)
 	nodes_dict.set("trees", [])
 	for tree in trees:
@@ -109,6 +110,7 @@ func save_nodes(nodes_dict) -> void:
 			})
 
 func load_nodes(nodes_dict) -> void:
+	ClickEffectManager.reset_effects()
 	for i in range(nodes_dict.get("root", 0)):
 		root.unlock()
 	
@@ -149,6 +151,9 @@ func choose_one() -> void:
 	
 	pick_three.visible = true
 	nodes.mouse_behavior_recursive = MOUSE_BEHAVIOR_DISABLED
+	
+	if trees.size() > 0:
+		AchievementManager.unlock(AchievementManager.A.SKILL_TREE)
 
 ## choose a "choose one" option
 func chose(c: NinePatchRect) -> void:
@@ -162,7 +167,7 @@ func chose(c: NinePatchRect) -> void:
 	new_tree.position = next.position
 	trees.append(new_tree)
 	nodes.add_child(new_tree)
-	new_tree.scale_prices(pow(20, trees.size() - 1))
+	new_tree.scale_prices(pow(35, trees.size() - 1))
 	
 	camera.max_x += new_tree.get_max_x()
 	camera.min_y = min(camera.min_y, new_tree.get_min_y())
@@ -198,15 +203,39 @@ func create_line(node1: NinePatchRect, node2: NinePatchRect, \
 	l.width = 2
 	l.z_index = -2
 	
+	var pivot_point: Vector2
+	var points: Array[Vector2]
+	
 	match line_type:
 		SubTree.DependencyLine.ANGLED:
-			l.add_point(node1.global_position + node1.pivot_offset_ratio * node1.size)
-			l.add_point(node2.global_position + node2.pivot_offset_ratio * node2.size)
+			pivot_point = node1.global_position + node1.pivot_offset_ratio * node1.size
+			points.append(pivot_point)
 		SubTree.DependencyLine.STRAIGHT:
-			l.add_point(node1.global_position + node1.pivot_offset_ratio * node1.size)
-			l.add_point(Vector2(node2.global_position.x + node2.pivot_offset_ratio.x * node2.size.x,
-				node1.global_position.y + node1.pivot_offset_ratio.y * node1.size.y))
-			l.add_point(node2.global_position + node2.pivot_offset_ratio * node2.size)
+			points.append(node1.global_position + node1.pivot_offset_ratio * node1.size)
+			var vert = abs(node1.global_position.y - node2.global_position.y) > 5
+			var hor =  abs(node1.global_position.x - node2.global_position.x) > 5
+			if vert && hor:
+				pivot_point = Vector2(node2.global_position.x + node2.pivot_offset_ratio.x * node2.size.x,
+				node1.global_position.y + node1.pivot_offset_ratio.y * node1.size.y)
+				points.append(pivot_point)
+			elif vert:
+				pivot_point = Vector2(node2.global_position.x + node2.pivot_offset_ratio.x * node2.size.x,
+				node1.global_position.y)
+			elif hor:
+				pivot_point = Vector2(node1.global_position.x, 
+				node2.global_position.y + node2.pivot_offset_ratio.y * node2.size.y)
+	
+	var centre = node2.global_position + node2.pivot_offset_ratio * node2.size
+	var angle = centre.angle_to_point(pivot_point)
+	points.append(centre + Vector2(cos(angle) * node2.size.x / 2, sin(angle) * node2.size.y / 2))
+	
+	var angle2 = points[0].angle_to_point(points[1])
+	points[0] += Vector2(
+			cos(angle2) * node1.size.x / 2,
+			sin(angle2) * node1.size.y / 2
+	)
+	
+	l.points = points
 	
 	## when we call this with a skill node and ninepatch rect using "Next" obj
 	if typeof(node1) != typeof(node2): return
@@ -223,6 +252,7 @@ func create_line(node1: NinePatchRect, node2: NinePatchRect, \
 	# if the dependency is completed
 	elif node1.level == node1.levels:
 		l.default_color = COMPLETED_DEPENDENCY
+		node2.modulate = Color.WHITE
 	
 	return l
 
@@ -272,7 +302,7 @@ func draw_dependencies() -> void:
 		for final in trees.back().final:
 			if final.visible:
 				next.visible = true
-				lines.add_child(create_line(final, next))
+				lines.add_child(create_line(final, next, trees.back().dependency_lines))
 
 func _process(_d: float) -> void:
 	draw_dependencies()

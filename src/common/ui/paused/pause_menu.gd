@@ -36,7 +36,7 @@ func _ready() -> void:
 			t.tween_property(self, "position:x", position.x + 320, 0.2)
 	)
 	
-	quit.pressed.connect(func (): SaveManager.store_save(); get_tree().quit())
+	quit.pressed.connect(func (): SaveManager.store_save(); get_tree().paused = false; GameManager.exit_game.emit())
 
 func _process(_delta: float) -> void:
 	if !visible: return

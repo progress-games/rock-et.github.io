@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="1_abgsq"]
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_yvefs"]
 [ext_resource type="Texture2D" uid="uid://8sl34c47flcp" path="res://floatie/assets/floatie/neither.png" id="2_1rse1"]
-[ext_resource type="Script" uid="uid://db2qnivxbobmn" path="res://floatie/floatie.gd" id="2_on1d7"]
 [ext_resource type="Script" uid="uid://ufmti6aike7e" path="res://floatie/upgrading/upgrading.gd" id="4_m82sn"]
 [ext_resource type="Texture2D" uid="uid://c5ads62xp30he" path="res://floatie/assets/panels/drones.png" id="5_isihg"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="6_ygqrk"]
@@ -15,8 +14,6 @@
 [ext_resource type="Shader" uid="uid://n7jdvokauekp" path="res://common/shaders/upgrade_progress.gdshader" id="14_2l33o"]
 [ext_resource type="Texture2D" uid="uid://qh13jl47yud6" path="res://common/ui/calendar.png" id="14_qq5hs"]
 [ext_resource type="Texture2D" uid="uid://b406onipxx1hk" path="res://floatie/assets/panels/start_upgrade_disabled.png" id="15_34dn0"]
-[ext_resource type="Texture2D" uid="uid://c1lbov3j1kr7t" path="res://floatie/assets/scavenging_tab.png" id="17_oadn2"]
-[ext_resource type="Texture2D" uid="uid://stpmpfbtwc4w" path="res://floatie/assets/upgrading_tab.png" id="18_8cgtd"]
 [ext_resource type="Script" uid="uid://c14edae864i7x" path="res://floatie/scavenging/scavenging.gd" id="19_8cgtd"]
 [ext_resource type="Texture2D" uid="uid://6iom4tda4bcf" path="res://floatie/scavenging/scavenge.png" id="19_mofqo"]
 [ext_resource type="PackedScene" uid="uid://kwksnsvk5s12" path="res://common/ui/upgrades/upgrade button/upgrade_button.tscn" id="20_cr6lh"]
@@ -31,15 +28,17 @@
 [ext_resource type="Script" uid="uid://ca8qtqn23at72" path="res://floatie/reward.gd" id="30_vpsam"]
 [ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="34_e2sav"]
 [ext_resource type="Shader" uid="uid://7k8808qqc0nc" path="res://common/shaders/remove_antialising.gdshader" id="34_qq5hs"]
+[ext_resource type="Texture2D" uid="uid://hqpuwsrmnsif" path="res://bleeg/new/panel.png" id="35_plc7a"]
 [ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="35_qq5hs"]
 [ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="36_a03yu"]
-[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://alfheim/bar/chalkboard.png" id="37_egpnu"]
+[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://bar/bar/chalkboard.png" id="37_egpnu"]
 [ext_resource type="Texture2D" uid="uid://bolhlmxsj3457" path="res://floatie/scavenging/blue/new.png" id="37_ixqqo"]
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="38_a03yu"]
 [ext_resource type="Script" uid="uid://cx3ypv0j68jru" path="res://floatie/flip_game.gd" id="38_ixqqo"]
 [ext_resource type="Texture2D" uid="uid://c77ou888kpg3u" path="res://floatie/upgrading/flip game/flip_panel.png" id="38_r3rce"]
 [ext_resource type="PackedScene" uid="uid://boextoi3git5n" path="res://common/ui/position_manager/dialogue_manager.tscn" id="40_6uvwj"]
 [ext_resource type="Texture2D" uid="uid://c2oeuyirimicy" path="res://common/ui/mouse/pickaxe.png" id="40_r3rce"]
+[ext_resource type="Script" uid="uid://otvwo17gdx7q" path="res://floatie/arms.gd" id="41_6uvwj"]
 [ext_resource type="Script" uid="uid://b7stbnudt8tpk" path="res://common/ui/position_manager/detail_node.gd" id="41_fb5wr"]
 [ext_resource type="Texture2D" uid="uid://dee64irx1c25y" path="res://alfheim/wheel/upgrading/stat_panel.png" id="42_wiuru"]
 
@@ -130,24 +129,6 @@ shader_parameter/lineColour = Color(0.13725491, 0.5647059, 0.3882353, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ixqqo"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_on1d7"]
-shader = ExtResource("6_ygqrk")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e2sav"]
-shader = ExtResource("6_ygqrk")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ixqqo"]
 shader = ExtResource("6_ygqrk")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -192,6 +173,7 @@ shader_parameter/modulate = Color(1, 1, 1, 1)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vpsam"]
 shader = ExtResource("34_qq5hs")
 shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/opaque = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bkbg5"]
 shader = ExtResource("6_ygqrk")
@@ -290,148 +272,6 @@ text = "scavenge to find - zipzap - more..."
 options = Array[ExtResource("36_a03yu")]([SubResource("Resource_bcgsb")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_uwi5y"]
-script = ExtResource("36_a03yu")
-player = "huh?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_d1inm"]
-script = ExtResource("35_qq5hs")
-text = "bzzrt"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_uwi5y")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_gudpb"]
-script = ExtResource("36_a03yu")
-player = "ummm..."
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_dkruk"]
-script = ExtResource("35_qq5hs")
-text = "686D6D2C20636C61737369632068756D616E206E616976657479"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_gudpb")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_kk0wg"]
-script = ExtResource("36_a03yu")
-player = "that's not a language..."
-response = SubResource("Resource_dkruk")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_nb5kb"]
-script = ExtResource("36_a03yu")
-player = "that's ok"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_fdagb"]
-script = ExtResource("35_qq5hs")
-text = "oh! sorry! i forgot you can't speak robot"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_kk0wg"), SubResource("Resource_nb5kb")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_cmdbn"]
-script = ExtResource("36_a03yu")
-player = "oh nice"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_4frpu"]
-script = ExtResource("35_qq5hs")
-text = "you found a new drone!"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_cmdbn")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_bfb2n"]
-script = ExtResource("35_qq5hs")
-text = "beep-i mean, yes!"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_pr0ho"]
-script = ExtResource("36_a03yu")
-player = "cool"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_6pot2"]
-script = ExtResource("35_qq5hs")
-text = "you can merge drones to make them stronger"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_pr0ho")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_loqn8"]
-script = ExtResource("36_a03yu")
-player = "i'll try"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_iwi8b"]
-script = ExtResource("36_a03yu")
-player = "how many is enough?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_ybgdf"]
-script = ExtResource("35_qq5hs")
-text = "make - brrp - sure you have enough drones to launch..."
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_loqn8"), SubResource("Resource_iwi8b")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_37x1s"]
-script = ExtResource("35_qq5hs")
-text = "blip beep boop -"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_vjjq4"]
-script = ExtResource("36_a03yu")
-player = "nice"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_8122c"]
-script = ExtResource("35_qq5hs")
-text = "you have mastered the art of - zip - scavenging!"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_vjjq4")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_p8ad0"]
-script = ExtResource("36_a03yu")
-player = "dunno"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_30w2l"]
-script = ExtResource("35_qq5hs")
-text = "but - brp -what will you do with your extra chromium?"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_p8ad0")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_tvf3t"]
-script = ExtResource("36_a03yu")
-player = "expedite?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_0rbbw"]
-script = ExtResource("35_qq5hs")
-text = "don't worry, you can use it to expedite the merging drones!"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_tvf3t")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_1y8et"]
-script = ExtResource("36_a03yu")
-player = "oh nice"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_1me46"]
-script = ExtResource("35_qq5hs")
-text = "blip - affirmative! once per day, you can pay to make the current merge finish instantly!"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_1y8et")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_l1yhm"]
-script = ExtResource("36_a03yu")
-player = "nice, thanks floatie!"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_xg0uw"]
-script = ExtResource("35_qq5hs")
-text = "click the green progress bar while merging to - beep - expedite!"
-options = Array[ExtResource("36_a03yu")]([SubResource("Resource_l1yhm")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_b28bf"]
 script = ExtResource("41_fb5wr")
 speech_bubble = NodePath("../SpeechBubble")
@@ -440,21 +280,41 @@ listening_state = 16
 state_amount = 1
 metadata/_custom_type_script = "uid://b7stbnudt8tpk"
 
-[sub_resource type="Resource" id="Resource_wb0rp"]
-script = ExtResource("41_fb5wr")
-speech_bubble = NodePath("../SpeechBubbleMerge")
-show_nodes = Array[NodePath]([NodePath("../Tabs")])
-listening_state = 16
-state_amount = 3
-metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+[sub_resource type="Resource" id="Resource_uwi5y"]
+script = ExtResource("35_qq5hs")
+text = "BEEP! you found my arms!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_3n041"]
-script = ExtResource("41_fb5wr")
-speech_bubble = NodePath("../SpeechBubbleExpedite")
-show_requirement = 1
-stat_name = "floatie_max_level"
-stat_level = 2
-metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+[sub_resource type="Resource" id="Resource_d1inm"]
+script = ExtResource("35_qq5hs")
+text = "i was looking - plip - everywhere for these!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_gudpb"]
+script = ExtResource("35_qq5hs")
+text = "let me repay you somehow - brrp"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_dkruk"]
+script = ExtResource("35_qq5hs")
+text = "you - krr - already seem very capable at finding chromium yourself..."
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_kk0wg"]
+script = ExtResource("36_a03yu")
+player = "oh cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_nb5kb"]
+script = ExtResource("35_qq5hs")
+text = "i know! i'll get my drones to report back to you!"
+options = Array[ExtResource("36_a03yu")]([SubResource("Resource_kk0wg")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_fdagb"]
+script = ExtResource("35_qq5hs")
+text = "don't - beep - optimise too much!"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [node name="Floatie" type="Control" unique_id=2015910272]
 layout_mode = 3
@@ -464,7 +324,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_yvefs")
-script = ExtResource("2_on1d7")
 
 [node name="BG" parent="." unique_id=735144602 instance=ExtResource("1_abgsq")]
 layout_mode = 0
@@ -778,35 +637,10 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_egpnu")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_r3rce")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ixqqo")
 
-[node name="Tabs" type="Control" parent="." unique_id=684120465]
-anchors_preset = 0
-offset_left = 27.0
-offset_top = 74.0
-offset_right = 27.0
-offset_bottom = 74.0
-
-[node name="Scavenging" type="TextureButton" parent="Tabs" unique_id=1612675099]
-material = SubResource("ShaderMaterial_on1d7")
-layout_mode = 0
-offset_left = -18.0
-offset_top = -1.0
-offset_right = -2.0
-offset_bottom = 15.0
-texture_normal = ExtResource("17_oadn2")
-
-[node name="Upgrading" type="TextureButton" parent="Tabs" unique_id=1171340255]
-material = SubResource("ShaderMaterial_e2sav")
-layout_mode = 0
-offset_left = 6.0
-offset_top = -2.0
-offset_right = 18.0
-offset_bottom = 16.0
-texture_normal = ExtResource("18_8cgtd")
-
 [node name="Scavenging" type="Control" parent="." unique_id=2035665394]
-visible = false
 anchors_preset = 0
-offset_right = 40.0
+offset_left = -22.0
+offset_right = 18.0
 offset_bottom = 40.0
 pivot_offset = Vector2(160, 90)
 script = ExtResource("19_8cgtd")
@@ -1091,7 +925,8 @@ alignment = 1
 [node name="RockBreaking" type="Control" parent="Scavenging" unique_id=438755505]
 visible = false
 anchors_preset = 0
-offset_right = 319.0
+offset_left = 22.0
+offset_right = 341.0
 offset_bottom = 181.0
 script = ExtResource("38_ixqqo")
 
@@ -1216,9 +1051,68 @@ layout_mode = 2
 text = "nothing"
 horizontal_alignment = 1
 
-[node name="Drones" type="HBoxContainer" parent="Scavenging/RockBreaking/VBoxContainer/Rewards/MarginContainer2/VBoxContainer" unique_id=1066754616]
+[node name="Drones" type="GridContainer" parent="Scavenging/RockBreaking/VBoxContainer/Rewards/MarginContainer2/VBoxContainer" unique_id=1566988140]
 layout_mode = 2
-alignment = 1
+columns = 5
+
+[node name="TutorialBG" type="ColorRect" parent="Scavenging/RockBreaking" unique_id=694994038]
+visible = false
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0, 0, 0, 0.615)
+
+[node name="Tutorial" type="MarginContainer" parent="Scavenging/RockBreaking" unique_id=945798509]
+visible = false
+layout_mode = 0
+offset_left = 99.0
+offset_top = 33.0
+offset_right = 224.0
+offset_bottom = 63.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Scavenging/RockBreaking/Tutorial" unique_id=1689506766]
+layout_mode = 2
+texture = ExtResource("35_plc7a")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="Scavenging/RockBreaking/Tutorial" unique_id=128671417]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Scavenging/RockBreaking/Tutorial/MarginContainer2" unique_id=1232411389]
+layout_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="Scavenging/RockBreaking/Tutorial/MarginContainer2/VBoxContainer2" unique_id=1901935739]
+visible = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+bbcode_enabled = true
+text = "[img color=1ebc73]res://floatie/upgrading/flip game/rock1.png[/img] are much tougher and have rarer drones beneath"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="Scavenging/RockBreaking/Tutorial/MarginContainer2/VBoxContainer2" unique_id=1031194413]
+visible = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+bbcode_enabled = true
+text = "you might not be able to break tougher rocks right away..."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="Scavenging/RockBreaking/Tutorial/MarginContainer2/VBoxContainer2" unique_id=214461978]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = " next "
 
 [node name="SpeechBubble" parent="." unique_id=88160895 instance=ExtResource("34_e2sav")]
 visible = false
@@ -1231,37 +1125,22 @@ text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_plc7a"), SubR
 flipped = true
 person = 8
 
-[node name="SpeechBubbleMerge" parent="." unique_id=366315583 instance=ExtResource("34_e2sav")]
-layout_mode = 0
-offset_left = 68.0
-offset_top = 29.0
-offset_right = 298.0
-offset_bottom = 93.0
-text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_d1inm"), SubResource("Resource_fdagb"), SubResource("Resource_4frpu"), SubResource("Resource_bfb2n"), SubResource("Resource_6pot2"), SubResource("Resource_ybgdf"), SubResource("Resource_37x1s")])
-flipped = true
-person = 8
-
-[node name="SpeechBubbleExpedite" parent="." unique_id=2081709231 instance=ExtResource("34_e2sav")]
-layout_mode = 0
-offset_left = 66.0
-offset_top = 29.0
-offset_right = 296.0
-offset_bottom = 93.0
-text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_8122c"), SubResource("Resource_30w2l"), SubResource("Resource_0rbbw"), SubResource("Resource_1me46"), SubResource("Resource_xg0uw")])
-flipped = true
-person = 8
-
 [node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("40_6uvwj")]
 position = Vector2(166, 64)
-details = Array[ExtResource("41_fb5wr")]([SubResource("Resource_b28bf"), SubResource("Resource_wb0rp"), SubResource("Resource_3n041")])
+details = Array[ExtResource("41_fb5wr")]([SubResource("Resource_b28bf")])
 state = 16
 
-[node name="MergingTutorial" type="Control" parent="." unique_id=555504150]
+[node name="Arms" type="Control" parent="." unique_id=157107135]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+script = ExtResource("41_6uvwj")
 
-[node name="Label" type="Label" parent="MergingTutorial" unique_id=1672659182]
+[node name="SpeechBubbleArms" parent="Arms" unique_id=366315583 instance=ExtResource("34_e2sav")]
+visible = false
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 16.0
+offset_left = 57.0
+offset_top = 15.0
+offset_right = 287.0
+offset_bottom = 79.0
+text_lines = Array[ExtResource("35_qq5hs")]([SubResource("Resource_uwi5y"), SubResource("Resource_d1inm"), SubResource("Resource_gudpb"), SubResource("Resource_dkruk"), SubResource("Resource_nb5kb"), SubResource("Resource_fdagb")])
+flipped = true
+person = 8

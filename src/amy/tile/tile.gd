@@ -36,6 +36,8 @@ func _ready() -> void:
 	mouse_exited.connect(off_hover)
 
 func hover() -> void:
+	if drone_effect.effect == DroneEnums.DroneEffect.NOTHING:
+		return
 	GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
 	material.set_shader_parameter("width", 1)

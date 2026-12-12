@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://bdj15c8h7mr4h" path="res://common/ui/mouse/mouse_ui.gd" id="2_ajvlf"]
 [ext_resource type="Script" uid="uid://mshm1qxt4o8i" path="res://common/ui/mouse/powerups.gd" id="3_y6u0o"]
 [ext_resource type="Texture2D" uid="uid://fckfgrw3uvgv" path="res://shikoba/assets/powerups/speed_boost.png" id="5_uycdd"]
-[ext_resource type="Shader" uid="uid://7k8808qqc0nc" path="res://common/shaders/remove_antialising.gdshader" id="6_mispt"]
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="7_5l01m"]
 [ext_resource type="Script" uid="uid://6l83lmpxses8" path="res://common/ui/mouse/hit_bar.gd" id="8_78yqy"]
 [ext_resource type="Texture2D" uid="uid://cnr8l1dhbkfde" path="res://mission/mouse/bar_red.png" id="9_oeete"]
@@ -41,17 +40,9 @@ metadata/_custom_type_script = "uid://bdj15c8h7mr4h"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wfc3a"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_trehv"]
-shader = ExtResource("6_mispt")
-shader_parameter/colour = Color(0.18039216, 0.13333334, 0.18431373, 1)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ep2rf"]
 shader = ExtResource("11_dyj3m")
 shader_parameter/progress = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wd0f0"]
-shader = ExtResource("6_mispt")
-shader_parameter/colour = Color(0.180392, 0.133333, 0.184314, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uycdd"]
 shader = ExtResource("11_dyj3m")
@@ -99,16 +90,13 @@ texture = ExtResource("5_uycdd")
 stretch_mode = 3
 
 [node name="Amount" type="Label" parent="Powerups/HBoxContainer/SpeedBoost" unique_id=39693722]
-material = SubResource("ShaderMaterial_trehv")
 layout_mode = 0
 offset_left = 4.0
 offset_top = 6.0
 offset_right = 14.0
 offset_bottom = 11.0
-theme_override_colors/font_outline_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
-theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("7_5l01m")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "+20%"
 
 [node name="HitBar" type="ReferenceRect" parent="." unique_id=1908224504]
@@ -163,12 +151,11 @@ texture = ExtResource("12_1f8d2")
 stretch_mode = 3
 
 [node name="ComboAmount" type="Label" parent="Combo/HBoxContainer" unique_id=1603023778]
-material = SubResource("ShaderMaterial_wd0f0")
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.180392, 0.133333, 0.184314, 1)
-theme_override_constants/outline_size = 1
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("7_5l01m")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "MAX"
 metadata/_edit_use_anchors_ = true
 

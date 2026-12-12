@@ -90,7 +90,7 @@ const DEFAULT_STATS: Dictionary[HotspotType, Dictionary] = {
 		StatType.HOMING: 0.05,
 		StatType.PIERCE: 1,
 		StatType.SPREAD: 0.8,
-		StatType.DAMAGE: 2.,
+		StatType.DAMAGE: 4.,
 		StatType.FIRE_RATE: 0.7
 	},
 	HotspotType.CHAOS: {

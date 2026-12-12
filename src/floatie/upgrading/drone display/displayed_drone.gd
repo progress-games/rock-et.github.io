@@ -7,6 +7,7 @@ class_name DisplayedDrone
 
 var quantity: int
 var drone_stats: DroneStats
+var outline_colour: Color
 
 func _ready() -> void:
 	setup_details()
@@ -17,13 +18,13 @@ func _ready() -> void:
 		func ():
 			GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
 			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
-			drone.material.set_shader_parameter("width", 1)
+			drone.material.set_shader_parameter("color", Color.WHITE)
 	)
 	
 	drone.mouse_exited.connect(
 		func ():
 			GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
-			drone.material.set_shader_parameter("width", 0)
+			drone.material.set_shader_parameter("color", outline_colour)
 	)
 
 func setup_details() -> void:
@@ -32,3 +33,8 @@ func setup_details() -> void:
 	level.text = str(drone_stats.level)
 	quantity_label.text = "x" + str(quantity)
 	drone.tooltip_text = drone_stats.get_tooltip()
+	
+	outline_colour = DroneManager.RARITY_COLOURS[\
+		DroneManager.get_drone_rarity(drone_stats.drone_type)]
+	
+	drone.material.set_shader_parameter("color", outline_colour)

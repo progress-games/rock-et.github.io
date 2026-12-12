@@ -1,6 +1,25 @@
 extends Object
 class_name Player
 
+const ALL_CHARS := [
+	Enums.State.SCIENTIST,
+	Enums.State.BLEEG,
+	Enums.State.EXCHANGE,
+	Enums.State.MERCHANT,
+	Enums.State.SHIKOBA,
+	Enums.State.CLICKY,
+	Enums.State.EGG,
+	Enums.State.ALFHEIM,
+	Enums.State.BUNKER,
+	Enums.State.FLOATIE,
+	Enums.State.AMY,
+	Enums.State.SPIRE,
+	Enums.State.BAR,
+	Enums.State.PIZZA_SHOP,
+	Enums.State.UFO,
+	Enums.State.LILY
+]
+
 var equipped_items: Dictionary[String, Item]
 var owned_items: Dictionary[String, Item]
 var all_items: Dictionary[String, Item]
@@ -62,48 +81,48 @@ func set_base_items() -> void:
 				"upgrade": func (x): return x + 2
 				}
 			},
-		"cost": 44,
+		"cost": 32,
 		"cost_scaling": 1.7
 		}),
 		
 		"boxing_gloves": Item.new({
 			"name": "boxing_gloves",
-			"description": "do [damage_multiplier] damage for the first [hits] hits",
-			"cost": 42,
-			"cost_scaling": 1.4,
+			"description": "do [damage_multiplier] damage for the first [hits] asteroids hit",
+			"cost": 26,
+			"cost_scaling": 1.9,
 			"values": {
 				"damage_multiplier": {
 					"type": "multiplier",
 					"improves": true,
-					"value": 10.0,
-					"upgrade": func (x): return x * 1.2
+					"value": 5.0,
+					"upgrade": func (x): return x + 0.5
 				},
 				"hits": {
 					"type": "value",
 					"improves": true,
-					"value": 8,
-					"upgrade": func (x): return x + 2
+					"value": 20,
+					"upgrade": func (x): return x + 5
 				}
 			}
 		}),
 		
 		"combo": Item.new({
 			"name": "combo",
-			"description": "break asteroids for [damage_multiplier] damage, stacks [max_combo] times",
-			"cost": 64,
-			"cost_scaling": 1.9,
+			"description": "break asteroids for +[damage_multiplier] damage, stacks [max_combo] times",
+			"cost": 29,
+			"cost_scaling": 1.7,
 			"values": {
 				"damage_multiplier": {
-					"type": "multiplier",
+					"type": "value",
 					"improves": true,
-					"value": 1.1,
-					"upgrade": func (x): return (x + 0.05) * 1.1
+					"value": 1,
+					"upgrade": func (x): return x + 1
 				},
 				"max_combo": {
 					"type": "none",
 					"improves": true,
-					"value": 3,
-					"upgrade": func (x): return x + 1
+					"value": 10,
+					"upgrade": func (x): return x + 3
 				}
 			}
 		}),
@@ -111,7 +130,7 @@ func set_base_items() -> void:
 		"stopwatch": Item.new({
 			"name": "stopwatch",
 			"description": "asteroids drop [mineral_multiplier] minerals in the last 5 seconds",
-			"cost": 61,
+			"cost": 48,
 			"cost_scaling": 1.7,
 			"values": {
 				"mineral_multiplier": {
@@ -156,14 +175,14 @@ func set_base_items() -> void:
 		"fortified": Item.new({
 			"name": "fortified",
 			"description": "asteroids are 1.5x stronger but drop [mineral_multiplier] more minerals",
-			"cost": 44,
+			"cost": 37,
 			"cost_scaling": 1.25,
 			"values": {
 				"mineral_multiplier": {
 					"type": "multiplier",
 					"improves": true,
-					"value": 1.5,
-					"upgrade": func (x): return x + 0.15
+					"value": 2.,
+					"upgrade": func (x): return x + 0.2
 				}
 			}
 		}),
@@ -171,7 +190,7 @@ func set_base_items() -> void:
 		"refined_tech": Item.new({
 			"name": "refined_tech",
 			"description": "multihit does [multihit_multiplier] more damage and hitbar replenishes [hitbar_multiplier] faster",
-			"cost": 32,
+			"cost": 30,
 			"cost_scaling": 1.25,
 			"values": {
 				"multihit_multiplier": {
@@ -192,7 +211,7 @@ func set_base_items() -> void:
 		"target_practice": Item.new({
 			"name": "target_practice",
 			"description": "rocks move more erratically but give [mineral_multiplier] minerals",
-			"cost": 54,
+			"cost": 48,
 			"cost_scaling": 1.35,
 			"values": {
 				"mineral_multiplier": {
@@ -207,7 +226,7 @@ func set_base_items() -> void:
 		"binoculars": Item.new({
 			"name": "binoculars",
 			"description": "[asteroid_spawn] more asteroids",
-			"cost": 49,
+			"cost": 39,
 			"cost_scaling": 1.6,
 			"values": {
 				"asteroid_spawn": {
@@ -240,7 +259,7 @@ func set_base_potions() -> void:
 		"gold_rush": Potion.new({
 			"name": "gold_rush",
 			"description": "all minerals are replaced with gold for [value]s",
-			"value": 15,
+			"value": 6,
 			"cost": 179
 		}),
 		#"mega_rock": Potion.new({
@@ -278,6 +297,9 @@ func _add_mineral(mineral: Enums.Mineral, amount: float) -> void:
 		discover_mineral(mineral)
 		mineral_discovered.emit(mineral)
 	minerals[mineral] = max(0, minerals[mineral] + amount)
+	
+	AchievementManager.update(AchievementManager.A.MINERAL_AMOUNT, minerals[mineral])
+	AchievementManager.update(AchievementManager.A.DISCOVERED_ALL_MINERALS, discovered[Enums.EnumType.MINERAL].size())
 
 func get_mineral(mineral: Enums.Mineral) -> int:
 	return int(minerals[mineral])
@@ -287,6 +309,11 @@ func has_discovered_state(state: Enums.State) -> bool:
 
 func discover_state(state: Enums.State) -> void:
 	discovered[Enums.EnumType.STATE][state] = true
+	
+	AchievementManager.update(AchievementManager.A.CHARACTERS, 
+		discovered[Enums.EnumType.STATE].keys().filter(
+			func (x): 
+				return x in ALL_CHARS && discovered[Enums.EnumType.STATE][x]).size())
 
 func has_discovered_mineral(mineral: Enums.Mineral) -> bool:
 	return discovered[Enums.EnumType.MINERAL].get(mineral, false)

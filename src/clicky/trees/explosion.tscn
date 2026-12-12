@@ -19,7 +19,9 @@ sub_tree_name = 2
 
 [node name="Explosion1" parent="." unique_id=1423497589 instance=ExtResource("2_hsfap")]
 layout_mode = 0
+offset_top = 2.0
 offset_right = 38.0
+offset_bottom = 21.0
 stat = 5
 click_type = 2
 value = 0.4999999999999985
@@ -39,15 +41,15 @@ value = 0.1999999999999994
 decimal_places = 1
 base_price_mult = 0.5999999999999982
 levels = 3
-price_scaling = 2.1999999999999935
+price_scaling = 1.299999999999996
 dependencies = [NodePath("../Explosion26")]
 
 [node name="Explosion3" parent="." unique_id=1579005287 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 129.0
-offset_top = 93.0
-offset_right = 167.0
-offset_bottom = 112.0
+offset_left = 126.0
+offset_top = 94.0
+offset_right = 164.0
+offset_bottom = 113.0
 click_type = 3
 value = 2.999999999999991
 levels = 3
@@ -62,9 +64,7 @@ offset_right = 380.0
 offset_bottom = -94.0
 click_type = 2
 value = 3.999999999999988
-base_price_mult = 7.999999999999976
-levels = 3
-price_scaling = 1.7999999999999945
+base_price_mult = 2.999999999999994
 dependencies = [NodePath("../Explosion21")]
 
 [node name="Explosion5" parent="." unique_id=1838634342 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
@@ -83,9 +83,10 @@ dependencies = [NodePath("../Explosion13")]
 
 [node name="Explosion7" parent="." unique_id=1974917961 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_top = -39.0
-offset_right = 38.0
-offset_bottom = -20.0
+offset_left = 3.0
+offset_top = -37.0
+offset_right = 41.0
+offset_bottom = -18.0
 click_type = 3
 value = 2.999999999999991
 base_price_mult = 0.5999999999999982
@@ -96,9 +97,9 @@ dependencies = [NodePath("../Explosion1")]
 [node name="Explosion8" parent="." unique_id=1929527050 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
 offset_left = 70.0
-offset_top = 46.0
+offset_top = 43.0
 offset_right = 108.0
-offset_bottom = 65.0
+offset_bottom = 62.0
 click_type = 2
 value = 9.99999999999997
 base_price_mult = 2.999999999999994
@@ -120,9 +121,9 @@ dependencies = [NodePath("../Explosion27")]
 
 [node name="Explosion11" parent="." unique_id=1913155050 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 342.0
+offset_left = 343.0
 offset_top = 45.0
-offset_right = 380.0
+offset_right = 381.0
 offset_bottom = 64.0
 stat = 2
 click_type = 2
@@ -155,9 +156,9 @@ dependencies = [NodePath("../Explosion11")]
 [node name="Explosion15" parent="." unique_id=1588972675 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
 offset_left = 125.0
-offset_top = -72.0
+offset_top = -70.0
 offset_right = 163.0
-offset_bottom = -53.0
+offset_bottom = -51.0
 click_type = 3
 value = 2.999999999999991
 levels = 3
@@ -166,10 +167,10 @@ dependencies = [NodePath("../Explosion22")]
 
 [node name="Explosion16" parent="." unique_id=41355525 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 342.0
-offset_top = -12.0
-offset_right = 380.0
-offset_bottom = 7.0
+offset_left = 338.0
+offset_top = -2.0
+offset_right = 376.0
+offset_bottom = 17.0
 stat = 5
 click_type = 2
 value = 0.4999999999999985
@@ -189,14 +190,14 @@ click_type = 3
 value = 0.999999999999997
 base_price_mult = 0.5999999999999982
 levels = 5
-price_scaling = 1.4999999999999956
+price_scaling = 1.0999999999999968
 dependencies = [NodePath("../Explosion2"), NodePath("../Explosion2")]
 
 [node name="Explosion22" parent="." unique_id=1574973111 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 125.0
+offset_left = 122.0
 offset_top = -39.0
-offset_right = 163.0
+offset_right = 160.0
 offset_bottom = -20.0
 stat = 5
 click_type = 2
@@ -208,9 +209,9 @@ dependencies = [NodePath("../Explosion30")]
 
 [node name="Explosion24" parent="." unique_id=107588826 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 71.0
+offset_left = 68.0
 offset_top = 92.0
-offset_right = 109.0
+offset_right = 106.0
 offset_bottom = 111.0
 stat = 5
 click_type = 2
@@ -223,9 +224,9 @@ dependencies = [NodePath("../Explosion8")]
 
 [node name="Explosion25" parent="." unique_id=1973985075 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 126.0
+offset_left = 122.0
 offset_top = 45.0
-offset_right = 164.0
+offset_right = 160.0
 offset_bottom = 64.0
 stat = 5
 click_type = 2
@@ -252,9 +253,9 @@ dependencies = [NodePath("../Explosion5"), NodePath("../Explosion28")]
 
 [node name="Explosion27" parent="." unique_id=686644915 node_paths=PackedStringArray("dependencies") instance=ExtResource("2_hsfap")]
 layout_mode = 0
-offset_left = 236.0
+offset_left = 237.0
 offset_top = 95.0
-offset_right = 274.0
+offset_right = 275.0
 offset_bottom = 114.0
 click_type = 3
 value = 2.999999999999991

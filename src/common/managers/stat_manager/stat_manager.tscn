@@ -106,7 +106,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_pdfus"]
 script = ExtResource("2_77c0s")
-cost = 95.99999999999972
+cost = 899.9999999999973
 mineral = 3
 display_format = 3
 value = 1.0
@@ -116,7 +116,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_hl5vi"]
 script = ExtResource("2_77c0s")
-cost = 199.9999999999994
+cost = 499.9999999999985
 mineral = 3
 display_format = 4
 decimal_places = 0
@@ -126,7 +126,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_5kjwq"]
 script = ExtResource("2_77c0s")
-cost = 194.9999999999994
+cost = 399.9999999999988
 mineral = 3
 display_format = 5
 value = 1.4
@@ -219,6 +219,11 @@ display_format = 4
 decimal_places = 0
 value = 0.999999999999997
 tooltip = "the next VALUE rocks give 2x minerals"
+metadata/_custom_type_script = "uid://begkniqok6iy0"
+
+[sub_resource type="Resource" id="Resource_xdd3e"]
+script = ExtResource("2_77c0s")
+value = 0.04999999999999985
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_n81hh"]
@@ -347,7 +352,7 @@ cost = 5.999999999999982
 mineral = 6
 display_format = 9
 decimal_places = 0
-value = 14.999999999999956
+value = 19.99999999999994
 tooltip = "spawns a VALUE explosion"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -413,7 +418,7 @@ cost = 139.99999999999957
 mineral = 3
 display_format = 3
 value = 1.0
-tooltip = "blue portion width"
+tooltip = "green portion width"
 display_name = "portion"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
@@ -603,7 +608,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_tqnph"]
 script = ExtResource("2_77c0s")
-cost = 26.99999999999992
+cost = 20.999999999999936
 mineral = 6
 display_format = 4
 decimal_places = 0
@@ -704,8 +709,8 @@ script = ExtResource("2_77c0s")
 cost = 139.99999999999957
 mineral = 6
 display_format = 4
-value = 1.999999999999994
-max_level = 4
+value = 2.999999999999991
+max_level = 3
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_go78o"]
@@ -825,17 +830,17 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_11k7q"]
 script = ExtResource("2_77c0s")
-cost = 25.99999999999992
+cost = 51.99999999999984
 mineral = 6
 display_format = 4
 decimal_places = 0
 value = 2.999999999999991
-tooltip = "hit size quadrupled for next VALUE clicks"
+tooltip = "hit size tripled for next VALUE clicks"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_lskt3"]
 script = ExtResource("2_77c0s")
-cost = 54.99999999999984
+cost = 28.999999999999915
 mineral = 6
 display_format = 4
 decimal_places = 0
@@ -845,7 +850,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_263ls"]
 script = ExtResource("2_77c0s")
-cost = 49.99999999999985
+cost = 24.999999999999925
 mineral = 5
 display_format = 4
 decimal_places = 0
@@ -865,8 +870,9 @@ script = ExtResource("2_77c0s")
 cost = 67.9999999999998
 mineral = 6
 display_format = 4
+decimal_places = 0
 value = 2.999999999999991
-tooltip = "(good and bad) drink effects are doubled for the next VALUEs"
+tooltip = "positive drink effects are doubled for the next VALUEs"
 metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_kkwy3"]
@@ -876,7 +882,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [sub_resource type="Resource" id="Resource_lhai3"]
 script = ExtResource("2_77c0s")
-cost = 9.99999999999997
+cost = 7.999999999999976
 mineral = 6
 display_format = 4
 decimal_places = 0
@@ -928,7 +934,7 @@ metadata/_custom_type_script = "uid://begkniqok6iy0"
 
 [node name="StatManager" type="Node" unique_id=1653650435]
 script = ExtResource("1_i6bd4")
-powerup_order = Array[int]([5, 0, 2, 1, 3, 4, 6, 7])
+powerup_order = Array[int]([5, 2, 0, 1, 3, 4, 6, 7])
 planet_stats = Dictionary[String, ExtResource("3_smrt2")]({
 "click speed": SubResource("Resource_nwhgm"),
 "hit size": SubResource("Resource_si31p"),
@@ -957,6 +963,7 @@ export_stats = Dictionary[String, ExtResource("2_77c0s")]({
 "daily spins": SubResource("Resource_7ibmp"),
 "double click powerup": SubResource("Resource_08jvy"),
 "double minerals powerup": SubResource("Resource_p7rgp"),
+"double shot chance": SubResource("Resource_xdd3e"),
 "dp ammo capacity": SubResource("Resource_n81hh"),
 "dp bauxite chance": SubResource("Resource_866wa"),
 "dp bullet bounces": SubResource("Resource_lenqo"),

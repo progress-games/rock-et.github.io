@@ -57,6 +57,7 @@ func _ready() -> void:
 				show_text(current_idx)
 	)
 	
+	
 	for d in dialogue.get_children():
 		full_dialogue.append(d.text)
 		d.text = ""
@@ -125,8 +126,10 @@ func show_text(idx: int) -> void:
 	
 	text_tween = create_tween()
 	text_tween.tween_property(l, "text", full_dialogue[idx], full_dialogue[idx].length() * CHAR_SECS)
-	text_tween.finished.connect(next.show)
+	text_tween.finished.connect(func (): next.show(); AudioManager.stop_text())
 	text_tween.set_speed_scale(1.)
+	
+	AudioManager.start_text()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("hit") && text_tween:

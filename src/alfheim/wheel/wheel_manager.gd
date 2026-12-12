@@ -22,7 +22,7 @@ var daily_rerolls := 0
 func _ready() -> void:
 	#GameManager.add_mineral.emit(Enums.Mineral.DIAMOND, 10000)
 	
-	wheel.finished_spinning.connect(generate_new_wheel)
+	#wheel.finished_spinning.connect(generate_new_wheel)
 	
 	choosing_upgrade.upgrade_chosen.connect(upgrade_chosen)
 	
@@ -126,12 +126,13 @@ func upgrade_chosen(upgrade: WheelUpgrade) -> void:
 		all_portions[upgrade.new_portion_2.outcome][upgrade.new_portion_2.rarity].append(upgrade.new_portion_2)
 	
 	update_wheel()
-	generate_new_wheel()
 	StatManager.upgrade_stat("wheel_level_chosen")
 
 func spin_wheel() -> void:
 	if !wheel.pay_for_spin():
 		return
+	
+	generate_new_wheel()
 	
 	var t = create_tween()
 	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)

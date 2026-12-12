@@ -31,6 +31,8 @@ states:
 	discovered, revealed, dialogue progress
 """
 
+@export var demo_mode: bool = true
+
 @export var day: int
 
 @export var tutorial_progress: Array[Enums.Tutorial]
@@ -60,7 +62,8 @@ states:
 
 @export var nodes: Dictionary
 
-@export var active_drink_modifiers: Array[int]
+@export var active_drinks: Array[ActiveDrink]
+@export var owned_bar_items: Dictionary[String, int]
 
 # Array[DroneEnums.DroneType]
 @export var drone_types: Array
@@ -86,7 +89,13 @@ states:
 # list of all node instance IDs
 @export var spire_nodes: Array[int]
 
+@export var active_pizzas: Array[Pizza]
 
+@export var adjacency_bonuses: Dictionary[DroneEnums.DroneType, AdjacencyBonus]
+
+@export var days_taken: Array[int]
+
+@export var spins: int
 #var states: Array
 #var stats: Dictionary
 #

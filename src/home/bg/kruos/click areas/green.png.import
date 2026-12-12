@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cubos8ojvgclf"
+path="res://.godot/imported/green.png-d99649ce224378bc88d02767a5382758.res"
+
+[deps]
+
+source_file="res://home/bg/kruos/click areas/green.png"
+dest_files=["res://.godot/imported/green.png-d99649ce224378bc88d02767a5382758.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

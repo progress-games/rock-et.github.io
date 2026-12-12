@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c54fspfrcqeip"
+path="res://.godot/imported/rock click.mp3-d01b59ee2893fb56c66a78d083e93cea.mp3str"
+
+[deps]
+
+source_file="res://resources/sfx/rock click.mp3"
+dest_files=["res://.godot/imported/rock click.mp3-d01b59ee2893fb56c66a78d083e93cea.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

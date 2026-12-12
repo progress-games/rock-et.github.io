@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cbdw2io3fb4sd"
+path="res://.godot/imported/water.png-3c19bef41d906a28ff74b97b2e9ceeaf.res"
+
+[deps]
+
+source_file="res://home/bg/kruos/click areas/water.png"
+dest_files=["res://.godot/imported/water.png-3c19bef41d906a28ff74b97b2e9ceeaf.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

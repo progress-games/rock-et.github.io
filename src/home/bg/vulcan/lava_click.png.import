@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://b3u4gyc6dl152"
+path="res://.godot/imported/lava_click.png-855ce20ecc7f8a7650047e12066c09c8.res"
+
+[deps]
+
+source_file="res://home/bg/vulcan/lava_click.png"
+dest_files=["res://.godot/imported/lava_click.png-855ce20ecc7f8a7650047e12066c09c8.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

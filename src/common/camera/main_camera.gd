@@ -16,45 +16,64 @@ var collect_mineral := preload("res://common/ui/collect_mineral/collect_mineral.
 const SPEED := 1.5
 @onready var game_complete: GameComplete = $GameComplete
 @onready var endless_bg: Sprite2D = $EndlessBg
-@onready var discord: TextureButton = $Discord
-@onready var steam: TextureButton = $Steam
 
 @onready var planet_name: RichTextLabel = $PlanetName
 
 var collected: Array[int]
 var shake_tween: Tween
+var erupted := false
 
 func _ready() -> void:
 	GameManager.state_changed.connect(update_facing)
 	GameManager.collect_mineral.connect(_collect_mineral)
 	GameManager.day_changed.connect(func (_d): day_count.text = str(GameManager.day))
+	GameManager.clicked.connect(clicked)
 	opening.tree_exited.connect(
 		func ():
 			GameManager.planet_changed.connect(func (_p): 
 				if !SaveManager.loading_save and GameManager.demo_mode:
 					$Calendar.visible = false
-					$Feedback.visible = false
-					discord.visible = $Feedback.visible
-					steam.visible = discord.visible
 					game_complete.show())
 	)
 	update_facing(GameManager.state)
 	
-	GameManager.planet_changed.connect(show_planet_name)
+	GameManager.planet_changed.connect(
+		func (p):
+			if is_instance_valid(opening): return
+			show_planet_name(p)
+	)
+	
+	opening.finished.connect(
+		func ():
+			show_planet_name(GameManager.planet)
+	)
 	
 	GameManager.erupted.connect(rumble.bind(7., 10.))
-	discord.pressed.connect(OS.shell_open.bind("https://discord.com/invite/qA3YzTj3zy"))
-	steam.pressed.connect(OS.shell_open.bind("https://store.steampowered.com/app/4214860/rocket/#game_area_purchase"))
+
+func clicked(_s: float) -> void:
+	pass
 
 func show_planet_name(p: Enums.Planet) -> void:
-	if is_instance_valid(opening): return
-	
-	planet_name.text = "[wave]" + Enums.Planet.find_key(p)
-	planet_name.modulate = Color.WHITE
-	planet_name.add_theme_color_override("font_outline_color", PLANET_COLOURS[p])
+	planet_name.text = "[wave freq=6 amp=40]" + Enums.Planet.find_key(p)
+	planet_name.material.set_shader_parameter("colour", PLANET_COLOURS[p])
+	set_planet_name(1.)
 	
 	var t = create_tween()
-	t.tween_property(planet_name, "modulate", Color.TRANSPARENT, 10.)
+	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	t.tween_interval(3.)
+	t.tween_method(set_planet_name, 1., 0., 1.)
+	t.finished.connect(func (): 
+		planet_name.text = ""
+		unlock_planet())
+
+func unlock_planet() -> void:
+	match GameManager.planet:
+		Enums.Planet.DYRT: AchievementManager.unlock(AchievementManager.A.START)
+		Enums.Planet.KRUOS: AchievementManager.unlock(AchievementManager.A.KRUOS)
+		Enums.Planet.VULCAN: AchievementManager.unlock(AchievementManager.A.VULCAN)
+
+func set_planet_name(a: float) -> void:
+	planet_name.material.set_shader_parameter("opaque", a)
 
 func update_facing(new_facing: Enums.State) -> void:
 	if game_complete.visible: return
@@ -73,9 +92,6 @@ func update_facing(new_facing: Enums.State) -> void:
 		t2.timeout.connect(func (): 
 			GameManager.state_changed.connect(func (s):
 				$Calendar.visible = s == Enums.State.HOME
-				$Feedback.visible = s == Enums.State.HOME
-				discord.visible = $Feedback.visible
-				steam.visible = discord.visible
 			)
 			t2.queue_free()
 		)
@@ -96,6 +112,9 @@ func shake(strength: float = 1.) -> void:
 	shake_tween.tween_property(self, "position", position, 0.2)
 
 func rumble(dur: float = 1., strength: float = 1.) -> void:
+	if erupted: strength /= 3
+	erupted = true
+	
 	position = Vector2(160, 90)
 	
 	var t = create_tween()

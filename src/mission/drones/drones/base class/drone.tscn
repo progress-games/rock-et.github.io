@@ -28,6 +28,7 @@ texture = ExtResource("2_qydlk")
 position = Vector2(6, 4)
 
 [node name="Ammo" type="ColorRect" parent="." unique_id=1405030789]
+visible = false
 offset_left = -5.0
 offset_top = 5.0
 offset_right = -2.0
@@ -54,6 +55,7 @@ mouse_filter = 2
 color = Color(0.9764706, 0.7607843, 0.16862746, 1)
 
 [node name="Reload" type="ColorRect" parent="." unique_id=1426789267]
+visible = false
 offset_left = -1.0
 offset_top = 5.0
 offset_right = 2.0

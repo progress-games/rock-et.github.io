@@ -78,6 +78,10 @@ var group_items: bool = false
 
 var first_shop := true
 
+# has bought their first [X]
+var first_item := false
+var first_potion := false
+
 func _ready() -> void:
 	#GameManager.add_mineral.emit(Enums.Mineral.GOLD, 1000)
 	for n in GameManager.player.all_items.keys():
@@ -89,6 +93,8 @@ func _ready() -> void:
 	SaveManager.loaded_save.connect(
 		func ():
 			first_shop = !GameManager.player.has_discovered_state(Enums.State.MERCHANT)
+			first_item = GameManager.player.owned_items.size() > 0
+			first_potion = GameManager.player.owned_potions.size() > 0
 			roll()
 	)
 	
@@ -97,6 +103,7 @@ func _ready() -> void:
 	roll_button.pressed.connect(func ():
 		roll()
 		roll_button.disabled = true
+		AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.ROLL)
 		roll_button.modulate = Color(0, 0, 0, 0.3))
 	GameManager.day_changed.connect(func (_x):
 		roll_button.modulate = Color(1, 1, 1)
@@ -148,7 +155,7 @@ func level_upgraded() -> void:
 	match s.level:
 		2:
 			capacity.show()
-		3:
+		4:
 			potion_holder.visible = true
 			potion_capacity.show()
 		5:
@@ -159,6 +166,10 @@ func level_upgraded() -> void:
 func buy_stat(t: String, b: TextureButton) -> void:
 	var stat = StatManager.get_stat(t)
 	if !StatManager.can_upgrade_stat(t):
+		if stat.level == stat.max_level:
+			b.disabled = true
+			delete_all_signal_connections(b, "mouse_entered")
+			b.mouse_entered.connect(func (): on_hover(b); show_description("max level!", 0))
 		return
 	
 	drop_stuff()
@@ -242,7 +253,8 @@ func roll() -> void:
 			var mult = 1.
 			if GameManager.player.owned_items.has("mad_scientist"):
 				mult *= GameManager.player.owned_items.mad_scientist.values.potion_multiplier.value
-			show_description(potion_type.get_description(mult), potion_type.cost))
+			var s = 0.5 if !first_potion else 1.
+			show_description(potion_type.get_description(mult), potion_type.cost * s))
 		potion.mouse_exited.connect(func (): off_hover(potion); hide_description())
 	
 	first_shop = false
@@ -250,11 +262,13 @@ func roll() -> void:
 func buy_potion(button_idx: int) -> void:
 	var button = potions[button_idx]
 	var potion = button.get_meta("potion") as Potion
-	if !GameManager.can_afford(potion.cost, Enums.Mineral.GOLD):
+	var s = 0.5 if !first_potion else 1.
+	if !GameManager.can_afford(potion.cost * s, Enums.Mineral.GOLD):
 		return
 	
+	first_potion = true
 	
-	GameManager.add_mineral.emit(Enums.Mineral.GOLD, -potion.cost)
+	GameManager.add_mineral.emit(Enums.Mineral.GOLD, -potion.cost * s)
 	
 	GameManager.player.buy_potion(potion.potion_name)
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUY)
@@ -265,11 +279,13 @@ func buy_item(button_idx: int) -> void:
 	var item = button.get_meta("item") as Item
 	var amount = button.get_meta('amount')
 	var cost = item.get_cost(amount)
+	var s = 0.5 if !first_item else 1.
 	
-	if !GameManager.can_afford(cost, Enums.Mineral.GOLD):
+	if !GameManager.can_afford(cost * s, Enums.Mineral.GOLD):
 		return
 	
-	GameManager.add_mineral.emit(Enums.Mineral.GOLD, -cost)
+	GameManager.add_mineral.emit(Enums.Mineral.GOLD, -cost * s)
+	first_item = true
 	
 	var new_particles = ParticleManager.get_particles(ParticleManager.ParticleType.SPENT_COINS)
 	new_particles.emitting = true
@@ -290,7 +306,8 @@ func buy_item(button_idx: int) -> void:
 func show_item_description(item_name: String, amount: int = 1) -> void:
 	var item = GameManager.player.all_items[item_name]
 	var owned = GameManager.player.owned_items.has(item_name)
-	show_description(item.get_description(owned, amount), item.get_cost(amount))
+	var s = 0.5 if !first_item else 1.
+	show_description(item.get_description(owned, amount), item.get_cost(amount) * s)
 
 # checks if we alr own the item and if so sets the meta to be the owned version
 func set_item_meta(button: TextureButton, item_name: String) -> void:

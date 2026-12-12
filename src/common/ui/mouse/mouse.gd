@@ -8,7 +8,8 @@ var sprites := {
 	"hover_drag": preload("res://common/ui/mouse/hover_drag.png"),
 	"shovel": preload("res://common/ui/mouse/shovel.png"),
 	"pickaxe": preload("res://common/ui/mouse/pickaxe.png"),
-	"hammer": preload("res://common/ui/mouse/hammer.png")
+	"hammer": preload("res://common/ui/mouse/hammer.png"),
+	"axe": preload("res://common/ui/mouse/axe.png")
 }
 
 @onready var hit_box: HitBox = $HitBox
@@ -66,3 +67,5 @@ func set_state(new_state: Enums.MouseState) -> void:
 			sprite.texture = sprites.pickaxe
 		Enums.MouseState.HAMMER:
 			sprite.texture = sprites.hammer
+		Enums.MouseState.AXE:
+			sprite.texture = sprites.axe

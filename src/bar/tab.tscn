@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cm47cuen3tnv7"]
+
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_epvlb"]
+[ext_resource type="Script" uid="uid://gf65hwk7yyx8" path="res://bar/tab.gd" id="2_4vo4b"]
+[ext_resource type="Texture2D" uid="uid://dclwd3ldojpwk" path="res://bar/bar/positive_panel.png" id="3_mpgqi"]
+[ext_resource type="Texture2D" uid="uid://b3xn3gc6w0iea" path="res://bar/bar/negative_panel.png" id="4_n3v8i"]
+[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://bar/bar/chalkboard.png" id="5_n3v8i"]
+[ext_resource type="Texture2D" uid="uid://sq2r7g6h4py1" path="res://bar/bar/drinks/martini.png" id="6_xoasd"]
+[ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="7_xq0lo"]
+
+[node name="Tab" type="VBoxContainer" unique_id=2128660792]
+offset_right = 269.0
+offset_bottom = 161.0
+pivot_offset = Vector2(200, 80)
+theme = ExtResource("1_epvlb")
+script = ExtResource("2_4vo4b")
+
+[node name="ActiveDrinks" type="HBoxContainer" parent="." unique_id=127184648]
+layout_mode = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ActiveDrinks" unique_id=143235036]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ActiveDrinks/MarginContainer" unique_id=2045685187]
+layout_mode = 2
+texture = ExtResource("5_n3v8i")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="ActiveDrinks/MarginContainer" unique_id=1026575898]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ActiveDrinks/MarginContainer/MarginContainer2" unique_id=127531612]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="ActiveDrinks/MarginContainer/MarginContainer2/HBoxContainer2" unique_id=537983021]
+visible = false
+layout_mode = 2
+text = "active drinks: "
+
+[node name="TextureRect" type="TextureRect" parent="ActiveDrinks/MarginContainer/MarginContainer2/HBoxContainer2" unique_id=685210486]
+visible = false
+layout_mode = 2
+texture = ExtResource("6_xoasd")
+
+[node name="Label" type="Label" parent="ActiveDrinks/MarginContainer/MarginContainer2/HBoxContainer2/TextureRect" unique_id=603986371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_xq0lo")
+theme_override_font_sizes/font_size = 8
+text = "x2"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=124040772]
+layout_mode = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=522707084]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer/MarginContainer" unique_id=1202610240]
+layout_mode = 2
+texture = ExtResource("3_mpgqi")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer" unique_id=1450720603]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/MarginContainer/MarginContainer" unique_id=1944942518]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("1_epvlb")
+theme_override_constants/underline_alpha = 0
+bbcode_enabled = true
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=779242729]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="HBoxContainer/MarginContainer2" unique_id=1618422431]
+layout_mode = 2
+texture = ExtResource("4_n3v8i")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer2" unique_id=623547453]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/MarginContainer2/MarginContainer" unique_id=2007795167]
+custom_minimum_size = Vector2(100, 60)
+layout_mode = 2
+theme = ExtResource("1_epvlb")
+theme_override_constants/underline_alpha = 0
+bbcode_enabled = true
+fit_content = true
+horizontal_alignment = 1

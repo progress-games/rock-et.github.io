@@ -64,9 +64,7 @@ signal taken_burn_damage(amount: float)
 func _ready() -> void:
 	set_meta("asteroid", true)
 	material = material.duplicate()
-	var c = GameManager.mineral_data[data.drops[0]].light_colour
-	c.a = 0.7
-	material.set_shader_parameter("color", c)
+
 	#material.set_shader_parameter("width", 2.)
 	if !golden_asteroid:
 		_set_region()
@@ -76,6 +74,8 @@ func _ready() -> void:
 	if GameManager.player.has_equipped("target_practice"):
 		erraticness += 2
 	erraticness += DrinksManager.get_stat(DrinkModifier.ModifyingStat.ERRATIC_ASTEROIDS)
+	erraticness = min(11., erraticness)
+	AchievementManager.update(AchievementManager.A.ERRATIC_ASTEROIDS, erraticness - 1.)
 	
 	lighten_hits = GameManager.lighten_hits
 	
@@ -92,7 +92,7 @@ func _ready() -> void:
 		var t = Timer.new()
 		t.timeout.connect(
 			func ():
-				erratic_timer.wait_time = 1 / erraticness
+				erratic_timer.wait_time = max(1 / erraticness, .3)
 				erratic_timer.timeout.connect(func ():
 					if being_sucked: return
 					velocity += Vector2(
@@ -157,6 +157,7 @@ func reset_hitflash() -> void:
 	sprite.show()
 
 func _process(delta: float) -> void:
+	set_meta("pulled", false)
 	if burning:
 		burning_tick_rate -= delta
 		if burning_tick_rate <= 0:
@@ -206,6 +207,7 @@ func hit(strength: float, use_particles: bool = true) -> void:
 	
 	if hits <= data.hits[level] * 0.02:
 		broken = true
+		AchievementManager.increment(AchievementManager.A.BREAK_ASTEROIDS)
 		break_asteroid()
 
 func break_asteroid() -> void:

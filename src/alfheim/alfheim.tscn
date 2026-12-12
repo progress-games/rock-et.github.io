@@ -1,40 +1,16 @@
 [gd_scene format=3 uid="uid://d2wpmoov7h8xi"]
 
 [ext_resource type="Script" uid="uid://djceofttqnvpk" path="res://alfheim/alfheim.gd" id="1_0r72n"]
-[ext_resource type="Script" uid="uid://222jbuqsbgsk" path="res://alfheim/bar/bar.gd" id="1_ex8e6"]
 [ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="1_ojoit"]
 [ext_resource type="Texture2D" uid="uid://dbg6ppixvw0vf" path="res://alfheim/locked_door.png" id="1_uwghw"]
-[ext_resource type="Script" uid="uid://b27hnw5547s34" path="res://alfheim/bar/drink_modifier.gd" id="2_5v3dw"]
 [ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="2_d5cxt"]
-[ext_resource type="Script" uid="uid://cyyueosqjndqx" path="res://alfheim/bar/drink.gd" id="2_g21tg"]
 [ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="3_a2tn2"]
 [ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="4_y51cj"]
 [ext_resource type="Texture2D" uid="uid://cttoe8nqlrpky" path="res://alfheim/elf.png" id="5_y51cj"]
 [ext_resource type="PackedScene" uid="uid://boextoi3git5n" path="res://common/ui/position_manager/dialogue_manager.tscn" id="6_gxr2n"]
 [ext_resource type="Script" uid="uid://b7stbnudt8tpk" path="res://common/ui/position_manager/detail_node.gd" id="7_upcfx"]
-[ext_resource type="Texture2D" uid="uid://dhdvo5xfaodt8" path="res://alfheim/bar/bar.png" id="9_5v3dw"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="10_g21tg"]
-[ext_resource type="Texture2D" uid="uid://sq2r7g6h4py1" path="res://alfheim/bar/drinks/martini.png" id="11_uchy0"]
-[ext_resource type="Texture2D" uid="uid://cqg1062t1wfq3" path="res://alfheim/bar/drinks/b-52.png" id="12_ltwo0"]
-[ext_resource type="Texture2D" uid="uid://cjwd5iw1rk1lg" path="res://alfheim/bar/drinks/godfather.png" id="13_qippa"]
-[ext_resource type="Texture2D" uid="uid://fasonitda7y7" path="res://alfheim/bar/drinks/pinky_milky.png" id="13_vaq0j"]
-[ext_resource type="Texture2D" uid="uid://c0agpq4wuycxa" path="res://alfheim/bar/drinks/cheeky_pint.png" id="14_8riyy"]
-[ext_resource type="Texture2D" uid="uid://bgkwafgrdiger" path="res://alfheim/bar/drinks/guinness.png" id="14_ojoit"]
-[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://alfheim/bar/chalkboard.png" id="15_87ss8"]
-[ext_resource type="Texture2D" uid="uid://b3el2v0lbwj08" path="res://alfheim/bar/drinks/hurricane.png" id="15_poyrm"]
-[ext_resource type="Texture2D" uid="uid://b3xn3gc6w0iea" path="res://alfheim/bar/negative_panel.png" id="15_uchy0"]
-[ext_resource type="Texture2D" uid="uid://dclwd3ldojpwk" path="res://alfheim/bar/positive_panel.png" id="16_gkfbi"]
-[ext_resource type="Texture2D" uid="uid://dyekio43ao2kg" path="res://alfheim/bar/drinks/limoncello.png" id="16_x8u6d"]
-[ext_resource type="Texture2D" uid="uid://br2yt2ng40r23" path="res://alfheim/bar/drinks/long_island.png" id="17_g0c4p"]
-[ext_resource type="Texture2D" uid="uid://bx0cv7qrw3gil" path="res://alfheim/bar/drinks/morning_brown.png" id="19_54ry8"]
-[ext_resource type="Texture2D" uid="uid://6u7ealnfsfi7" path="res://alfheim/bar/drinks/paper_plane.png" id="20_5huwv"]
-[ext_resource type="Texture2D" uid="uid://bn3r7ocxhp7j0" path="res://alfheim/bar/drinks/pinot.png" id="22_1abfu"]
-[ext_resource type="Texture2D" uid="uid://be7ve1snwjdrj" path="res://alfheim/bar/drinks/rose.png" id="23_1lnus"]
-[ext_resource type="Texture2D" uid="uid://brqxdns668lmo" path="res://alfheim/bar/drinks/shoey.png" id="24_kfkxs"]
-[ext_resource type="Texture2D" uid="uid://dkxso5gnmnwm1" path="res://alfheim/bar/drinks/sparkling.png" id="25_mfseg"]
-[ext_resource type="Texture2D" uid="uid://dqlcyxbm0hdkn" path="res://alfheim/bar/bar_stool.png" id="30_eablw"]
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="33_poyrm"]
-[ext_resource type="Texture2D" uid="uid://b1wh1x68002k5" path="res://alfheim/bar/discount.png" id="34_eablw"]
 [ext_resource type="Shader" uid="uid://cfayjv03pcywa" path="res://common/shaders/wheel.gdshader" id="34_x8u6d"]
 [ext_resource type="Script" uid="uid://c0iolyf1dqtpm" path="res://alfheim/wheel/wheel_colour.gd" id="35_1abfu"]
 [ext_resource type="FontFile" uid="uid://5jasf4bxnkqr" path="res://common/fonts/two pixels wide.ttf" id="35_mvw56"]
@@ -53,18 +29,14 @@
 [ext_resource type="Texture2D" uid="uid://cnj8rownx4gdg" path="res://common/minerals/diamond.png" id="45_vx3j5"]
 [ext_resource type="Shader" uid="uid://bdsus7hm4q1wt" path="res://common/shaders/replacement_and_outline.gdshader" id="46_a1dpc"]
 [ext_resource type="Texture2D" uid="uid://l5gvoycf3y5j" path="res://alfheim/wheel/upgrading/upgrade_level.png" id="49_be7r7"]
-[ext_resource type="Texture2D" uid="uid://b1wrsbb5ka1ar" path="res://alfheim/selected.png" id="51_a1d03"]
-[ext_resource type="Texture2D" uid="uid://svf6gdaglquc" path="res://alfheim/bar_tab.png" id="51_astb1"]
-[ext_resource type="Script" uid="uid://gf65hwk7yyx8" path="res://alfheim/tab.gd" id="51_typib"]
-[ext_resource type="Texture2D" uid="uid://jfj2gio3ru01" path="res://alfheim/wheel_button.png" id="52_a1d03"]
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="52_va2gy"]
 [ext_resource type="Script" uid="uid://cs2xuj3d0ojny" path="res://alfheim/wheel/upgrading/choosing_upgrade.gd" id="53_jgllm"]
-[ext_resource type="Texture2D" uid="uid://cbpl24j37e24x" path="res://alfheim/tab_tab.png" id="54_a1d03"]
 [ext_resource type="Texture2D" uid="uid://niw6pk0fkydj" path="res://alfheim/wheel/upgrading/choice.png" id="54_e2o7y"]
 [ext_resource type="Script" uid="uid://j0dsjj5nntea" path="res://alfheim/wheel/upgrading/WheelUpgradeButton.gd" id="54_jgllm"]
 [ext_resource type="Texture2D" uid="uid://hx5mb0okbrqc" path="res://alfheim/wheel/upgrading/portion_upgrade.png" id="55_ycuji"]
 [ext_resource type="Texture2D" uid="uid://culg00fpwvmt5" path="res://shikoba/assets/general panel/general_panel.png" id="57_e2o7y"]
 [ext_resource type="Texture2D" uid="uid://dee64irx1c25y" path="res://alfheim/wheel/upgrading/stat_panel.png" id="59_eablw"]
+[ext_resource type="Texture2D" uid="uid://p0232djo34ss" path="res://alfheim/wheel/stop_spinning.png" id="66_mvw56"]
 
 [sub_resource type="Resource" id="Resource_gxr2n"]
 script = ExtResource("4_y51cj")
@@ -291,22 +263,6 @@ text = "have you won any diamonds yet?"
 options = Array[ExtResource("4_y51cj")]([SubResource("Resource_ic7ng"), SubResource("Resource_xk15q")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_nllxw"]
-script = ExtResource("4_y51cj")
-player = "isn't it just luck?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_7v84g"]
-script = ExtResource("3_a2tn2")
-text = "you can grow more skillful at spinning the wheel"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_nllxw")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_yb83f"]
-script = ExtResource("3_a2tn2")
-text = "how naiive..."
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
 [sub_resource type="Resource" id="Resource_7a81y"]
 script = ExtResource("4_y51cj")
 player = "oh ok"
@@ -314,7 +270,7 @@ metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_g7dao"]
 script = ExtResource("3_a2tn2")
-text = "you can upgrade the level of the wheel"
+text = "you can use your diamonds to upgrade the level of the wheel"
 options = Array[ExtResource("4_y51cj")]([SubResource("Resource_7a81y")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
@@ -323,114 +279,15 @@ script = ExtResource("3_a2tn2")
 text = "upgrades will offer an opportunity to customise your wheel"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
-[sub_resource type="Resource" id="Resource_ty1d2"]
+[sub_resource type="Resource" id="Resource_unety"]
 script = ExtResource("4_y51cj")
-player = "interesting"
+player = "will do"
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
-[sub_resource type="Resource" id="Resource_nuf6v"]
+[sub_resource type="Resource" id="Resource_8hh7r"]
 script = ExtResource("3_a2tn2")
-text = "as well as other abilities..."
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_ty1d2")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_hmlka"]
-script = ExtResource("4_y51cj")
-player = "yep"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_bh88d"]
-script = ExtResource("3_a2tn2")
-text = "ah! you've won some coins!"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_hmlka")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_xs5ua"]
-script = ExtResource("3_a2tn2")
-text = "a true addict. you belong in alfheim"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_1y5vr"]
-script = ExtResource("4_y51cj")
-player = "it's great"
-response = SubResource("Resource_xs5ua")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_ef7ww"]
-script = ExtResource("3_a2tn2")
-text = "ah, skill issue i'm sure"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_6bcs1"]
-script = ExtResource("4_y51cj")
-player = "it's ok"
-response = SubResource("Resource_ef7ww")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_kverc"]
-script = ExtResource("3_a2tn2")
-text = "how are you enjoying the gambling?"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_1y5vr"), SubResource("Resource_6bcs1")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_8lvo0"]
-script = ExtResource("3_a2tn2")
-text = "there are few things better than the wheel of doom"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_mcthx"]
-script = ExtResource("4_y51cj")
-player = "wow"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_denf6"]
-script = ExtResource("3_a2tn2")
-text = "there is, however, a tavern in alfheim"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_mcthx")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_tkkbt"]
-script = ExtResource("4_y51cj")
-player = "what do they do?"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_ol1nl"]
-script = ExtResource("3_a2tn2")
-text = "use your hard earned coins on different drinks"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_tkkbt")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_rwsdo"]
-script = ExtResource("4_y51cj")
-player = "interesting"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_2g4co"]
-script = ExtResource("3_a2tn2")
-text = "drinks will affect your next run only"
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_rwsdo")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_8ne07"]
-script = ExtResource("4_y51cj")
-player = "of course!"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_sga37"]
-script = ExtResource("3_a2tn2")
-text = "even better!"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_0hmyi"]
-script = ExtResource("4_y51cj")
-player = "no promises..."
-response = SubResource("Resource_sga37")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_hocdl"]
-script = ExtResource("3_a2tn2")
-text = "drink responsibly..."
-options = Array[ExtResource("4_y51cj")]([SubResource("Resource_8ne07"), SubResource("Resource_0hmyi")])
+text = "keep up the spinning!"
+options = Array[ExtResource("4_y51cj")]([SubResource("Resource_unety")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_uop48"]
@@ -444,15 +301,6 @@ NodePath("../Wheel/SpinArrow"): Vector2(228, 28)
 })
 metadata/_custom_type_script = "uid://b7stbnudt8tpk"
 
-[sub_resource type="Resource" id="Resource_8of7e"]
-script = ExtResource("7_upcfx")
-speech_bubble = NodePath("../SpeechBubbleDrinks")
-show_requirement = 2
-show_nodes = Array[NodePath]([NodePath("../Tabs")])
-mineral_type = 13
-mineral_amount = 1
-metadata/_custom_type_script = "uid://b7stbnudt8tpk"
-
 [sub_resource type="Resource" id="Resource_h7pa0"]
 script = ExtResource("7_upcfx")
 speech_bubble = NodePath("../SpeechBubbleWheelUpgrades")
@@ -462,437 +310,8 @@ NodePath("../Wheel/Wheel"): Vector2(96, 0),
 NodePath("../Wheel/SpinArrow"): Vector2(177, 28)
 })
 listening_state = 13
-state_amount = 4
+state_amount = 2
 metadata/_custom_type_script = "uid://b7stbnudt8tpk"
-
-[sub_resource type="Resource" id="Resource_tmxsc"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 7
-amount = 119.99999999999964
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_kuqv0"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 9
-amount = 4.999999999999985
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_4w566"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 4
-amount = -6.999999999999979
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_a1d03"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_tmxsc"), SubResource("Resource_kuqv0"), SubResource("Resource_4w566")])
-texture = ExtResource("12_ltwo0")
-price = 22
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_jbkuo"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 2
-amount = 1.899999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ohmji"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 8
-amount = 1.999999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_vlqej"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 3
-amount = 1.399999999999996
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_typib"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_jbkuo"), SubResource("Resource_ohmji"), SubResource("Resource_vlqej")])
-texture = ExtResource("14_8riyy")
-price = 19
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_d65m0"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 5
-amount = 0.04999999999999985
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_0yptp"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 1
-amount = 2.999999999999991
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_cb07t"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 4
-amount = -14.999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_va2gy"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_d65m0"), SubResource("Resource_0yptp"), SubResource("Resource_cb07t")])
-texture = ExtResource("13_qippa")
-price = 29
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_qx6bj"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 2
-amount = 2.999999999999991
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_oi5u4"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 3
-amount = 1.999999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_6npk2"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 8
-amount = 2.999999999999991
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_oviin"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_qx6bj"), SubResource("Resource_oi5u4"), SubResource("Resource_6npk2")])
-texture = ExtResource("14_ojoit")
-price = 37
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_a6ecf"]
-script = ExtResource("2_5v3dw")
-amount = 1.5999999999999952
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_pmco4"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 3
-amount = 1.999999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_7t323"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 1
-amount = 0.8499999999999974
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ofmod"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_a6ecf"), SubResource("Resource_pmco4"), SubResource("Resource_7t323")])
-texture = ExtResource("15_poyrm")
-price = 27
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_ncx2e"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 6
-amount = 0.0999999999999997
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_2aas3"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 4
-amount = 9.99999999999997
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_2obra"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 2
-amount = 0.8999999999999972
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ska08"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_ncx2e"), SubResource("Resource_2aas3"), SubResource("Resource_2obra")])
-texture = ExtResource("16_x8u6d")
-price = 22
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_31st1"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 7
-amount = 149.99999999999957
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_tuf5u"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 10
-amount = 0.04999999999999985
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ssv0i"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 1
-amount = 0.8999999999999972
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_v2uko"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_31st1"), SubResource("Resource_tuf5u"), SubResource("Resource_ssv0i")])
-texture = ExtResource("17_g0c4p")
-price = 20
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_rgqq4"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 6
-amount = 0.1999999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_04mw2"]
-script = ExtResource("2_5v3dw")
-amount = 1.4999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_jkftj"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 2
-amount = 0.7999999999999976
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_lxm63"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 4
-amount = -4.999999999999985
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_be7r7"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_rgqq4"), SubResource("Resource_04mw2"), SubResource("Resource_jkftj"), SubResource("Resource_lxm63")])
-texture = ExtResource("11_uchy0")
-price = 25
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_hfwtv"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 9
-amount = 9.99999999999997
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_eqkmj"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 6
-amount = 0.0999999999999997
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_wneik"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 2
-amount = 0.7499999999999978
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_jgllm"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_hfwtv"), SubResource("Resource_eqkmj"), SubResource("Resource_wneik")])
-texture = ExtResource("19_54ry8")
-price = 14
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_5y0su"]
-script = ExtResource("2_5v3dw")
-amount = 1.399999999999996
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_rvpal"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 7
-amount = 99.9999999999997
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_grmb0"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 8
-amount = 2.999999999999991
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_e2o7y"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_5y0su"), SubResource("Resource_rvpal"), SubResource("Resource_grmb0")])
-texture = ExtResource("20_5huwv")
-price = 31
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_xqm7c"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 1
-amount = 1.4999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ptrvm"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 4
-amount = -7.999999999999976
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_ycuji"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_xqm7c"), SubResource("Resource_ptrvm")])
-texture = ExtResource("13_vaq0j")
-price = 14
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_jreni"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 4
-amount = -14.999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_0iypu"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 1
-amount = 1.999999999999994
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_eablw"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_jreni"), SubResource("Resource_0iypu")])
-texture = ExtResource("22_1abfu")
-price = 24
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_re25c"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 4
-amount = 11.999999999999964
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_p73cj"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 3
-amount = 0.8999999999999972
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_mvw56"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_re25c"), SubResource("Resource_p73cj")])
-texture = ExtResource("23_1lnus")
-price = 19
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_otoeo"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 2
-amount = 1.4999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_6ke4a"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 8
-amount = 2.999999999999991
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_34ajq"]
-script = ExtResource("2_5v3dw")
-amount = 1.4999999999999956
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_wbspe"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_otoeo"), SubResource("Resource_6ke4a"), SubResource("Resource_34ajq")])
-texture = ExtResource("24_kfkxs")
-price = 15
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="Resource" id="Resource_yrne2"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 10
-amount = 0.04999999999999985
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_472pa"]
-script = ExtResource("2_5v3dw")
-modifying_stat = 1
-amount = 1.399999999999996
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_t850a"]
-script = ExtResource("2_5v3dw")
-modifier_type = 1
-modifying_stat = 2
-amount = 0.8499999999999974
-metadata/_custom_type_script = "uid://b27hnw5547s34"
-
-[sub_resource type="Resource" id="Resource_p4f0m"]
-script = ExtResource("2_g21tg")
-modifiers = Array[ExtResource("2_5v3dw")]([SubResource("Resource_yrne2"), SubResource("Resource_472pa"), SubResource("Resource_t850a")])
-texture = ExtResource("25_mfseg")
-price = 26
-metadata/_custom_type_script = "uid://cyyueosqjndqx"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gkfbi"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ltwo0"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vaq0j"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8riyy"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_85t1j"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tmxsc"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="Resource" id="Resource_b5my0"]
 script = ExtResource("36_va2gy")
@@ -913,7 +332,7 @@ metadata/_custom_type_script = "uid://cmwyebcepal8g"
 script = ExtResource("36_va2gy")
 rarity = 2
 reward = 2
-amount = 15
+amount = 20
 metadata/_custom_type_script = "uid://cmwyebcepal8g"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8hh7r"]
@@ -1011,6 +430,24 @@ shader = ExtResource("39_kfkxs")
 shader_parameter/original_colors = PackedColorArray(0.18039216, 0.13333334, 0.18431373, 1, 0.24313726, 0.20784314, 0.27450982, 1, 0.38431373, 0.33333334, 0.39607844, 1, 0.5882353, 0.42352942, 0.42352942, 1)
 shader_parameter/replacement_colors = PackedColorArray(0.08627451, 0.3529412, 0.29803923, 1, 0.13725491, 0.5647059, 0.3882353, 1, 0.11764706, 0.7372549, 0.4509804, 1, 0.5686275, 0.85882354, 0.4117647, 1)
 shader_parameter/threshold = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tmxsc"]
+shader = ExtResource("10_g21tg")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ohmji"]
+shader = ExtResource("10_g21tg")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [sub_resource type="Resource" id="Resource_gr7by"]
 script = ExtResource("35_1abfu")
@@ -1280,7 +717,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kuqv0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5huwv"]
 shader = SubResource("Shader_tmxsc")
 shader_parameter/original_colors = PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0.60784316, 0.67058825, 0.69803923, 1, 0.78039217, 0.8627451, 0.8156863, 1, 1, 1, 1, 1)
 shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -1312,7 +749,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbkuo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1abfu"]
 shader = SubResource("Shader_4w566")
 shader_parameter/original_colors = PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0.60784316, 0.67058825, 0.69803923, 1, 0.78039217, 0.8627451, 0.8156863, 1, 1, 1, 1, 1)
 shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -1327,6 +764,18 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/modulate = Color(1, 1, 1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kuqv0"]
+shader = SubResource("Shader_tmxsc")
+shader_parameter/original_colors = PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0.60784316, 0.67058825, 0.69803923, 1, 0.78039217, 0.8627451, 0.8156863, 1, 1, 1, 1, 1)
+shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jbkuo"]
+shader = SubResource("Shader_4w566")
+shader_parameter/original_colors = PackedColorArray(0.49803922, 0.4392157, 0.5411765, 1, 0.60784316, 0.67058825, 0.69803923, 1, 0.78039217, 0.8627451, 0.8156863, 1, 1, 1, 1, 1)
+shader_parameter/replacement_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/threshold = 0.01
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a1d03"]
 shader = ExtResource("46_a1dpc")
 shader_parameter/original_colors = PackedColorArray(0.08627451, 0.3529412, 0.29803923, 1, 0.13725491, 0.5647059, 0.3882353, 1, 0.11764706, 0.7372549, 0.4509804, 1, 0.5686275, 0.85882354, 0.4117647, 1)
@@ -1337,33 +786,6 @@ shader_parameter/width = 0.0
 shader_parameter/outline_pattern = 0
 shader_parameter/outline_inside = false
 shader_parameter/add_margins = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0r72n"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_astb1"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_typib"]
-shader = ExtResource("10_g21tg")
-shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 0.0
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-shader_parameter/modulate = Color(1, 1, 1, 1)
 
 [node name="Alfheim" type="Control" unique_id=1469734995]
 layout_mode = 3
@@ -1409,19 +831,7 @@ offset_left = 79.0
 offset_top = 35.0
 offset_right = 309.0
 offset_bottom = 99.0
-text_lines = Array[ExtResource("3_a2tn2")]([SubResource("Resource_0l03m"), SubResource("Resource_6u1vc"), SubResource("Resource_7v84g"), SubResource("Resource_yb83f"), SubResource("Resource_g7dao"), SubResource("Resource_tocsl"), SubResource("Resource_nuf6v")])
-flipped = true
-person = 7
-
-[node name="SpeechBubbleDrinks" parent="." unique_id=1204771957 instance=ExtResource("2_d5cxt")]
-visible = false
-z_index = 1
-layout_mode = 0
-offset_left = 81.0
-offset_top = 37.0
-offset_right = 311.0
-offset_bottom = 101.0
-text_lines = Array[ExtResource("3_a2tn2")]([SubResource("Resource_bh88d"), SubResource("Resource_kverc"), SubResource("Resource_8lvo0"), SubResource("Resource_denf6"), SubResource("Resource_ol1nl"), SubResource("Resource_2g4co"), SubResource("Resource_hocdl")])
+text_lines = Array[ExtResource("3_a2tn2")]([SubResource("Resource_0l03m"), SubResource("Resource_6u1vc"), SubResource("Resource_g7dao"), SubResource("Resource_tocsl"), SubResource("Resource_8hh7r")])
 flipped = true
 person = 7
 
@@ -1431,252 +841,8 @@ texture = ExtResource("5_y51cj")
 
 [node name="PositionManager" parent="." unique_id=739768547 instance=ExtResource("6_gxr2n")]
 position = Vector2(131, 156)
-details = Array[ExtResource("7_upcfx")]([SubResource("Resource_uop48"), SubResource("Resource_8of7e"), SubResource("Resource_h7pa0")])
+details = Array[ExtResource("7_upcfx")]([SubResource("Resource_uop48"), SubResource("Resource_h7pa0")])
 state = 13
-
-[node name="Bar" type="Control" parent="." unique_id=45936383]
-visible = false
-anchors_preset = 0
-offset_top = 5.0
-offset_bottom = 5.0
-pivot_offset = Vector2(200, 90)
-theme = ExtResource("52_va2gy")
-script = ExtResource("1_ex8e6")
-drinks = Dictionary[String, ExtResource("2_g21tg")]({
-"b-52": SubResource("Resource_a1d03"),
-"cheeky pint": SubResource("Resource_typib"),
-"godfather": SubResource("Resource_va2gy"),
-"guinness": SubResource("Resource_oviin"),
-"hurricane": SubResource("Resource_ofmod"),
-"limoncello": SubResource("Resource_ska08"),
-"long island": SubResource("Resource_v2uko"),
-"martini": SubResource("Resource_be7r7"),
-"morning brown": SubResource("Resource_jgllm"),
-"paper plane": SubResource("Resource_e2o7y"),
-"pinky milky": SubResource("Resource_ycuji"),
-"pinot": SubResource("Resource_eablw"),
-"rose": SubResource("Resource_mvw56"),
-"shoey": SubResource("Resource_wbspe"),
-"sparkling": SubResource("Resource_p4f0m")
-})
-
-[node name="Bar" type="TextureRect" parent="Bar" unique_id=1322832064]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 75.0
-offset_right = 304.0
-offset_bottom = 129.0
-texture = ExtResource("9_5v3dw")
-
-[node name="TextureRect" type="TextureRect" parent="Bar/Bar" unique_id=1704103046]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 47.0
-offset_right = 55.0
-offset_bottom = 95.0
-texture = ExtResource("30_eablw")
-stretch_mode = 3
-
-[node name="TextureRect2" type="TextureRect" parent="Bar/Bar" unique_id=2144263445]
-layout_mode = 0
-offset_left = 78.0
-offset_top = 47.0
-offset_right = 118.0
-offset_bottom = 95.0
-texture = ExtResource("30_eablw")
-stretch_mode = 3
-
-[node name="TextureRect3" type="TextureRect" parent="Bar/Bar" unique_id=1685933850]
-layout_mode = 0
-offset_left = 151.0
-offset_top = 47.0
-offset_right = 191.0
-offset_bottom = 95.0
-texture = ExtResource("30_eablw")
-stretch_mode = 3
-
-[node name="Drinks" type="HBoxContainer" parent="Bar" unique_id=1139154657]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 71.0
-offset_right = 245.0
-offset_bottom = 97.0
-theme_override_constants/separation = 11
-alignment = 1
-
-[node name="TextureButton" type="TextureButton" parent="Bar/Drinks" unique_id=1095069443]
-material = SubResource("ShaderMaterial_gkfbi")
-layout_mode = 2
-texture_normal = ExtResource("11_uchy0")
-
-[node name="TextureButton2" type="TextureButton" parent="Bar/Drinks" unique_id=588321292]
-material = SubResource("ShaderMaterial_ltwo0")
-layout_mode = 2
-texture_normal = ExtResource("11_uchy0")
-
-[node name="TextureButton3" type="TextureButton" parent="Bar/Drinks" unique_id=1127725137]
-material = SubResource("ShaderMaterial_vaq0j")
-layout_mode = 2
-texture_normal = ExtResource("11_uchy0")
-
-[node name="TextureButton4" type="TextureButton" parent="Bar/Drinks" unique_id=2086570808]
-material = SubResource("ShaderMaterial_8riyy")
-layout_mode = 2
-texture_normal = ExtResource("11_uchy0")
-
-[node name="TextureButton5" type="TextureButton" parent="Bar/Drinks" unique_id=2008145486]
-material = SubResource("ShaderMaterial_85t1j")
-layout_mode = 2
-texture_normal = ExtResource("11_uchy0")
-
-[node name="Price" type="Label" parent="Bar" unique_id=1200165436]
-layout_mode = 0
-offset_left = 252.0
-offset_top = 80.0
-offset_right = 282.0
-offset_bottom = 96.0
-text = "22"
-horizontal_alignment = 1
-
-[node name="Details" type="VBoxContainer" parent="Bar" unique_id=1045168738]
-layout_mode = 0
-offset_left = 85.0
-offset_top = 2.0
-offset_right = 103.0
-offset_bottom = 50.0
-mouse_filter = 2
-
-[node name="Desc" type="HBoxContainer" parent="Bar/Details" unique_id=1031611678]
-layout_mode = 2
-
-[node name="Positives" type="MarginContainer" parent="Bar/Details/Desc" unique_id=1193582690]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Bar/Details/Desc/Positives" unique_id=421989783]
-layout_mode = 2
-texture = ExtResource("16_gkfbi")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Bar/Details/Desc/Positives" unique_id=1775392517]
-layout_mode = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 3
-
-[node name="Label" type="RichTextLabel" parent="Bar/Details/Desc/Positives/MarginContainer" unique_id=843711622]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-bbcode_enabled = true
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
-
-[node name="Negatives" type="MarginContainer" parent="Bar/Details/Desc" unique_id=1529353850]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Bar/Details/Desc/Negatives" unique_id=799423426]
-layout_mode = 2
-texture = ExtResource("15_uchy0")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Bar/Details/Desc/Negatives" unique_id=852397184]
-layout_mode = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 3
-
-[node name="Label" type="RichTextLabel" parent="Bar/Details/Desc/Negatives/MarginContainer" unique_id=617109245]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-bbcode_enabled = true
-horizontal_alignment = 1
-
-[node name="DrinkName" type="MarginContainer" parent="Bar/Details" unique_id=898139166]
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Bar/Details/DrinkName" unique_id=1285090793]
-layout_mode = 2
-texture = ExtResource("15_87ss8")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Bar/Details/DrinkName" unique_id=1772760364]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 3
-
-[node name="Label" type="Label" parent="Bar/Details/DrinkName/MarginContainer" unique_id=512462849]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="Discount" type="Sprite2D" parent="Bar" unique_id=2000082173]
-visible = false
-position = Vector2(293, 94)
-texture = ExtResource("34_eablw")
-
-[node name="Label" type="Label" parent="Bar/Discount" unique_id=1449516865]
-offset_left = -6.0
-offset_top = -3.0
-offset_right = 7.0
-offset_bottom = 3.0
-theme_override_fonts/font = ExtResource("35_mvw56")
-theme_override_font_sizes/font_size = 6
-text = "-15%"
-
-[node name="Reroll" type="TextureButton" parent="Bar" unique_id=1215766634]
-visible = false
-material = SubResource("ShaderMaterial_tmxsc")
-layout_mode = 0
-offset_left = 64.0
-offset_top = 76.0
-offset_right = 80.0
-offset_bottom = 92.0
-texture_normal = ExtResource("36_mvw56")
-
-[node name="Key" type="MarginContainer" parent="Bar" unique_id=1206418339]
-visible = false
-layout_mode = 0
-offset_left = 89.0
-offset_top = 145.0
-offset_right = 289.0
-offset_bottom = 169.0
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Bar/Key" unique_id=935879724]
-layout_mode = 2
-texture = ExtResource("15_87ss8")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer2" type="MarginContainer" parent="Bar/Key" unique_id=739986978]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Bar/Key/MarginContainer2" unique_id=1937504701]
-layout_mode = 2
-bbcode_enabled = true
-text = "[img tooltip=\"asteroid spawn rate\"]res://alfheim/bar/symbols/asteroids.png[/img] [img tooltip=\"clicks\"]res://alfheim/bar/symbols/clicks.png[/img] [img tooltip=\"coin drop chance\"]res://alfheim/bar/symbols/coin_chance.png[/img] [img tooltip=\"diamond drop chance\"]res://alfheim/bar/symbols/diamond_chance.png[/img] [img tooltip=\"erratic asteroids\"]res://alfheim/bar/symbols/erratic_asteroids.png[/img] [img tooltip=\"hit size\"]res://alfheim/bar/symbols/hit_size.png[/img] [img tooltip=\"hit strength\"]res://alfheim/bar/symbols/hit_strength.png[/img] [img tooltip=\"initial free autoclick\"]res://alfheim/bar/symbols/initial_autoclick.png[/img] [img tooltip=\"initial boost\"]res://alfheim/bar/symbols/initial_boost.png[/img] [img tooltip=\"lightning chance\"]res://alfheim/bar/symbols/lightning_chance.png[/img]  [img tooltip=\"all mineral value\"]res://alfheim/bar/symbols/mineral_value.png[/img] "
-fit_content = true
-autowrap_mode = 0
 
 [node name="CloseTab" parent="." unique_id=1859496021 instance=ExtResource("33_poyrm")]
 layout_mode = 0
@@ -1694,13 +860,13 @@ theme = ExtResource("52_va2gy")
 script = ExtResource("41_wbspe")
 rarity_chances = Dictionary[int, float]({
 0: 0.05999999999999982,
-1: 0.0999999999999997,
-2: 0.18999999999999945,
-3: 0.649999999999998
+1: 0.11999999999999963,
+2: 0.2199999999999993,
+3: 0.5999999999999982
 })
 outcome_chances = Dictionary[int, float]({
-0: 0.7499999999999978,
-1: 0.24999999999999925
+0: 0.4499999999999986,
+1: 0.5499999999999984
 })
 default_portions = Array[ExtResource("36_va2gy")]([SubResource("Resource_b5my0"), SubResource("Resource_50txl"), SubResource("Resource_xlap0")])
 
@@ -1951,8 +1117,28 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
+[node name="StopSpinning" type="TextureButton" parent="Wheel/Wheel" unique_id=1927759229]
+visible = false
+material = SubResource("ShaderMaterial_ohmji")
+layout_mode = 0
+offset_left = 22.0
+offset_top = 76.0
+offset_right = 58.0
+offset_bottom = 98.0
+texture_normal = ExtResource("66_mvw56")
+
+[node name="Label" type="Label" parent="Wheel/Wheel/StopSpinning" unique_id=1093399892]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 31.0
+offset_bottom = 19.0
+theme = ExtResource("52_va2gy")
+text = "stop"
+
 [node name="Loss" type="Label" parent="Wheel" unique_id=1338755264]
 modulate = Color(1, 1, 1, 0)
+z_index = 3
 layout_mode = 0
 offset_left = 26.0
 offset_top = 57.0
@@ -2236,7 +1422,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Portion1" type="NinePatchRect" parent="Wheel/ChoosingUpgrade/Choices/3/Rewards/Portion" unique_id=941767701]
-material = SubResource("ShaderMaterial_kuqv0")
+material = SubResource("ShaderMaterial_5huwv")
 layout_mode = 2
 texture = ExtResource("55_ycuji")
 patch_margin_left = 2
@@ -2268,7 +1454,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Portion1" type="NinePatchRect" parent="Wheel/ChoosingUpgrade/Choices/3/Rewards/Portion2" unique_id=2013573288]
-material = SubResource("ShaderMaterial_jbkuo")
+material = SubResource("ShaderMaterial_1abfu")
 layout_mode = 2
 texture = ExtResource("55_ycuji")
 patch_margin_left = 2
@@ -2718,108 +1904,6 @@ custom_minimum_size = Vector2(2, 7)
 layout_mode = 2
 size_flags_vertical = 4
 color = Color(0.96862745, 0.5882353, 0.09019608, 1)
-
-[node name="Tab" type="Control" parent="." unique_id=704298219]
-visible = false
-anchors_preset = 0
-pivot_offset = Vector2(200, 80)
-theme = ExtResource("52_va2gy")
-script = ExtResource("51_typib")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Tab" unique_id=2126771981]
-layout_mode = 0
-offset_left = 86.0
-offset_top = 31.0
-offset_right = 311.0
-offset_bottom = 39.0
-alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="Tab/HBoxContainer" unique_id=1545751498]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Tab/HBoxContainer/MarginContainer" unique_id=839974208]
-layout_mode = 2
-texture = ExtResource("16_gkfbi")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Tab/HBoxContainer/MarginContainer" unique_id=2131105467]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Tab/HBoxContainer/MarginContainer/MarginContainer" unique_id=822549580]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme = ExtResource("52_va2gy")
-fit_content = true
-autowrap_mode = 2
-
-[node name="MarginContainer2" type="MarginContainer" parent="Tab/HBoxContainer" unique_id=1801695960]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="Tab/HBoxContainer/MarginContainer2" unique_id=918735576]
-layout_mode = 2
-texture = ExtResource("15_uchy0")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="Tab/HBoxContainer/MarginContainer2" unique_id=347725766]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Tab/HBoxContainer/MarginContainer2/MarginContainer" unique_id=151523261]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme = ExtResource("52_va2gy")
-fit_content = true
-
-[node name="Tabs" type="Control" parent="." unique_id=1065800086]
-anchors_preset = 0
-offset_left = 13.0
-offset_top = 43.0
-offset_right = 13.0
-offset_bottom = 43.0
-
-[node name="Selected" type="Sprite2D" parent="Tabs" unique_id=1626375029]
-position = Vector2(30, 5)
-texture = ExtResource("51_a1d03")
-
-[node name="Bar" type="TextureButton" parent="Tabs" unique_id=1625817505]
-material = SubResource("ShaderMaterial_0r72n")
-layout_mode = 0
-offset_left = -1.0
-offset_top = 24.0
-offset_right = 21.0
-offset_bottom = 48.0
-texture_normal = ExtResource("51_astb1")
-
-[node name="Wheel" type="TextureButton" parent="Tabs" unique_id=2102331540]
-material = SubResource("ShaderMaterial_astb1")
-layout_mode = 0
-offset_left = -2.0
-offset_top = 53.0
-offset_right = 24.0
-offset_bottom = 79.0
-texture_normal = ExtResource("52_a1d03")
-
-[node name="Tab" type="TextureButton" parent="Tabs" unique_id=759046311]
-material = SubResource("ShaderMaterial_typib")
-layout_mode = 0
-offset_left = -1.0
-offset_top = -6.0
-offset_right = 23.0
-offset_bottom = 18.0
-texture_normal = ExtResource("54_a1d03")
 
 [node name="Tutorial" type="Control" parent="." unique_id=252916221]
 visible = false

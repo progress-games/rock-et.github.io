@@ -9,7 +9,7 @@ func _ready() -> void:
 	GameManager.day_changed.connect(update_day)
 	StatManager.get_stat("stall_level").upgraded.connect(
 		func ():
-			if StatManager.get_stat("stall_level").level == 4: next_merchant_date -= 1
+			if StatManager.get_stat("stall_level").level == 3: next_merchant_date -= 1
 	)
 	
 	SaveManager.loaded_save.connect(
@@ -25,7 +25,7 @@ func update_day(day: int) -> void:
 	
 	if next_merchant_date == day:
 		visible = false
-		next_merchant_date = day + (3 if StatManager.get_stat("stall_level").level < 4 else 2)
+		next_merchant_date = day + (3 if StatManager.get_stat("stall_level").level < 3 else 2)
 		return
 	
 	visible = true

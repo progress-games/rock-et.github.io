@@ -26,9 +26,11 @@ var ammo_timer: Timer
 var outline_colours: Array[Color]
 
 func _ready() -> void:
-	if GameManager.planet != Enums.Planet.VULCAN: 
+	if GameManager.planet != Enums.Planet.VULCAN && GameManager.get_pizza_stat("pepperoni") == 0.: 
 		queue_free() 
 		return
+	
+	AchievementManager.unlock(AchievementManager.A.DRONE)
 	
 	ammo_timer = Timer.new()
 	ammo_timer.timeout.connect(spawn_ammo_box)
@@ -79,6 +81,8 @@ func apply_hotspot(hotspot_type: HotspotManager.HotspotType) -> void:
 	outline_colours.append(HotspotManager.get_colours(hotspot_type).dark)
 	drones_pos.material.set_shader_parameter("colors", outline_colours.map(func (x): return [x.r, x.g, x.b, x.a]))
 	drones_pos.material.set_shader_parameter("colour_amount", float(outline_colours.size()))
+	
+	AchievementManager.update(AchievementManager.A.HOTSPOTS, outline_colours.size())
 	
 	for drone in drones:
 		for stat in HotspotManager.current_stats[hotspot_type].keys():
@@ -132,10 +136,66 @@ func open_ammo_box(ammo_box: AmmoBox) -> void:
 	empty_drones.clear()
 	drones.map(func (x): x.add_ammo())
 
+func apply_bonuses() -> void:
+	for drone in drones:
+		var drone_type = drone.drone_type
+		var bonus = DroneManager.adjacency_bonuses.get(drone_type)
+		if !bonus:
+			continue
+		
+		var x = drone.drone_pos.x
+		var y = drone.drone_pos.y
+		
+		match bonus.direction:
+			AdjacencyBonus.Direction.ADJACENT:
+				apply_bonus(x - 1, y, bonus)
+				apply_bonus(x + 1, y, bonus)
+				apply_bonus(x, y - 1, bonus)
+				apply_bonus(x, y + 1, bonus)
+			AdjacencyBonus.Direction.DIAGONAL:
+				apply_bonus(x - 1, y - 1, bonus)
+				apply_bonus(x + 1, y + 1, bonus)
+				apply_bonus(x + 1, y - 1, bonus)
+				apply_bonus(x - 1, y + 1, bonus)
+			AdjacencyBonus.Direction.SURROUNDING:
+				apply_bonus(x - 1, y, bonus)
+				apply_bonus(x + 1, y, bonus)
+				apply_bonus(x, y - 1, bonus)
+				apply_bonus(x, y + 1, bonus)
+				apply_bonus(x - 1, y - 1, bonus)
+				apply_bonus(x + 1, y + 1, bonus)
+				apply_bonus(x + 1, y - 1, bonus)
+				apply_bonus(x - 1, y + 1, bonus)
+
+func apply_bonus(x: int, y: int, bonus: AdjacencyBonus) -> void:
+	var idx = drones.find_custom(
+		func (a: Drone):
+			return a.drone_pos.x == x && a.drone_pos.y == y
+	)
+	
+	if idx == -1:
+		return
+	
+	var d = drones[idx]
+	
+	match bonus.stat:
+		DroneEnums.StatType.DAMAGE: d.damage += bonus.value
+		DroneEnums.StatType.SPREAD: d.spread *= bonus.value
+		DroneEnums.StatType.FIRE_RATE: d.fire_rate += bonus.value
+		DroneEnums.StatType.BURN_DAMAGE: d.burn_dmg += bonus.value
+		DroneEnums.StatType.BULLET_SPEED: d.bullet_speed += bonus.value
+		DroneEnums.StatType.EXPLOSION_SIZE: d.explosion_chance += bonus.value
+		DroneEnums.StatType.CRIT_CHANCE: d.double_shot_chance += bonus.value
+		DroneEnums.StatType.HOMING_STRENGTH: d.homing_strength += bonus.value
+		DroneEnums.StatType.PIERCE: d.pierce += bonus.value
+			
+
 func spawn_drones(drone_positions: Array[DronePosition]) -> void:
 	var rect = RectangleShape2D.new()
 	rect.size.x = 16
 	rect.size.y = 16
+	
+	AchievementManager.update(AchievementManager.A.DRONES_AT_ONCE, drone_positions.size())
 	
 	for drone_pos in drone_positions:
 		var drone_type = drone_pos.drone_stats.drone_type
@@ -156,12 +216,18 @@ func spawn_drones(drone_positions: Array[DronePosition]) -> void:
 		if drone_pos.effect != null:
 			drone_pos.effect.load_drone(new_drone)
 		
+		if DroneManager.get_drone_rarity(drone_type) == DroneManager.Rarity.LEGENDARY:
+			AchievementManager.unlock(AchievementManager.A.LEGENDARY_DRONE)
+		
 		drones.append(new_drone)
 		drones_pos.add_child(new_drone)
 		
+		new_drone.drone_pos = drone_pos
 		new_drone.used_ammo.connect(func (): update_ammo(new_drone))
 		new_drone.shot.connect(func (b): spawn_bullet(new_drone, b))
 		new_drone.request_closest_asteroid.connect(func (): update_closest(new_drone))
+	
+	apply_bonuses()
 
 func _process(_delta: float) -> void:
 	var m = get_global_mouse_position()
@@ -172,7 +238,6 @@ func spawn_bullet(d: Drone, bullet: Bullet) -> void:
 	# if statement just checks if sprite is flipped or not
 	pos += d.shot_point.position * (
 		Vector2(-1, 1) if d.drone.flip_h else Vector2.ONE)
-	
 	bullet_spawner.spawn_bullet_from_bullet(
 		bullet, 
 		pos,

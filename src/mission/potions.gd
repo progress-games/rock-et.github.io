@@ -73,6 +73,7 @@ func clean_up() -> void:
 		timer.queue_free()
 	
 	timed_out = true
+	timers.clear()
 
 func trigger_potion(potion_name: String) -> void:
 	if timed_out: return
@@ -83,10 +84,11 @@ func trigger_potion(potion_name: String) -> void:
 			var t = after(ASTEROID_STORM_INTERVAL, asteroid_spawner.spawn_new_asteroid, false)
 			after(ASTEROID_STORM_AMOUNT * ASTEROID_STORM_INTERVAL * effect_mult, t.queue_free)
 		"frenzy":
-			var v = StatManager.get_stat("mineral_value").value
+			#var v = StatManager.get_stat("mineral_value").value
 			StatManager.get_stat("mineral_value").value *= (10. * effect_mult)
 			
-			after(FRENZY_DUR, func (): StatManager.stats["mineral_value"].value = v)
+			after(FRENZY_DUR, func (): 
+				StatManager.get_stat("mineral_value").value /= (10. * effect_mult))
 		"gatling_click":
 			GameManager.autoclick_potion = 50. * effect_mult
 			
@@ -136,3 +138,5 @@ func trigger_potion(potion_name: String) -> void:
 			h.position -= (Vector2(i.size) + x) / 2
 			h.size = Vector2(i.size) + x
 			h.material.set_shader_parameter("inner", 0.47)
+	
+	AchievementManager.update(AchievementManager.A.POTIONS, timers.size())

@@ -12,6 +12,8 @@ const REWARD_DISTANCE := 35 # how far the rewards are shown from the wheel centr
 const DARK_TEXT = Color(0.18, 0.133, 0.184, 1.0)
 const LIGHT_TEXT = Color(1.0, 1.0, 1.0, 1.0)
 
+const HIDDEN_COLOUR := Color(0.18, 0.133, 0.184, 1.0)
+
 @export var win_colours: Dictionary[WheelPortion.Rarity, WheelColour]
 @export var loss_colours: Dictionary[WheelPortion.Rarity, WheelColour]
 
@@ -26,6 +28,8 @@ var current_wheel: Array[WheelPortion]
 @onready var reward_hbox: HBoxContainer = $Reward
 @onready var reroll: TextureButton = $Reroll
 @onready var wheel_centre: Sprite2D = $WheelCentre
+
+@onready var stop_spinning_button: TextureButton = $StopSpinning
 
 @onready var loss: Label = $"../Loss"
 
@@ -49,9 +53,13 @@ var daily_rerolls := 0
 
 var loss_tween: Tween
 
+var wheel_velocity: float = 0.
+
 var mineral_to_delete := 0
 
 var is_spinning := false
+
+var consecutive_ultra_rare := 0
 
 signal finished_spinning()
 
@@ -62,16 +70,47 @@ func _ready() -> void:
 		daily_rerolls = int(ceil(StatManager.get_stat("wheel_reroll").value))
 		reroll.visible = daily_rerolls > 0
 		remaining_spins = int(ceil(StatManager.get_stat("daily_spins").value))
-		spins_left_label.text = str(remaining_spins))
+		spins_left_label.text = str(remaining_spins)
+		SaveManager.update_spins(remaining_spins)
+	)
 	
 	StatManager.get_stat("wheel_reroll").upgraded.connect(
 		func ():
 			daily_rerolls = int(ceil(StatManager.get_stat("wheel_reroll").value))
 	)
 	
+	stop_spinning_button.mouse_entered.connect(
+		func ():
+			stop_spinning_button.material.set_shader_parameter("width", 1)
+			GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
+			AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
+	)
+	
+	stop_spinning_button.mouse_exited.connect(
+		func ():
+			stop_spinning_button.material.set_shader_parameter("width", 0)
+			GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
+	)
+	
+	SaveManager.loaded_save.connect(
+		func ():
+			remaining_spins = SaveManager.save.spins
+			spins_left_label.text = str(remaining_spins)
+	)
+	
+	stop_spinning_button.pressed.connect(stop_spinning)
+	
 	reward_hbox.visible = false
 	
 	set_up_lights()
+
+func stop_spinning() -> void:
+	var t = create_tween()
+	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	t.tween_property(self, "wheel_velocity", -.3, 0.5)
+	t.tween_property(self, "wheel_velocity", 0., 0.1)
+	t.finished.connect(payout)
+	stop_spinning_button.hide()
 
 func set_up_lights() -> void:
 	var wheel_radius = 1 - (WHEEL_WIDTH)
@@ -86,8 +125,8 @@ func set_up_lights() -> void:
 		wheel.add_child(new_light)
 
 func pay_for_spin() -> bool:
-	#if remaining_spins <= 0 || is_spinning: 
-		#return false
+	if remaining_spins <= 0 || is_spinning: 
+		return false
 	
 	is_spinning = true
 	
@@ -97,6 +136,7 @@ func pay_for_spin() -> bool:
 	
 	remaining_spins -= 1
 	spins_left_label.text = str(remaining_spins)
+	SaveManager.update_spins(remaining_spins)
 	
 	spin_wheel()
 	return true
@@ -104,9 +144,12 @@ func pay_for_spin() -> bool:
 func spin_wheel() -> void:
 	update_wheel_colours()
 	var t = create_tween()
-	t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	t.tween_property(wheel, "rotation", wheel.rotation + randf_range(3. * PI, 6. * PI), 2)
-	t.finished.connect(payout)
+	t.tween_property(self, "wheel_velocity", 9.9, 1.)
+	t.finished.connect(stop_spinning_button.show)
+
+	#t.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
+	#t.tween_property(wheel, "rotation", wheel.rotation + randf_range(3. * PI, 6. * PI), 2)
+	#t.finished.connect(payout)
 
 func payout() -> void:
 	reward_hbox.visible = true
@@ -121,6 +164,16 @@ func payout() -> void:
 		subtract_minerals(portion.amount, portion.reward)
 	else:
 		spawn_minerals(portion.amount, portion.reward)
+	
+	if portion.rarity == WheelPortion.Rarity.ULTRA_RARE && portion.outcome == WheelPortion.Outcome.WIN:
+		AchievementManager.unlock(AchievementManager.A.ULTRA_RARE_WIN)
+		consecutive_ultra_rare += 1
+		AchievementManager.update(AchievementManager.A.ULTRA_RARE_ROW, consecutive_ultra_rare)
+	else:
+		consecutive_ultra_rare = 0
+	
+	if portion.rarity == WheelPortion.Rarity.ULTRA_RARE && portion.outcome == WheelPortion.Outcome.LOSS:
+		AchievementManager.unlock(AchievementManager.A.ULTRA_RARE_LOSS)
 	
 	is_spinning = false
 	finished_spinning.emit()
@@ -262,7 +315,9 @@ func light_animation(portion: WheelPortion) -> void:
 	t2.start()
 	pass
 
-func _process(_d: float) -> void:
+func _process(d: float) -> void:
+	wheel.rotation += wheel_velocity * d
+	
 	if previous_rotation != wheel.rotation:
 		update_reward_labels()
 		previous_rotation = wheel.rotation
@@ -406,7 +461,7 @@ func update_wheel_colours(hovering_index: int = -1) -> void:
 	
 	if hovering_index >= 0:
 		colours[hovering_index] = Color.WHITE
-		
+	
 	wheel.material.set_shader_parameter(
 		"portion_colours", 
 		colours

@@ -17,6 +17,8 @@ const ASTEROID_FALL_DUR = .6
 
 const CLICK_BOX = preload("uid://by200eutp0c4c")
 
+const LIFE_STEAL = preload("uid://81x5d3exrqef")
+
 """
 when this is hit by a rock, take damage.
 
@@ -50,6 +52,7 @@ func _ready() -> void:
 	GameManager.added_ship_hp.connect(
 		func (a):
 			hp = min(max_hp, hp + a)
+			popup_lifesteal()
 	)
 	
 	hp = StatManager.get_stat("ship_health").value
@@ -61,6 +64,16 @@ func _ready() -> void:
 	ship.material.set_shader_parameter("hits", [])
 	bottom_fire.visible = StatManager.get_stat("ship_health").level < 5
 	top_fire.visible = StatManager.get_stat("ship_health").level < 8
+
+func popup_lifesteal() -> void:
+	var n = Sprite2D.new()
+	n.texture = LIFE_STEAL
+	add_child(n)
+	n.position = Vector2(6, -62)
+	var t = create_tween()
+	t.tween_property(n, "position:y", -94, 0.4)
+	t.tween_property(n, "modulate", Color.TRANSPARENT, 0.3)
+	t.finished.connect(n.queue_free)
 
 func fly_up() -> void:
 	show()

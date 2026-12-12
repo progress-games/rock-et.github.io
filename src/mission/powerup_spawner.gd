@@ -91,6 +91,9 @@ func powerup_hit(powerup: Powerup) -> void:
 	
 	var super_mult = 3 if powerup.super_powerup else 1
 	
+	if powerup.super_powerup:
+		AchievementManager.unlock(AchievementManager.A.SUPER_POWERUP)
+	
 	"""
 	SPEED_BOOST, # temp boost
 	DOUBLE_MINERALS, # next n minerals drop double
@@ -120,7 +123,7 @@ func powerup_hit(powerup: Powerup) -> void:
 				ClickEffectManager.ClickType.EXPLOSION,
 				powerup.position,
 				EXPLOSION_DAMAGE,
-				StatManager.get_stat("explosion_powerup").value / default_size)
+				super_mult * StatManager.get_stat("explosion_powerup").value / default_size)
 		Powerup.PowerupType.LOCK_ON:
 			for i in range(ceil(StatManager.get_stat("lock_on_powerup").value) * super_mult):
 				GameManager.lock_on_positions.append(powerup.position)

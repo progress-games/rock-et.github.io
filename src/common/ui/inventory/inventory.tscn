@@ -16,6 +16,7 @@
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="12_cqw4y"]
 [ext_resource type="Texture2D" uid="uid://qh13jl47yud6" path="res://common/ui/calendar.png" id="13_sityx"]
 [ext_resource type="Texture2D" uid="uid://34yl48cfsyio" path="res://mission/ui/day recap/next_button.png" id="14_e8ypc"]
+[ext_resource type="Texture2D" uid="uid://culg00fpwvmt5" path="res://shikoba/assets/general panel/general_panel.png" id="16_e8ypc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uamyp"]
 shader = ExtResource("7_ui1sp")
@@ -26,6 +27,7 @@ shader_parameter/threshold = 0.01
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e8ypc"]
 shader = ExtResource("8_sityx")
 shader_parameter/colour = Color(0, 0, 0, 1)
+shader_parameter/opaque = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hdwdv"]
 shader = ExtResource("12_cqw4y")
@@ -292,6 +294,56 @@ offset_top = 3.0
 offset_right = 28.0
 offset_bottom = 19.0
 text = ">>"
+horizontal_alignment = 1
+
+[node name="Drones" type="VBoxContainer" parent="Mission" unique_id=1058877606]
+visible = false
+layout_mode = 0
+offset_left = 19.0
+offset_top = 3.0
+offset_right = 92.0
+offset_bottom = 183.0
+mouse_filter = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Mission/Drones" unique_id=940544862]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Mission/Drones/MarginContainer" unique_id=1360714688]
+layout_mode = 2
+texture = ExtResource("16_e8ypc")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Mission/Drones/MarginContainer" unique_id=2078087719]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Mission/Drones/MarginContainer/MarginContainer2" unique_id=2110335041]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Mission/Drones/MarginContainer/MarginContainer2/VBoxContainer2" unique_id=118356735]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Mission/Drones/MarginContainer/MarginContainer2/VBoxContainer2/HBoxContainer" unique_id=354725280]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/default_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+theme_override_constants/underline_alpha = 0
+bbcode_enabled = true
+text = "[img]res://mission/drones/assets/body/gunner.png[/img] 200"
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="Display" type="Control" parent="." unique_id=347554156]

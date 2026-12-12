@@ -128,7 +128,7 @@ func get_value(val: String) -> Variant:
 	return values.get(val).value
 
 func update_cost() -> void:
-	cost = (cost + 20) * cost_scaling
+	cost = (cost + 20) * (cost_scaling * 0.9)
 
 func upgrade() -> void:
 	# get the things that need to be upgraded
@@ -143,3 +143,5 @@ func upgrade() -> void:
 	
 	if first_level:
 		next_level.upgrade()
+	
+	AchievementManager.update(AchievementManager.A.ITEM_LEVEL, level)

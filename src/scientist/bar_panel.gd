@@ -47,7 +47,15 @@ func _ready() -> void:
 	buttons.power.mouse_entered.connect(show_power_desc)
 	buttons.power.mouse_exited.connect(hide_power_desc)
 	
-	SaveManager.loaded_save.connect(hide_power_desc)
+	SaveManager.loaded_save.connect(
+		func ():
+			hide_power_desc()
+			var colours = ["blue", "green", "orange", "red"]
+			for c in colours:
+				if StatManager.get_stat(c + "_portion").level > 1:
+					selected_stat(c)
+					break
+	)
 	
 	selected_stat(selected_colour)
 	#GameManager.add_mineral.emit(Enums.Mineral.OLIVINE, 10000)

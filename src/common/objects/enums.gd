@@ -20,7 +20,12 @@ enum State {
 	FLOATIE,
 	AMY,
 	SPIRE,
-	REPAIRS
+	REPAIRS,
+	BAR,
+	PIZZA_SHOP,
+	UFO,
+	LILY,
+	MERGING
 }
 
 enum Tutorial {
@@ -32,7 +37,14 @@ enum Tutorial {
 	BOOST,
 	KRUOS_CLICKS,
 	EGG,
-	THRUSTER_SPEED
+	THRUSTER_SPEED,
+	CLICKY,
+	CLICK_EFFECT,
+	ALFHEIM,
+	VULCAN_DRONES,
+	MERGING,
+	GREEN_ROCK,
+	CORUNDUM
 }
 
 enum Planet {
@@ -51,7 +63,8 @@ enum MouseState {
 	HOVER_DRAG,
 	SHOVEL,
 	PICKAXE,
-	HAMMER
+	HAMMER,
+	AXE
 }
 
 enum Mineral {

@@ -76,20 +76,27 @@ const UNLOCK_PRICES := [
 @onready var selected_panel: NinePatchRect = $SelectedPanel
 
 # navigation
-@onready var back: TextureButton = $Back
-@onready var next: TextureButton = $Next
+@onready var rampage: TextureButton = $Tabs/Rampage
+@onready var precision: TextureButton = $Tabs/Precision
+@onready var chaos: TextureButton = $Tabs/Chaos
+@onready var tabs: HBoxContainer = $Tabs
 
 var selected_hotspot: HotspotManager.HotspotType = HotspotManager.HotspotType.RAMPAGE
 var unlock_amount := 5
 
 func _ready() -> void:
-	back.mouse_entered.connect(hover_control.bind(back))
-	back.mouse_exited.connect(off_hover_control.bind(back))
-	back.pressed.connect(swap_hotspot.bind(-1))
+	rampage.mouse_entered.connect(hover_control.bind(rampage))
+	rampage.mouse_exited.connect(off_hover_control.bind(rampage))
+	rampage.pressed.connect(swap_hotspot.bind(HotspotManager.HotspotType.RAMPAGE))
 	
-	next.mouse_entered.connect(hover_control.bind(next))
-	next.mouse_exited.connect(off_hover_control.bind(next))
-	next.pressed.connect(swap_hotspot.bind(1))
+	precision.mouse_entered.connect(hover_control.bind(precision))
+	precision.mouse_exited.connect(off_hover_control.bind(precision))
+	precision.pressed.connect(swap_hotspot.bind(HotspotManager.HotspotType.PRECISION))
+	
+	chaos.mouse_entered.connect(hover_control.bind(chaos))
+	chaos.mouse_exited.connect(off_hover_control.bind(chaos))
+	chaos.pressed.connect(swap_hotspot.bind(HotspotManager.HotspotType.CHAOS))
+	
 	
 	unlock_button.mouse_entered.connect(hover_control.bind(unlock_button))
 	unlock_button.mouse_exited.connect(off_hover_control.bind(unlock_button))
@@ -97,7 +104,7 @@ func _ready() -> void:
 	
 	SaveManager.loaded_save.connect(load_cans)
 	
-	swap_hotspot(0)
+	swap_hotspot(HotspotManager.HotspotType.RAMPAGE)
 
 func load_cans() -> void:
 	HotspotManager.setup_stats()
@@ -113,7 +120,7 @@ func load_cans() -> void:
 		return
 	
 	selected_hotspot = HotspotManager.unlocked_hotspots[0]
-	swap_hotspot(0)
+	swap_hotspot(HotspotManager.HotspotType.RAMPAGE)
 
 func hover_control(c: Control) -> void:
 	c.material.set_shader_parameter("width", 1)
@@ -124,9 +131,8 @@ func off_hover_control(c: Control) -> void:
 	c.material.set_shader_parameter("width", 0)
 	GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
 
-func swap_hotspot(d: int) -> void:
-	selected_hotspot = (selected_hotspot + d) % 3
-	if selected_hotspot < 0: selected_hotspot = 2
+func swap_hotspot(h: HotspotManager.HotspotType) -> void:
+	selected_hotspot = h
 	
 	if HotspotManager.is_unlocked(selected_hotspot):
 		door.hide()
@@ -158,14 +164,13 @@ func unlock_selected() -> void:
 	if !GameManager.can_afford(unlock_amount, Enums.Mineral.AMAZONITE):
 		return
 	
-	back.hide()
-	next.hide()
+	tabs.hide()
 	
 	var t = create_tween()
 	t.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	t.tween_property(door, "size:y", 0, 4.5)
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUNKER_DOOR)
-	t.finished.connect(func (): back.show(); next.show())
+	t.finished.connect(tabs.show)
 	unlock_button.disabled = true
 	HotspotManager.unlock_hotspot(selected_hotspot)
 	GameManager.add_mineral.emit(Enums.Mineral.AMAZONITE, -unlock_amount)
@@ -216,6 +221,10 @@ func generate_cans(hotspot: HotspotManager.HotspotType) -> void:
 		
 		new_can.pressed.connect(buy_can.bind(row, column))
 
+func check_last_row() -> void:
+	var last = grid_container.get_children().filter(func (x): return x.get_meta("bought", false))
+	AchievementManager.update(AchievementManager.A.HOTSPOT_CANS, last.size())
+
 func shuffled_row(h: HotspotManager.HotspotType, row: int) -> Array[int]:
 	var r = RandomNumberGenerator.new()
 	r.seed = hash(HotspotManager.HotspotType.find_key(h) + str(row * 119028731))
@@ -238,6 +247,8 @@ func buy_can(row: int, column: int) -> void:
 	
 	if !GameManager.can_afford(price, Enums.Mineral.AMAZONITE):
 		return
+	
+	check_last_row()
 	
 	GameManager.add_mineral.emit(Enums.Mineral.AMAZONITE, -price)
 	HotspotManager.upgrade_stat(selected_hotspot, can)

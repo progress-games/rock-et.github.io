@@ -7,10 +7,15 @@ var new_portion_1: WheelPortion
 var new_portion_2: WheelPortion
 var upgrade_func: Callable
 
+# who even gaf
+var uid: int
+
 func _init(args: Dictionary) -> void:
 	short_desc = args.get("short_desc", "")
 	long_desc = args.get("long_desc", "")
 	upgrade_func = args.get("upgrade_func", func (): return)
+	uid = args.get("uid")
+	if !args.has("uid"): assert(false)
 	
 	if args.has("portion_1"):
 		var p_args = args.get("portion_1")

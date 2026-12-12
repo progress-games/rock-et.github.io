@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://db66aid67t7t8" path="res://cutscenes/opening/ship_sprite_sheet.png" id="4_kkpgc"]
 [ext_resource type="Texture2D" uid="uid://bfiac52fkaf30" path="res://repairs/hammer.png" id="5_4lwk5"]
 [ext_resource type="Texture2D" uid="uid://b0dmvo11ge4lb" path="res://repairs/price_panel.png" id="6_4nhq4"]
-[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://alfheim/bar/chalkboard.png" id="7_l6g8f"]
+[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://bar/bar/chalkboard.png" id="7_l6g8f"]
 [ext_resource type="Texture2D" uid="uid://bhok4h0qrjis" path="res://repairs/repair_button.png" id="8_6gdpc"]
 [ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="9_l8f8n"]
 [ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="9_ow1wd"]

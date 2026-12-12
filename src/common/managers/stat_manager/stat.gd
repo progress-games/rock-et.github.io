@@ -99,10 +99,7 @@ func upgrade() -> void:
 	display_cost = Math.format_number_short(round(cost))
 	if is_max(): display_cost = "MAX"
 
-func update_display(suffix: bool = true) -> String:
-	if !suffix:
-		print_stack()
-	
+func update_display() -> String:
 	var v: String
 	match display_format:
 		DisplayType.CHANCE:

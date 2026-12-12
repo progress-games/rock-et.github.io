@@ -7,6 +7,10 @@ var drone_stats: DroneStats
 @onready var drone: TextureButton = $TextureButton
 @onready var matching_type: ColorRect = $MatchingType
 
+@onready var arrows: Node2D = $Arrows
+@onready var diag: Node2D = $Arrows/Diag
+@onready var straight: Node2D = $Arrows/Straight
+
 var disabled := false
 var dragging := false
 var offset: Vector2
@@ -31,13 +35,25 @@ func _ready() -> void:
 				GameManager.set_mouse_state.emit(Enums.MouseState.DEFAULT)
 			drone.material.set_shader_parameter("width", 0)
 	)
+
+func update_arrows() -> void:
+	var bonus = DroneManager.adjacency_bonuses.get(drone_stats.drone_type)
+	if !bonus: return
 	
+	
+	diag.visible = bonus.direction != AdjacencyBonus.Direction.ADJACENT
+	straight.visible = bonus.direction != AdjacencyBonus.Direction.DIAGONAL
 
 func setup_stats() -> void:
 	drone.texture_normal = DroneManager.get_drone_sprite(drone_stats.drone_type)
 	
 	level.text = str(drone_stats.level)
 	drone.tooltip_text = drone_stats.get_tooltip()
+	
+	var bonus = DroneManager.adjacency_bonuses.get(drone_stats.drone_type)
+	if !bonus: return
+	
+	drone.tooltip_text += "\n" + bonus.get_description()
 
 func start_drag() -> void:
 	if disabled: return
@@ -47,6 +63,9 @@ func start_drag() -> void:
 	dragging = true
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
 	
+	arrows.visible = DroneManager.adjacency_bonuses.has(drone_stats.drone_type)
+	if arrows.visible:
+		update_arrows()
 
 func end_drag() -> void:
 	drone.mouse_filter = Control.MOUSE_FILTER_STOP

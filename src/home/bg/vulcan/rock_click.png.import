@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://dcq0iksqii6js"
+path="res://.godot/imported/rock_click.png-11da69bc30fd5543037b8070c298d171.res"
+
+[deps]
+
+source_file="res://home/bg/vulcan/rock_click.png"
+dest_files=["res://.godot/imported/rock_click.png-11da69bc30fd5543037b8070c298d171.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

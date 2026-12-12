@@ -37,11 +37,8 @@
 [ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="35_oyoha"]
 [ext_resource type="PackedScene" uid="uid://dqkqc40kh3r3v" path="res://floatie/drone_grid.tscn" id="36_oyoha"]
 [ext_resource type="Script" uid="uid://bcgi2w3rtveep" path="res://launch/tutorial.gd" id="36_vg3jv"]
-[ext_resource type="Script" uid="uid://2w7xf6lyq2wl" path="res://launch/kruos.gd" id="36_w226x"]
-[ext_resource type="Texture2D" uid="uid://dev4ds4vu0qc5" path="res://alfheim/bar/chalkboard.png" id="37_rmktb"]
-[ext_resource type="Texture2D" uid="uid://dclwd3ldojpwk" path="res://alfheim/bar/positive_panel.png" id="38_cgop6"]
+[ext_resource type="PackedScene" uid="uid://cm47cuen3tnv7" path="res://bar/tab.tscn" id="37_sh85y"]
 [ext_resource type="Script" uid="uid://bssjvhwaaj68n" path="res://launch/drone_positions.gd" id="38_yc37v"]
-[ext_resource type="Texture2D" uid="uid://b3xn3gc6w0iea" path="res://alfheim/bar/negative_panel.png" id="39_n62l5"]
 [ext_resource type="Texture2D" uid="uid://c5ads62xp30he" path="res://floatie/assets/panels/drones.png" id="39_w226x"]
 
 [sub_resource type="Resource" id="Resource_a4pas"]
@@ -53,11 +50,6 @@ metadata/_custom_type_script = "uid://bu1bpk8187q4l"
 [sub_resource type="Resource" id="Resource_14uwm"]
 script = ExtResource("3_8s8mn")
 planets = Array[int]([0])
-metadata/_custom_type_script = "uid://bu1bpk8187q4l"
-
-[sub_resource type="Resource" id="Resource_5lb02"]
-script = ExtResource("3_8s8mn")
-planets = Array[int]([1])
 metadata/_custom_type_script = "uid://bu1bpk8187q4l"
 
 [sub_resource type="Resource" id="Resource_1s57w"]
@@ -75,6 +67,18 @@ metadata/_custom_type_script = "uid://bu1bpk8187q4l"
 script = ExtResource("3_8s8mn")
 planets = Array[int]([1])
 required_state = 10
+metadata/_custom_type_script = "uid://bu1bpk8187q4l"
+
+[sub_resource type="Resource" id="Resource_oyoha"]
+script = ExtResource("3_8s8mn")
+planets = Array[int]([1])
+required_state = 20
+requirement = 2
+metadata/_custom_type_script = "uid://bu1bpk8187q4l"
+
+[sub_resource type="Resource" id="Resource_5lb02"]
+script = ExtResource("3_8s8mn")
+planets = Array[int]([1])
 metadata/_custom_type_script = "uid://bu1bpk8187q4l"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oyoha"]
@@ -211,10 +215,11 @@ script = ExtResource("3_hnj5t")
 panels = {
 NodePath("Boost"): SubResource("Resource_a4pas"),
 NodePath("ItemSelection"): SubResource("Resource_14uwm"),
-NodePath("Kruos/PowerupSelection"): SubResource("Resource_5lb02"),
 NodePath("PotionSelection"): SubResource("Resource_1s57w"),
 NodePath("Drones"): SubResource("Resource_yc37v"),
-NodePath("Kruos"): SubResource("Resource_w226x")
+NodePath("Kruos"): SubResource("Resource_w226x"),
+NodePath("Kruos/Tab"): SubResource("Resource_oyoha"),
+NodePath("Kruos/PowerupSelection"): SubResource("Resource_5lb02")
 }
 minerals = Dictionary[int, int]({
 0: 4,
@@ -479,7 +484,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PotionSelection" type="Control" parent="LogicManager" unique_id=344513556]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -54.0
@@ -789,200 +793,127 @@ layout_mode = 2
 hide_locked = true
 
 [node name="Kruos" type="HBoxContainer" parent="LogicManager" unique_id=1405341581]
-visible = false
-offset_left = -66.0
-offset_top = -3.0
-offset_right = 268.0
-offset_bottom = 40.0
-theme_override_constants/separation = -25
+offset_left = -69.0
+offset_top = -7.0
+offset_right = 250.0
+offset_bottom = 120.0
 alignment = 1
-script = ExtResource("36_w226x")
 
-[node name="ActiveDrinks" type="VBoxContainer" parent="LogicManager/Kruos" unique_id=1587006282]
-visible = false
-custom_minimum_size = Vector2(160, 0)
+[node name="Tab" parent="LogicManager/Kruos" unique_id=2128660792 instance=ExtResource("37_sh85y")]
 layout_mode = 2
-theme = ExtResource("35_oyoha")
+alignment = 1
 
-[node name="Title" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks" unique_id=768788979]
+[node name="PowerupSelection" type="HBoxContainer" parent="LogicManager/Kruos" unique_id=734642404]
 layout_mode = 2
 size_flags_horizontal = 4
-
-[node name="NinePatchRect" type="NinePatchRect" parent="LogicManager/Kruos/ActiveDrinks/Title" unique_id=17978595]
-layout_mode = 2
-texture = ExtResource("37_rmktb")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks/Title" unique_id=1903266941]
-layout_mode = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 3
-
-[node name="Label" type="Label" parent="LogicManager/Kruos/ActiveDrinks/Title/MarginContainer" unique_id=1736587613]
-layout_mode = 2
-text = "active drink effects"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="LogicManager/Kruos/ActiveDrinks" unique_id=280495905]
-layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("35_oyoha")
 alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer" unique_id=1542474630]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer" unique_id=565096655]
-layout_mode = 2
-texture = ExtResource("38_cgop6")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer" unique_id=915704654]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer/MarginContainer" unique_id=752788196]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme = ExtResource("35_oyoha")
-fit_content = true
-autowrap_mode = 2
-
-[node name="MarginContainer2" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer" unique_id=738105782]
-layout_mode = 2
-
-[node name="NinePatchRect" type="NinePatchRect" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer2" unique_id=1667955318]
-layout_mode = 2
-texture = ExtResource("39_n62l5")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer2" unique_id=1698438012]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="RichTextLabel" type="RichTextLabel" parent="LogicManager/Kruos/ActiveDrinks/HBoxContainer/MarginContainer2/MarginContainer" unique_id=649536643]
-clip_contents = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme = ExtResource("35_oyoha")
-fit_content = true
-
-[node name="PowerupSelection" type="Control" parent="LogicManager/Kruos" unique_id=1200798513]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-theme = ExtResource("35_oyoha")
 script = ExtResource("14_hiyrm")
 
-[node name="Powerups" type="NinePatchRect" parent="LogicManager/Kruos/PowerupSelection" unique_id=1294436479]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 23.0
-offset_right = 79.0
-offset_bottom = 101.0
+[node name="Powerups" type="MarginContainer" parent="LogicManager/Kruos/PowerupSelection" unique_id=2124489578]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Powerups" type="NinePatchRect" parent="LogicManager/Kruos/PowerupSelection/Powerups" unique_id=1294436479]
+layout_mode = 2
 texture = ExtResource("14_14uwm")
 patch_margin_left = 5
 patch_margin_top = 5
 patch_margin_right = 5
 patch_margin_bottom = 5
 
-[node name="GridContainer" type="GridContainer" parent="LogicManager/Kruos/PowerupSelection/Powerups" unique_id=1622192323]
-layout_mode = 0
-offset_left = 7.0
-offset_top = 7.0
-offset_right = 45.0
-offset_bottom = 83.0
+[node name="MarginContainer2" type="MarginContainer" parent="LogicManager/Kruos/PowerupSelection/Powerups" unique_id=1380658290]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2" unique_id=1622192323]
+layout_mode = 2
 columns = 2
 
-[node name="TextureRect" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=499747470]
+[node name="TextureRect" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=499747470]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect2" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=1653254894]
+[node name="TextureRect2" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=1653254894]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect3" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=1874764560]
+[node name="TextureRect3" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=1874764560]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect4" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=885091408]
+[node name="TextureRect4" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=885091408]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect5" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=1433993217]
+[node name="TextureRect5" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=1433993217]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect6" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=723077786]
+[node name="TextureRect6" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=723077786]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="TextureRect7" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/GridContainer" unique_id=757747504]
+[node name="TextureRect7" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Powerups/MarginContainer2/GridContainer" unique_id=757747504]
 layout_mode = 2
 texture = ExtResource("17_yc37v")
 stretch_mode = 3
 
-[node name="Capacity" type="NinePatchRect" parent="LogicManager/Kruos/PowerupSelection" unique_id=929540169]
-layout_mode = 0
-offset_left = 87.0
-offset_top = 21.0
-offset_right = 116.0
-offset_bottom = 103.0
+[node name="Capacity" type="MarginContainer" parent="LogicManager/Kruos/PowerupSelection" unique_id=120733291]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Capacity" type="NinePatchRect" parent="LogicManager/Kruos/PowerupSelection/Capacity" unique_id=929540169]
+layout_mode = 2
 texture = ExtResource("14_14uwm")
 patch_margin_left = 5
 patch_margin_top = 5
 patch_margin_right = 5
 patch_margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LogicManager/Kruos/PowerupSelection/Capacity" unique_id=1507070463]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 7.0
-offset_right = 18.0
-offset_bottom = 63.0
+[node name="MarginContainer2" type="MarginContainer" parent="LogicManager/Kruos/PowerupSelection/Capacity" unique_id=1680139443]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2" unique_id=1507070463]
+layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="TextureRect" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/VBoxContainer" unique_id=207497008]
+[node name="TextureRect" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2/VBoxContainer" unique_id=207497008]
 layout_mode = 2
 texture = ExtResource("24_85kov")
 stretch_mode = 3
 
-[node name="TextureRect2" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/VBoxContainer" unique_id=1105173267]
+[node name="TextureRect2" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2/VBoxContainer" unique_id=1105173267]
 layout_mode = 2
 texture = ExtResource("24_85kov")
 stretch_mode = 3
 
-[node name="TextureRect3" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/VBoxContainer" unique_id=2085182048]
+[node name="TextureRect3" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2/VBoxContainer" unique_id=2085182048]
 layout_mode = 2
 texture = ExtResource("24_85kov")
 stretch_mode = 3
 
-[node name="TextureRect4" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/VBoxContainer" unique_id=243874661]
+[node name="TextureRect4" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2/VBoxContainer" unique_id=243874661]
 layout_mode = 2
 texture = ExtResource("24_85kov")
 stretch_mode = 3
 
-[node name="TextureRect5" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/VBoxContainer" unique_id=1868665714]
+[node name="TextureRect5" type="TextureRect" parent="LogicManager/Kruos/PowerupSelection/Capacity/MarginContainer2/VBoxContainer" unique_id=1868665714]
 layout_mode = 2
 texture = ExtResource("24_85kov")
 stretch_mode = 3

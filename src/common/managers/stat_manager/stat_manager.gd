@@ -9,8 +9,8 @@ add additional logic for which stats to use when
 
 const STALL_LEVELS = [
 	"item capacity during your flights can be upgraded",
-	"ayi sells potions",
 	"ayi comes every 2 days instead of every 3",
+	"ayi sells potions",
 	"items and potions can be rolled once",
 	"items can be sold in groups of up to 5",
 	"max level!"
@@ -39,22 +39,26 @@ func _set_base_stats() -> void:
 	var methods = {
 		"fuel_capacity": func(u): 
 				u.value = (u.value + 2) * 1.05
-				u.cost = (u.cost + 20) * 1.16,
+				u.cost = (u.cost + 20) * 1.08,
 		"thruster_speed": func(u): 
-				u.value += 1 + floor(u.level / 10)
-				u.cost = (u.cost + 22) * 1.16,
+				u.value += 1
+				if u.level < 17:
+					u.value += floor(u.level / 7)
+				else:
+					u.value += floor(u.level / 10)
+				u.cost = (u.cost + 22) * 1.1,
 		"mineral_value": func(u): 
 				u.value = (u.value + 0.1)
-				u.cost = (u.cost + 55) * 1.5,
+				u.cost = (u.cost + 55) * 1.4,
 
 		"hit_size": func(u): 
 				u.value = (u.value + 0.1)
-				u.cost = (u.cost + 28) * 1.7,
+				u.cost = (u.cost + 28) * 1.6,
 		
 		"hit_strength": 
 			 func(u): 
 				u.value = (u.value + 0.1)
-				u.cost = (u.cost + 23) * 1.65,
+				u.cost = (u.cost + 23) * 1.4,
 		
 		"more_asteroids": 
 			 func(u): 
@@ -79,7 +83,7 @@ func _set_base_stats() -> void:
 				u.cost = (u.cost + 30) * 1.5,
 		
 		"red_power": func(u): 
-				u.value += 1
+				u.value += 2
 				u.cost = (u.cost + 50) * 2,
 		"red_portion": func(u): 
 				u.cost *= 1.3,
@@ -93,8 +97,8 @@ func _set_base_stats() -> void:
 		"orange_portion": func(u): 
 				u.cost *= 1.5,
 		"orange_yield": func(u): 
-				u.value = (u.value + 0.2) * 1.1
-				u.cost = (u.cost + 15) * 1.6,
+				u.value = (u.value + 0.2) * 1.2
+				u.cost = (u.cost + 15) * 1.3,
 		
 		"green_power": func(u): 
 				u.value += 1
@@ -102,17 +106,17 @@ func _set_base_stats() -> void:
 		"green_portion": func(u): 
 				u.cost *= 1.5,
 		"green_yield": func(u): 
-				u.value = (u.value + 0.2) * 1.05
-				u.cost = (u.cost + 25) * 1.55,
+				u.value = (u.value + 0.2) * 1.1
+				u.cost = (u.cost + 25) * 1.2,
 		
 		"blue_power": func(u): 
 				u.value += 1
 				u.cost = (u.cost + 5) * 1.3,
 		"blue_portion": func(u): 
-				u.cost *= 1.8,
+				u.cost *= 1.6,
 		"blue_yield": func(u): 
-				u.value = (u.value + 0.5) * 1.05
-				u.cost = (u.cost + 60) * 1.6,
+				u.value = (u.value + 0.4) * 1.1
+				u.cost = (u.cost + 60) * 1.2,
 		
 		"bar_replenish": func(u): 
 				u.value = (u.value + 0.0005) * 1.05
@@ -123,13 +127,13 @@ func _set_base_stats() -> void:
 		
 		"boost_distance": func(u):
 				u.value += 0.1
-				u.cost = (u.cost + 100) * 1.25,
+				u.cost = (u.cost + 50) * 2.,
 		"armour": func(u):
 				u.value -= 0.3
-				u.cost = (u.cost + 30) * 1.3,
+				u.cost = (u.cost + 45) * 1.3,
 		"boost_discount": func(u): 
 				u.value += 0.1
-				u.cost = (u.cost + 35) * 1.4,
+				u.cost = (u.cost + 35) * 1.5,
 		
 		"powerup_spawn_rate": func(u): 
 				u.value -= 0.1
@@ -139,7 +143,7 @@ func _set_base_stats() -> void:
 				u.cost = (u.cost + 30) * 1.4,
 		"unlocked_powerups": func (u):
 				u.value += 1
-				u.cost = (u.cost + 8) * 1.35,
+				u.cost = (u.cost + 8) * 1.25,
 		
 		# in use powerups
 		"snow_trail_powerup": func(u): 
@@ -191,7 +195,7 @@ func _set_base_stats() -> void:
 		
 		"item_capacity": func (u):
 				u.value += 1
-				u.cost = (u.cost * 2) + 50,
+				u.cost = (u.cost * 1.5) + 50,
 		"potion_capacity": func (u):
 				u.value += 1
 				u.cost *= 2,
@@ -203,24 +207,37 @@ func _set_base_stats() -> void:
 				u.value += 0.25
 				u.cost *= 1.35,
 		"click_boost": func (u):
-				u.value = (u.value + 1) * 1.1
-				u.cost = (u.cost + 20) * 1.3,
+				u.value = (u.value + 1) * 1.2
+				u.cost = (u.cost + 20) * 1.7,
 		
 		"shard_ability": func (_u): 
 				pass,
 		"shard_chance": func (u):
 				u.value += 0.05
-				u.cost = (u.cost + 5) * 1.4,
+				u.cost = (u.cost + 5) * 2.,
 		"shard_amount": func (u):
 				u.value += 1
-				u.cost = (u.cost + 3) * 1.6,
+				u.cost = (u.cost + 3) * 1.9,
 		"shard_pierce": func (u):
 				u.value += 1
 				u.cost = (u.cost + 30) * 1.8,
 		
 		"wheel_level": func (u):
-				if u.level > 2: u.cost = (u.cost + 10) * 1.25
-				else: u.cost += 5
+				u.cost = (u.cost + 10) * 1.3
+				u.value += 1,
+		"loss_chance": func (u):
+				u.value += .1,
+		"daily_spins": func (u):
+				u.value += 1,
+		"loss_subtraction": func (u):
+				u.value += 10,
+		"win_width": func (u):
+				u.value += .2,
+		"ultra_rare_chance": func (u):
+				u.value *= 2,
+		"coin_conversion": func (u):
+				u.value += .5,
+		"common_multiplier": func (u):
 				u.value += 1,
 		
 		"stall_level": func (u):
@@ -240,7 +257,7 @@ func _set_base_stats() -> void:
 				u.value += 1,
 		
 		"ship_health": func (u):
-				u.cost = [5, 153, 478, 1280, 3470, 7540, 14240, 22290, 100020, 30620, 999999][u.level - 1]
+				u.cost = [5, 153, 478, 1280, 2470, 4540, 9240, 12290, 25000, 30620, 999999][u.level - 1]
 				u.value = (u.value + 30) * 1.5
 				if u.is_max():
 					u.value = 999999
@@ -257,7 +274,9 @@ func _set_base_stats() -> void:
 				u.value += 1,
 		"pickaxe_damage": func (u):
 				u.cost = (u.cost + 45) * 2.
-				u.value += 1,
+				u.value += 1
+				if u.is_max():
+					u.value += 2,
 		"merge_duration": func (u):
 				u.cost = (u.cost + 4) * 1.8
 				u.value -= 0.5,
@@ -297,7 +316,9 @@ func _set_base_stats() -> void:
 		"dp_lightning_chance": func (u):
 				u.value += 0.05,
 		"dp_tephra_chance": func (u):
-				u.value += 0.05
+				u.value += 0.05,
+		"dp_ghost_ammo": func (u):
+				u.value += 0.05,
 	}
 	
 	for n in export_stats.keys():
@@ -366,6 +387,21 @@ func upgrade_stat(stat_name: String) -> void:
 	if stat_name.find("portion") != -1: portions_changed = true;
 	stats[stat_name].upgrade()
 	stat_upgraded.emit(stats[stat_name])
+	
+	AchievementManager.update(AchievementManager.A.MINERAL_VALUE, [
+		"mineral_value",
+		"thruster_speed",
+		"fuel_capacity"].all(func (x): return StatManager.get_stat(x).is_max())
+	)
+	
+	match stat_name:
+		"red_portion":
+			AchievementManager.unlock(AchievementManager.A.RED_PORTION)
+		"stall_level":
+			AchievementManager.update(AchievementManager.A.MERCHANT, stats[stat_name].level)
+		"ship_health":
+			if !stats[stat_name].is_max(): return
+			AchievementManager.unlock(AchievementManager.A.FULLY_REPAIR)
 
 ## damage, size, mineral
 func get_portion_power(colour: String, stat: String, next = false) -> float:

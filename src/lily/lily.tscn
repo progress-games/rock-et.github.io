@@ -1,0 +1,417 @@
+[gd_scene format=3 uid="uid://2ex60rcjma5i"]
+
+[ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="1_1b0e1"]
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_e02pm"]
+[ext_resource type="Script" uid="uid://3qbaeidb8fds" path="res://lily/lily.gd" id="2_w10nv"]
+[ext_resource type="Script" uid="uid://pmxh65kopxuk" path="res://lily/adjacency_bonus.gd" id="3_w10nv"]
+[ext_resource type="Texture2D" uid="uid://c5ads62xp30he" path="res://floatie/assets/panels/drones.png" id="4_o4j3i"]
+[ext_resource type="Texture2D" uid="uid://dee64irx1c25y" path="res://alfheim/wheel/upgrading/stat_panel.png" id="6_y1u5e"]
+[ext_resource type="Texture2D" uid="uid://dvk74dosckya2" path="res://amy/drone_panel.png" id="7_tx5dq"]
+[ext_resource type="Texture2D" uid="uid://cbqxiuneflqcx" path="res://scientist/assets/price_hover.png" id="8_dqks4"]
+[ext_resource type="Texture2D" uid="uid://betwr61mm7fcg" path="res://common/minerals/chromium.png" id="9_gvkch"]
+[ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="10_o4j3i"]
+[ext_resource type="Texture2D" uid="uid://c81lxf0tfk1w" path="res://amy/unlock.png" id="10_xqa84"]
+[ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="11_w10nv"]
+[ext_resource type="Texture2D" uid="uid://7to57k4n0ka7" path="res://lily/full.png" id="13_dqks4"]
+[ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="14_gvkch"]
+[ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="15_xqa84"]
+[ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="16_olfuw"]
+
+[sub_resource type="Resource" id="Resource_o4j3i"]
+script = ExtResource("3_w10nv")
+direction = 1
+description = "+1 damage"
+stat = 2
+value = 3.999999999999988
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_8f6mh"]
+script = ExtResource("3_w10nv")
+direction = 1
+description = "+50% accuracy"
+stat = 3
+value = 0.4999999999999985
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_y1u5e"]
+script = ExtResource("3_w10nv")
+direction = 2
+description = "+1.5 fire rate"
+value = 1.4999999999999956
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_tx5dq"]
+script = ExtResource("3_w10nv")
+description = "+0.2 burn damage per second"
+stat = 9
+value = 0.4999999999999985
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_dqks4"]
+script = ExtResource("3_w10nv")
+direction = 1
+description = "+100px/s bullet speed"
+stat = 6
+value = 99.9999999999997
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_gvkch"]
+script = ExtResource("3_w10nv")
+description = "+20% explosion chance"
+stat = 12
+value = 0.1999999999999994
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_xqa84"]
+script = ExtResource("3_w10nv")
+direction = 1
+description = "+50% double shot chance"
+stat = 17
+value = 0.4999999999999985
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_olfuw"]
+script = ExtResource("3_w10nv")
+direction = 2
+description = "+30 ammo"
+stat = 1
+value = 29.99999999999991
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_moo1e"]
+script = ExtResource("3_w10nv")
+direction = 1
+description = "+10% homing strength"
+stat = 15
+value = 0.0999999999999997
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="Resource" id="Resource_2r0jd"]
+script = ExtResource("3_w10nv")
+description = "+3 pierce"
+stat = 4
+value = 2.999999999999991
+metadata/_custom_type_script = "uid://pmxh65kopxuk"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f6mh"]
+shader = ExtResource("10_o4j3i")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_1ruww"]
+script = ExtResource("15_xqa84")
+text = "ew. no."
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_47ksq"]
+script = ExtResource("15_xqa84")
+text = "oh my god! cupcake :)"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_xn1ng"]
+script = ExtResource("16_olfuw")
+player = "you're welcome!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_uyyj5"]
+script = ExtResource("16_olfuw")
+player = "hmm"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_jl36v"]
+script = ExtResource("15_xqa84")
+text = "sunscreen!"
+options = Array[ExtResource("16_olfuw")]([SubResource("Resource_uyyj5")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_dub5v"]
+script = ExtResource("16_olfuw")
+player = "how are you not melting?"
+response = SubResource("Resource_jl36v")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_o4sui"]
+script = ExtResource("15_xqa84")
+text = "thanks! yum!"
+options = Array[ExtResource("16_olfuw")]([SubResource("Resource_xn1ng"), SubResource("Resource_dub5v")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_p6unh"]
+script = ExtResource("16_olfuw")
+player = "oh cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_bfgx5"]
+script = ExtResource("15_xqa84")
+text = "i can help improve your drones"
+options = Array[ExtResource("16_olfuw")]([SubResource("Resource_p6unh")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_mt1iy"]
+script = ExtResource("16_olfuw")
+player = "nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_mxf0e"]
+script = ExtResource("15_xqa84")
+text = "you can unlock adjacency bonuses"
+options = Array[ExtResource("16_olfuw")]([SubResource("Resource_mt1iy")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_gcin6"]
+script = ExtResource("16_olfuw")
+player = "that's pretty cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_vvqg1"]
+script = ExtResource("15_xqa84")
+text = "when equipping drones, they'll enhance nearby drones"
+options = Array[ExtResource("16_olfuw")]([SubResource("Resource_gcin6")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_qle8l"]
+script = ExtResource("15_xqa84")
+text = "yeah! use your chromium to unlock the bonuses! have fun :)"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[node name="Lily" type="Control" unique_id=2115100551]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_e02pm")
+script = ExtResource("2_w10nv")
+adjacency_bonuses = Dictionary[int, ExtResource("3_w10nv")]({
+0: SubResource("Resource_o4j3i"),
+1: SubResource("Resource_8f6mh"),
+2: SubResource("Resource_y1u5e"),
+3: SubResource("Resource_tx5dq"),
+4: SubResource("Resource_dqks4"),
+5: SubResource("Resource_gvkch"),
+6: SubResource("Resource_xqa84"),
+7: SubResource("Resource_olfuw"),
+8: SubResource("Resource_moo1e"),
+9: SubResource("Resource_2r0jd")
+})
+
+[node name="BG" parent="." unique_id=735144602 instance=ExtResource("1_1b0e1")]
+layout_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1331881542]
+visible = false
+layout_mode = 0
+offset_left = 69.0
+offset_top = 40.0
+offset_right = 123.0
+offset_bottom = 118.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=1080761959]
+layout_mode = 2
+texture = ExtResource("4_o4j3i")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer" unique_id=2034991415]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/MarginContainer2" unique_id=456503671]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="TextureRect" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=2075791189]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=1626691839]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=1161017401]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=822620039]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=71156635]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect6" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=187787796]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect7" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=2039422073]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect8" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=383477703]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect9" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=406851486]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="TextureRect10" type="TextureButton" parent="MarginContainer/MarginContainer2/GridContainer" unique_id=2107093901]
+custom_minimum_size = Vector2(10, 12)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=334780416]
+visible = false
+layout_mode = 0
+offset_left = 146.0
+offset_top = 35.0
+offset_right = 304.0
+offset_bottom = 119.0
+
+[node name="Name" type="MarginContainer" parent="VBoxContainer" unique_id=32931981]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/Name" unique_id=1627809362]
+layout_mode = 2
+texture = ExtResource("6_y1u5e")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/Name" unique_id=1553380302]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/Name/MarginContainer2" unique_id=1779623331]
+layout_mode = 2
+text = "gunner"
+
+[node name="Description" type="MarginContainer" parent="VBoxContainer" unique_id=333925530]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/Description" unique_id=1431043219]
+layout_mode = 2
+texture = ExtResource("7_tx5dq")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/Description" unique_id=649116519]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/Description/MarginContainer2" unique_id=1444876892]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1667496988]
+layout_mode = 2
+alignment = 1
+
+[node name="Price" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=308442059]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/HBoxContainer/Price" unique_id=367983195]
+layout_mode = 2
+texture = ExtResource("8_dqks4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Price" unique_id=1811433987]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Price/MarginContainer3" unique_id=968633241]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Price/MarginContainer3/HBoxContainer" unique_id=732380151]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/Price/MarginContainer3/HBoxContainer" unique_id=764207338]
+layout_mode = 2
+texture = ExtResource("9_gvkch")
+stretch_mode = 3
+
+[node name="Unlock" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1327598608]
+material = SubResource("ShaderMaterial_8f6mh")
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("10_xqa84")
+
+[node name="CloseTab" parent="." unique_id=1859496021 instance=ExtResource("11_w10nv")]
+layout_mode = 0
+offset_left = 283.0
+offset_top = 5.0
+offset_right = 315.0
+offset_bottom = 37.0
+
+[node name="Full" type="TextureRect" parent="." unique_id=1047550363]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 121.0
+offset_right = 73.0
+offset_bottom = 175.0
+texture = ExtResource("13_dqks4")
+
+[node name="SpeechBubbleLocked" parent="." unique_id=366315583 instance=ExtResource("14_gvkch")]
+visible = false
+layout_mode = 0
+offset_left = 62.0
+offset_top = 18.0
+offset_right = 292.0
+offset_bottom = 82.0
+text_lines = Array[ExtResource("15_xqa84")]([SubResource("Resource_1ruww")])
+flipped = true
+person = 9
+
+[node name="SpeechBubbleUnlocked" parent="." unique_id=2122979743 instance=ExtResource("14_gvkch")]
+visible = false
+layout_mode = 0
+offset_left = 62.0
+offset_top = 18.0
+offset_right = 292.0
+offset_bottom = 82.0
+text_lines = Array[ExtResource("15_xqa84")]([SubResource("Resource_47ksq"), SubResource("Resource_o4sui"), SubResource("Resource_bfgx5"), SubResource("Resource_mxf0e"), SubResource("Resource_vvqg1"), SubResource("Resource_qle8l")])
+flipped = true
+person = 9

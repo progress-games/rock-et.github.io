@@ -45,10 +45,12 @@ func get_mineral_value() -> float:
 	var v = 1.
 	v *= StatManager.get_stat("mineral_value").value
 	v *= GameManager.get_item_stat("fortified", "mineral_multiplier")
+	v *= (GameManager.get_pizza_stat("al taglio") + 1)
+	v *= DrinksManager.get_stat(DrinkModifier.ModifyingStat.MINERAL_VALUE)
 	
 	if GameManager.using_hitbar:
 		v *= StatManager.get_portion_power(GameManager.player.hit_strength, "mineral")
-	
+	AchievementManager.updatef(AchievementManager.A.MINERAL_MULTIPLIER, v) 
 	#if GameManager.powerup_modifiers[Powerup.PowerupType.DOUBLE_MINERALS] > 0:
 		#v *= 2.
 		#GameManager.powerup_modifiers[Powerup.PowerupType.DOUBLE_MINERALS] -= 1

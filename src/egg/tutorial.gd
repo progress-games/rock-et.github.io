@@ -71,11 +71,13 @@ func next_line() -> void:
 	label.text = ""
 	
 	var t = create_tween()
-	t.tween_property(label, "text", text, text.length() * 0.03)
+	t.tween_property(label, "text", text, text.length() * 0.015)
+	AudioManager.start_text()
 	t.finished.connect(
 		func ():
 			var n = Timer.new()
 			n.timeout.connect(func (): next.show(); n.queue_free())
 			add_child(n)
 			n.start(0.2)
+			AudioManager.stop_text()
 	)

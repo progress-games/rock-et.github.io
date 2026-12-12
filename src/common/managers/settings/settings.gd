@@ -13,7 +13,8 @@ const DEFAULTS := {
 	SettingType.POTION_CONTROLLER_BINDINGS: [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_B],
 	SettingType.USING_CONTROLLER: false,
 	SettingType.EXCHANGE_TICK_RATE: 0.1,
-	SettingType.ERUPTION_SIZE: 1.
+	SettingType.ERUPTION_SIZE: 1.,
+	SettingType.UNLOCKED_NG: false,
 }
 
 enum SettingType {
@@ -29,7 +30,8 @@ enum SettingType {
 	POTION_CONTROLLER_BINDINGS,
 	USING_CONTROLLER,
 	EXCHANGE_TICK_RATE,
-	ERUPTION_SIZE
+	ERUPTION_SIZE,
+	UNLOCKED_NG
 }
 
 var values: Dictionary[SettingType, Variant]

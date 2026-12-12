@@ -20,6 +20,8 @@ const LOCKED_COLOUR := Color(0.608, 0.671, 0.698, 1.0)
 const UNLOCKED_COLOUR := Color(0.569, 0.859, 0.412, 1.0)
 const PRICE_DUR := 0.15
 
+@onready var completed: NinePatchRect = $Completed
+
 @onready var desc := $RichTextLabel
 @onready var price_rect := $Price
 @onready var price := $Price/HBoxContainer/Label
@@ -61,6 +63,7 @@ var level: int = 0
 
 func _ready() -> void:
 	texture = TILE_TEX[click_type]
+	completed.material = completed.material.duplicate()
 	var display_operation = "+" if operation == ClickEffectManager.UpgradeType.ADD else "x"
 	
 	if click_type == ClickEffectManager.ClickType.CLICKS:
@@ -90,25 +93,19 @@ func _ready() -> void:
 	mouse_entered.connect(func (): $Outline.visible = true)
 	mouse_exited.connect(func (): $Outline.visible = false)
 
-func update_modulate() -> void:
-	if dependencies.size() == 0 || dependencies.all(func (x): return x.level == x.levels):
-		modulate = Color.WHITE
-	else:
-		modulate = Color.WHITE#(1, 1, 1, 0.5)
-
 func set_base_price(p: float) -> void:
 	base_price = p
 	current_price = base_price
 	for i in range(level): current_price *= price_scaling
 	price.text = str(int(current_price))
+	price_rect.add_theme_stylebox_override("panel", price_rect.get_theme_stylebox("panel").duplicate())
 	update_price_tex()
-	update_modulate()
 
 func get_symbol(s: ClickEffectManager.StatType) -> String:
-	return "[img=center,center]" + PATH + ClickEffectManager.StatType.find_key(s).to_lower() + ".png[/img]"
+	return " [img=center,center]" + PATH + ClickEffectManager.StatType.find_key(s).to_lower() + ".png[/img]"
 
 func get_click_type(s: ClickEffectManager.ClickType) -> String:
-	return "[img=center,center]" + PATH + ClickEffectManager.ClickType.find_key(s).to_lower() + ".png[/img]"
+	return " [img=center,center]" + PATH + ClickEffectManager.ClickType.find_key(s).to_lower() + ".png[/img]"
 
 func format_val() -> String:
 	if decimal_places == 0: return str(int(round(value)))
@@ -131,11 +128,13 @@ func update_price_tex() -> void:
 func on_hover() -> void:
 	$Outline.visible = true
 	
-	update_price_tex()
-	price_rect.show()
-	
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.HOVER)
 	GameManager.set_mouse_state.emit(Enums.MouseState.HOVER)
+	
+	if level == levels || modulate != Color.WHITE: return
+	
+	update_price_tex()
+	price_rect.show()
 	
 	if tweens.price: tweens.price.kill()
 	
@@ -174,6 +173,16 @@ func unlock() -> void:
 	current_price = ceil(current_price * price_scaling)
 	price.text = str(int(current_price)) if level != levels else "max"
 	update_price_tex()
+	
+	if level == levels:
+		max_out()
+
+func max_out() -> void:
+	var t = create_tween()
+	t.tween_method(update_completed, 0., 1., .7)
+
+func update_completed(p: float) -> void:
+	completed.material.set_shader_parameter("progress", p)
 
 func play_error_tween() -> void:
 	if tweens.position: tweens.position.kill()

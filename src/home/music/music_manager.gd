@@ -25,8 +25,9 @@ var volume2_tween: Tween
 @onready var ambience: AudioStreamPlayer2D = $"../Background/Dyrt/Sky/Ground/Ambience"
 
 func _ready() -> void:
-	AudioServer.add_bus_effect(1, background_eq)
-	AudioServer.add_bus_effect(2, background_eq)
+	if AudioServer.get_bus_effect_count(1) < 1:
+		AudioServer.add_bus_effect(1, background_eq)
+		AudioServer.add_bus_effect(2, background_eq)
 	
 	ambience.stop()
 	main_music.stop()
@@ -47,9 +48,9 @@ func volume_changed(s, v) -> void:
 	if s == Settings.SettingType.AMBIENCE_VOLUME: ambience.volume_db = Math.l_to_d(v / 100.)
 
 func state_changed(s: Enums.State) -> void:
-	if s != Enums.State.OPENING && !ambience.playing: 
+	if s != Enums.State.OPENING && !ambience.playing && ambience.is_inside_tree(): 
 		ambience.play()
-	if s != Enums.State.OPENING && !main_music.playing: 
+	if s != Enums.State.OPENING && !main_music.playing && main_music.is_inside_tree(): 
 		main_music.play()
 	
 	AudioServer.set_bus_effect_enabled(1, 0, s not in non_background_states)

@@ -10,7 +10,7 @@ const WHITE_OUTLINE = preload("uid://dstl4edni51y1")
 @onready var collect: Button = $FlipGame/Collect
 
 @onready var rewards_panel: VBoxContainer = $VBoxContainer
-@onready var rewards_hbox: HBoxContainer = $VBoxContainer/Rewards/MarginContainer2/VBoxContainer/Drones
+@onready var rewards_hbox: GridContainer = $VBoxContainer/Rewards/MarginContainer2/VBoxContainer/Drones
 @onready var nothing_reward: Label = $VBoxContainer/Rewards/MarginContainer2/VBoxContainer/Nothing
 
 var grid_size = Vector2(2, 2)
@@ -28,6 +28,12 @@ var rewards: Array[int]
 
 var first := false
 var second := false
+
+@onready var tutorial_bg: ColorRect = $TutorialBG
+@onready var tutorial: MarginContainer = $Tutorial
+@onready var tut_1: RichTextLabel = $Tutorial/MarginContainer2/VBoxContainer2/Label
+@onready var tut_2: RichTextLabel = $Tutorial/MarginContainer2/VBoxContainer2/Label2
+@onready var next: Button = $Tutorial/MarginContainer2/VBoxContainer2/Next
 
 signal collected
 
@@ -62,6 +68,50 @@ func reset() -> void:
 	
 	generate_rewards()
 	setup_rocks()
+	
+	if GameManager.tutorial_progress.has(Enums.Tutorial.GREEN_ROCK):
+		return
+	
+	var is_rare = func (x: FlipRock): 
+		return DroneManager.get_drone_rarity(x.drone_type) != DroneManager.Rarity.COMMON
+	
+	if rock_grid.get_children().any(is_rare):
+		var x = Timer.new()
+		add_child(x)
+		x.timeout.connect(start_tutorial)
+		x.one_shot = true
+		x.start(1.)
+
+func start_tutorial() -> void:
+	tutorial_bg.show()
+	tutorial.show()
+	
+	var text = tut_1.text
+	tut_1.show()
+	tut_1.text = "[img color=1ebc73]res://floatie/upgrading/flip game/rock1.png[/img]"
+	var t = create_tween()
+	t.tween_property(tut_1, "text", text, 0.015 * text.length())
+	AudioManager.start_text()
+	t.finished.connect(func (): next.show(); AudioManager.stop_text())
+	
+	next.pressed.connect(
+		func ():
+			tut_1.hide()
+			tut_2.show()
+			next.hide()
+			var x = tut_2.text
+			tut_2.text = ""
+			var y = create_tween()
+			AudioManager.start_text()
+			y.tween_property(tut_2, "text", x, 0.02 * x.length())
+			y.finished.connect(func (): next.show(); AudioManager.stop_text())
+			next.pressed.connect(
+				func ():
+					GameManager.read_tutorial(Enums.Tutorial.GREEN_ROCK)
+					tutorial.hide()
+					tutorial_bg.hide(), CONNECT_ONE_SHOT
+			),
+	CONNECT_ONE_SHOT)
 
 func choose_reward() -> DroneManager.Reward:
 	# https://www.desmos.com/calculator/xinjnifwwu
@@ -165,8 +215,6 @@ func collect_rewards() -> void:
 	modulate = Color.TRANSPARENT
 	
 	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.BUTTON_DOWN)
-	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.NEW_MINERAL)
-
 
 func hit_rock(rock: FlipRock, damage: float = StatManager.get_stat("pickaxe_damage").value) -> void:
 	choose_reward()

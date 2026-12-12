@@ -45,6 +45,8 @@ var bullet_sprite: Texture2D
 var reload_timer: float = 0.
 var current_ammo: int = 0
 
+var drone_pos: DronePosition
+
 # updated by parent after requesting
 var closest_asteroid: Asteroid
 
@@ -76,6 +78,8 @@ var bauxite_chance: float
 var crit_chance: float
 var lightning_chance: float = 0.
 var freeze_chance: float = 0.
+
+var burn_dmg: float = 0.
 
 var ammo_regen := 0.
 var explosion_chance := 0.
@@ -176,12 +180,18 @@ func create_bullet() -> Bullet:
 	new_bullet.bullet_bounces = bullet_bounces
 	new_bullet.scale *= bullet_size
 	
+	new_bullet.hit_data = HitData.new()
+	
 	new_bullet.hit_data.damage_mult = damage
 	new_bullet.hit_data.bauxite_chance = bauxite_chance
 	new_bullet.hit_data.crit_chance = crit_chance
 	new_bullet.hit_data.lightning_chance_increase = lightning_chance
 	new_bullet.hit_data.lightning_damage_increase = 20.
 	new_bullet.hit_data.explosion_chance = explosion_chance
+	
+	if burn_dmg > 0.:
+		new_bullet.hit_data.burn_dur = 2.
+		new_bullet.hit_data.burn_damage = burn_dmg
 	
 	new_bullet.dealt_damage.connect(increase_dealt)
 	

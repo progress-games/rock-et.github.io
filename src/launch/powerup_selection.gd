@@ -12,8 +12,8 @@ const WHITE_OUTLINE = preload("uid://dstl4edni51y1")
 var tweens: Dictionary[Powerup.PowerupType, Tween]
 var powerups: Dictionary[Powerup.PowerupType, TextureRect]
 
-@onready var powerup_container: GridContainer = $Powerups/GridContainer
-@onready var capacity_container: VBoxContainer = $Capacity/VBoxContainer
+@onready var powerup_container: GridContainer = $Powerups/MarginContainer2/GridContainer
+@onready var capacity_container: VBoxContainer = $Capacity/MarginContainer2/VBoxContainer
 
 func _ready() -> void:
 	setup_items()
@@ -91,7 +91,7 @@ func select_powerup(p: Powerup.PowerupType) -> void:
 		rect.modulate.a = 0.5
 	else:
 		if StatManager.enabled_powerups.size() == int(ceil(StatManager.get_stat('powerup_capacity').value)):
-			select_powerup(StatManager.enabled_powerups.back())
+			select_powerup(StatManager.enabled_powerups.front())
 		rect.modulate.a = 1
 		StatManager.enabled_powerups.append(p)
 		rect.material.set_shader_parameter("width", 1)

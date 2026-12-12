@@ -23,6 +23,7 @@ var sound_effect: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.
 @export var fade_inventory: bool
 @export var popup: NodePath
 @export var popup_direction: Direction
+@export var use_new_thing: bool = true
 
 func _init() -> void:
 	if popup_direction != Direction.LEFT: popup_direction = Direction[Direction.keys().pick_random()]

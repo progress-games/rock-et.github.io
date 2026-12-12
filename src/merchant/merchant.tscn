@@ -620,7 +620,7 @@ offset_right = 9.0
 offset_bottom = 7.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("14_kxva3")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "x5"
 
 [node name="Duplicates" type="TextureRect" parent="Stall/Items/Item1" unique_id=1660135400]
@@ -658,7 +658,7 @@ offset_right = 9.0
 offset_bottom = 7.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("14_kxva3")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "x5"
 
 [node name="Duplicates" type="TextureRect" parent="Stall/Items/Item2" unique_id=1874576787]
@@ -696,7 +696,7 @@ offset_right = 9.0
 offset_bottom = 7.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("14_kxva3")
-theme_override_font_sizes/font_size = 6
+theme_override_font_sizes/font_size = 8
 text = "x5"
 
 [node name="Duplicates" type="TextureRect" parent="Stall/Items/Item3" unique_id=1323519977]

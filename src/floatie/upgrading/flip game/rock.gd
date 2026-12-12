@@ -19,7 +19,7 @@ const RARITY_COLOURS := {
 	DroneManager.Rarity.UNCOMMON: [
 		Color(0.086, 0.353, 0.298, 1.0),
 		Color(0.137, 0.565, 0.388, 1.0),
-		Color(0.118, 0.737, 0.451, 1.0)
+		Color("1ebc73ff")
 	],
 	DroneManager.Rarity.RARE: [
 		Color(0.196, 0.2, 0.325, 1.0),

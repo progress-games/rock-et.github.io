@@ -146,6 +146,7 @@ layout_mode = 2
 texture = ExtResource("14_ml8bk")
 
 [node name="Endless" type="TextureButton" parent="." unique_id=1784027757]
+visible = false
 material = SubResource("ShaderMaterial_psf43")
 layout_mode = 0
 offset_left = 259.0
@@ -157,6 +158,7 @@ theme = ExtResource("12_btdw6")
 texture_normal = ExtResource("12_psf43")
 
 [node name="WishlistPipe" type="Sprite2D" parent="." unique_id=195803471]
+visible = false
 position = Vector2(284, 53)
 texture = ExtResource("14_btdw6")
 

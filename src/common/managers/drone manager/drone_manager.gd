@@ -40,11 +40,17 @@ var upgrade_funcs: Dictionary[DroneEnums.DroneType, Array]
 var expedited_today: bool = false
 var drone_shape: DroneShape
 
+var adjacency_bonuses: Dictionary[DroneEnums.DroneType, AdjacencyBonus]
+
+var discovered_drones: Array[DroneEnums.DroneType]
+
 signal drone_added
 signal drone_removed
 @warning_ignore("unused_signal")
 signal scavenged
 signal expedited
+signal drone_discovered()
+signal added_adjacency_bonus
 
 """
 DronePosition -> DroneTile
@@ -73,11 +79,17 @@ func _ready() -> void:
 	
 	GameManager.state_changed.connect(
 		func (s: Enums.State):
+			if s == Enums.State.MISSION && GameManager.get_pizza_stat("pepperoni") > 0.:
+				random_drone()
 			if s == Enums.State.MISSION && !GameManager.player.has_discovered_state(Enums.State.FLOATIE):
 				mission_started()
 			if s != Enums.State.MISSION and equipped_drones.size() > 0:
 				mission_ended()
 	)
+
+func add_adjacency_bonus(d: DroneEnums.DroneType, b: AdjacencyBonus) -> void:
+	adjacency_bonuses.set(d, b)
+	added_adjacency_bonus.emit()
 
 func expedite() -> void:
 	expedited_today = true
@@ -96,13 +108,13 @@ func init_upgrade_funcs() -> void:
 		# COMMON
 		DroneEnums.DroneType.GUNNER: [
 			[DroneEnums.StatType.FIRE_RATE, func (v): return v + 1.],
-			[DroneEnums.StatType.DAMAGE, func (v): return (v + 3.) * 1.1],
+			[DroneEnums.StatType.DAMAGE, func (v): return (v + 3.)],
 			[DroneEnums.StatType.AMMO, func (v): return v + 4]
 		],
 		DroneEnums.DroneType.SHOTGUNNER: [
 			[DroneEnums.StatType.PIERCE, func (v): return v + 1],
 			[DroneEnums.StatType.AMMO, func (v): return v + 12],
-			[DroneEnums.StatType.DAMAGE, func (v): return (v + 2.) * 1.1],
+			[DroneEnums.StatType.DAMAGE, func (v): return (v + 2.)],
 		],
 		#UNCOMMON
 		DroneEnums.DroneType.SPRAYER: [
@@ -154,14 +166,27 @@ func init_upgrade_funcs() -> void:
 func add_new_drone(drone_type: DroneEnums.DroneType) -> void:
 	owned_drones.append(get_new_drone(drone_type))
 	drone_added.emit()
+	
+	if !discovered_drones.has(drone_type):
+		discovered_drones.append(drone_type)
+		drone_discovered.emit()
 
 func add_drone(drone: DroneStats) -> void:
 	owned_drones.append(drone)
 	drone_added.emit()
+	
+	if !discovered_drones.has(drone.drone_type):
+		discovered_drones.append(drone.drone_type)
+		drone_discovered.emit()
 
 func mission_started() -> void:
 	var drone_pos = DronePosition.new()
 	drone_pos.drone_stats = owned_drones[0]
+	equipped_drones.append(drone_pos)
+
+func random_drone() -> void:
+	var drone_pos = DronePosition.new()
+	drone_pos.drone_stats = get_new_drone(DroneEnums.DroneType.values().pick_random())
 	equipped_drones.append(drone_pos)
 
 func mission_ended() -> void:

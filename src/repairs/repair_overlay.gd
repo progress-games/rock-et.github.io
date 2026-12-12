@@ -82,6 +82,7 @@ func fix() -> void:
 	ship.material.set_shader_parameter("repair_size", 1.)
 	gpu_particles_2d.show()
 	gpu_particles_2d.emitting = true
+	AudioManager.create_audio(SoundEffect.SOUND_EFFECT_TYPE.REPAIRED)
 
 func ship_hover() -> void:
 	GameManager.set_mouse_state.emit(Enums.MouseState.HAMMER)

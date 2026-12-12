@@ -161,25 +161,14 @@ options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_bidfc"), SubReso
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_he638"]
-script = ExtResource("36_ml7rn")
-player = "hmm"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_nfcdg"]
-script = ExtResource("36_ml7rn")
-player = "children yearn for the mines"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_k6sav"]
 script = ExtResource("35_7vfwm")
-text = "11 and a half"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_he638"), SubResource("Resource_nfcdg")])
+text = "dad pays me three pennies an hour too!"
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_8fv71"]
 script = ExtResource("36_ml7rn")
-player = "how old are you?"
-response = SubResource("Resource_k6sav")
+player = "children yearn for the mines"
+response = SubResource("Resource_he638")
 metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 
 [sub_resource type="Resource" id="Resource_mi4lc"]
@@ -284,28 +273,6 @@ metadata/_custom_type_script = "uid://gp7ahdsq2b84"
 script = ExtResource("35_7vfwm")
 text = "topaz is, like, really valuable"
 options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_l2gw2")])
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_mlghm"]
-script = ExtResource("35_7vfwm")
-text = "click topaz in the mineral sidebar"
-metadata/_custom_type_script = "uid://tciv72rns5sp"
-
-[sub_resource type="Resource" id="Resource_gs2w1"]
-script = ExtResource("36_ml7rn")
-player = "how?"
-response = SubResource("Resource_mlghm")
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_s4e4d"]
-script = ExtResource("36_ml7rn")
-player = "sounds good"
-metadata/_custom_type_script = "uid://gp7ahdsq2b84"
-
-[sub_resource type="Resource" id="Resource_k3fco"]
-script = ExtResource("35_7vfwm")
-text = "now you can see the rates for topaz"
-options = Array[ExtResource("36_ml7rn")]([SubResource("Resource_gs2w1"), SubResource("Resource_s4e4d")])
 metadata/_custom_type_script = "uid://tciv72rns5sp"
 
 [sub_resource type="Resource" id="Resource_kk38p"]
@@ -544,7 +511,7 @@ offset_left = 72.0
 offset_top = 41.0
 offset_right = 302.0
 offset_bottom = 105.0
-text_lines = Array[ExtResource("35_7vfwm")]([SubResource("Resource_wlr3w"), SubResource("Resource_qwwpd"), SubResource("Resource_i5ipf"), SubResource("Resource_k3fco"), SubResource("Resource_8hc8g")])
+text_lines = Array[ExtResource("35_7vfwm")]([SubResource("Resource_wlr3w"), SubResource("Resource_qwwpd"), SubResource("Resource_i5ipf"), SubResource("Resource_8hc8g")])
 flipped = true
 
 [node name="PositionManager" parent="." unique_id=1139938543 instance=ExtResource("36_ciq73")]

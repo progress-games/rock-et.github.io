@@ -1,0 +1,737 @@
+[gd_scene format=3 uid="uid://dmory6mcboqun"]
+
+[ext_resource type="Theme" uid="uid://cr6q3vlvjjgb7" path="res://resources/theme/default_theme.tres" id="1_t57uy"]
+[ext_resource type="PackedScene" uid="uid://dao4cui0qcwt8" path="res://common/ui/bg.tscn" id="2_pladq"]
+[ext_resource type="Script" uid="uid://ufmti6aike7e" path="res://floatie/upgrading/upgrading.gd" id="3_jc2uj"]
+[ext_resource type="Texture2D" uid="uid://c5ads62xp30he" path="res://floatie/assets/panels/drones.png" id="4_pujn5"]
+[ext_resource type="PackedScene" uid="uid://dqkqc40kh3r3v" path="res://floatie/drone_grid.tscn" id="5_twk5o"]
+[ext_resource type="Texture2D" uid="uid://dxduw041yvdd6" path="res://floatie/assets/panels/merging_panel.png" id="6_5asbv"]
+[ext_resource type="Texture2D" uid="uid://doxeau38gtl1q" path="res://floatie/assets/panels/locked_slot.png" id="7_e2ltm"]
+[ext_resource type="Texture2D" uid="uid://d0jxoyqb620lu" path="res://floatie/assets/panels/upgrade_details.png" id="8_l8ssr"]
+[ext_resource type="Texture2D" uid="uid://qh13jl47yud6" path="res://common/ui/calendar.png" id="9_t4fy5"]
+[ext_resource type="Shader" uid="uid://dstl4edni51y1" path="res://common/shaders/white_outline.gdshader" id="10_i4qp4"]
+[ext_resource type="Texture2D" uid="uid://nunsc3moskds" path="res://floatie/assets/panels/start_upgrade.png" id="11_ui5xv"]
+[ext_resource type="Texture2D" uid="uid://b406onipxx1hk" path="res://floatie/assets/panels/start_upgrade_disabled.png" id="12_4pni0"]
+[ext_resource type="Shader" uid="uid://n7jdvokauekp" path="res://common/shaders/upgrade_progress.gdshader" id="13_bcplf"]
+[ext_resource type="PackedScene" uid="uid://cl5ov5nvhs82d" path="res://common/ui/close_tab/close_tab.tscn" id="14_bfvkd"]
+[ext_resource type="Texture2D" uid="uid://dvjpecuyrq2yj" path="res://merging/merge_drone.png" id="15_1wux3"]
+[ext_resource type="PackedScene" uid="uid://boextoi3git5n" path="res://common/ui/position_manager/dialogue_manager.tscn" id="16_pd0ug"]
+[ext_resource type="PackedScene" uid="uid://b02ya4qjvvv6d" path="res://common/ui/dialogue/speech_bubble.tscn" id="17_o5dlj"]
+[ext_resource type="Script" uid="uid://b7stbnudt8tpk" path="res://common/ui/position_manager/detail_node.gd" id="17_pladq"]
+[ext_resource type="Script" uid="uid://tciv72rns5sp" path="res://common/ui/dialogue/dialogue.gd" id="18_deouj"]
+[ext_resource type="Script" uid="uid://gp7ahdsq2b84" path="res://common/ui/dialogue/dialogue_option.gd" id="19_msdqq"]
+[ext_resource type="Script" uid="uid://c44q3udgcksw1" path="res://merging/merging_tutorial.gd" id="21_pujn5"]
+[ext_resource type="Texture2D" uid="uid://c6hkxwds0ic7h" path="res://exchange/assets/exchange/exchange_arrow.png" id="22_twk5o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vk62g"]
+shader = ExtResource("10_i4qp4")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 0.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_biavi"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+anti_aliasing = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4km8c"]
+shader = ExtResource("13_bcplf")
+shader_parameter/progress = -0.10000000149012
+shader_parameter/frequency = 2.5
+shader_parameter/amplitude = 0.01639999999999995
+shader_parameter/speed = 1.7965999999999946
+shader_parameter/line_width = 1.0
+shader_parameter/centre = Vector2(0, 0)
+shader_parameter/radius = 0.0
+shader_parameter/outlineColour = Color(0, 0, 0, 1)
+shader_parameter/backgroundColour = Color(0.38431373, 0.33333334, 0.39607844, 1)
+shader_parameter/waveColour = Color(0.11764706, 0.7372549, 0.4509804, 1)
+shader_parameter/lineColour = Color(0.13725491, 0.5647059, 0.3882353, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vj40q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2sydv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pn4f1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2h24f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8ef8j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1nam"]
+
+[sub_resource type="Resource" id="Resource_e2ltm"]
+script = ExtResource("17_pladq")
+speech_bubble = NodePath("../SpeechBubbleMerge")
+show_nodes = Array[NodePath]([NodePath("../Upgrading")])
+listening_state = 24
+state_amount = 1
+metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+
+[sub_resource type="Resource" id="Resource_l8ssr"]
+script = ExtResource("17_pladq")
+speech_bubble = NodePath("../SpeechBubbleExpedite")
+show_requirement = 1
+stat_name = "floatie_max"
+stat_level = 2
+metadata/_custom_type_script = "uid://b7stbnudt8tpk"
+
+[sub_resource type="Resource" id="Resource_t57uy"]
+script = ExtResource("19_msdqq")
+player = "nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_pladq"]
+script = ExtResource("18_deouj")
+text = "nuthin"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_jc2uj"]
+script = ExtResource("19_msdqq")
+player = "what does it stand for?"
+response = SubResource("Resource_pladq")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_pujn5"]
+script = ExtResource("18_deouj")
+text = "my name is BEaN"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_t57uy"), SubResource("Resource_jc2uj")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_twk5o"]
+script = ExtResource("19_msdqq")
+player = "oh cool"
+response = SubResource("Resource_pujn5")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_5asbv"]
+script = ExtResource("18_deouj")
+text = "I am FLoaTi(e)'s cousin"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_twk5o")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_uwi5y"]
+script = ExtResource("19_msdqq")
+player = "who are you?"
+response = SubResource("Resource_5asbv")
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_d1inm"]
+script = ExtResource("18_deouj")
+text = "bzzrt"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_uwi5y")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_cmdbn"]
+script = ExtResource("19_msdqq")
+player = "yeah"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_4frpu"]
+script = ExtResource("18_deouj")
+text = "you have lots of - bzzrt - drones now!"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_cmdbn")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_pr0ho"]
+script = ExtResource("19_msdqq")
+player = "cool"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_6pot2"]
+script = ExtResource("18_deouj")
+text = "you can merge drones to make them stronger"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_pr0ho")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_loqn8"]
+script = ExtResource("19_msdqq")
+player = "i'll try"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_iwi8b"]
+script = ExtResource("19_msdqq")
+player = "how many is enough?"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_ybgdf"]
+script = ExtResource("18_deouj")
+text = "make - brrp - sure you have enough drones to launch..."
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_loqn8"), SubResource("Resource_iwi8b")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_37x1s"]
+script = ExtResource("18_deouj")
+text = "blip beep boop -"
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_vjjq4"]
+script = ExtResource("19_msdqq")
+player = "nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_8122c"]
+script = ExtResource("18_deouj")
+text = "you have mastered the art of - zip - scavenging!"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_vjjq4")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_p8ad0"]
+script = ExtResource("19_msdqq")
+player = "dunno"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_30w2l"]
+script = ExtResource("18_deouj")
+text = "but - brp -what will you do with your extra chromium?"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_p8ad0")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_tvf3t"]
+script = ExtResource("19_msdqq")
+player = "expedite?"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_0rbbw"]
+script = ExtResource("18_deouj")
+text = "don't worry, you can use it to expedite the merging drones!"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_tvf3t")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_1y8et"]
+script = ExtResource("19_msdqq")
+player = "oh nice"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_1me46"]
+script = ExtResource("18_deouj")
+text = "blip - affirmative! once per day, you can pay to make the current merge finish instantly!"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_1y8et")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[sub_resource type="Resource" id="Resource_l1yhm"]
+script = ExtResource("19_msdqq")
+player = "nice, thanks floatie!"
+metadata/_custom_type_script = "uid://gp7ahdsq2b84"
+
+[sub_resource type="Resource" id="Resource_xg0uw"]
+script = ExtResource("18_deouj")
+text = "click the green progress bar while merging to - beep - expedite!"
+options = Array[ExtResource("19_msdqq")]([SubResource("Resource_l1yhm")])
+metadata/_custom_type_script = "uid://tciv72rns5sp"
+
+[node name="Upgrading" type="Control" unique_id=2103165303]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_t57uy")
+
+[node name="BG" parent="." unique_id=735144602 instance=ExtResource("2_pladq")]
+layout_mode = 0
+
+[node name="MergingTutorial" type="Control" parent="." unique_id=712367320]
+z_index = 5
+anchors_preset = 0
+script = ExtResource("21_pujn5")
+
+[node name="BG" parent="MergingTutorial" unique_id=1036434585 instance=ExtResource("2_pladq")]
+layout_mode = 0
+
+[node name="Label" type="Label" parent="MergingTutorial" unique_id=1285291285]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 75.0
+offset_top = 140.0
+offset_right = 155.0
+offset_bottom = 156.0
+text = "pick up a drone"
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label" unique_id=2087628231]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -57.0
+offset_right = 4.0
+offset_bottom = -47.0
+rotation = -1.5707964
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label2" type="Label" parent="MergingTutorial" unique_id=1790198288]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 178.0
+offset_top = 45.0
+offset_right = 295.0
+offset_bottom = 61.0
+text = "drop it into this slot"
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label2" unique_id=1560941657]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 13.0
+offset_right = 7.0
+offset_bottom = 23.0
+rotation = 3.1415927
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label3" type="Label" parent="MergingTutorial" unique_id=271060450]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 66.0
+offset_top = 140.0
+offset_right = 284.0
+offset_bottom = 156.0
+text = "select another drone of the same type"
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label3" unique_id=416215613]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -38.0
+offset_right = 12.0
+offset_bottom = -28.0
+rotation = -1.5707964
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label4" type="Label" parent="MergingTutorial" unique_id=1269976822]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 186.0
+offset_top = 81.0
+offset_right = 303.0
+offset_bottom = 97.0
+text = "drop it into this slot"
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label4" unique_id=1079246476]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 14.0
+offset_right = 4.0
+offset_bottom = 24.0
+rotation = 3.1415927
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label5" type="Label" parent="MergingTutorial" unique_id=417683416]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 64.0
+offset_right = 134.0
+offset_bottom = 99.0
+text = "the resulting drone will
+have these stats"
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label5" unique_id=473208694]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 14.0
+offset_right = 153.0
+offset_bottom = 24.0
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label8" type="Label" parent="MergingTutorial" unique_id=1235137373]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 64.0
+offset_right = 121.0
+offset_bottom = 118.0
+text = "the green number in the top left shows this drone's level"
+autowrap_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MergingTutorial/Label8" unique_id=970244509]
+layout_mode = 0
+offset_left = 98.0
+offset_top = -22.0
+offset_right = 114.0
+offset_bottom = -12.0
+texture = ExtResource("22_twk5o")
+stretch_mode = 3
+
+[node name="Label6" type="Label" parent="MergingTutorial" unique_id=1536486962]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 119.0
+offset_top = 120.0
+offset_right = 209.0
+offset_bottom = 136.0
+text = "start the merge"
+
+[node name="Label7" type="Label" parent="MergingTutorial" unique_id=1921126955]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 44.0
+offset_top = 92.0
+offset_right = 287.0
+offset_bottom = 127.0
+text = "tomorrow, your newly upgraded drone 
+will automatically appear in your inventory!"
+
+[node name="Upgrading" type="Control" parent="." unique_id=1420402946]
+anchors_preset = 0
+offset_left = 136.0
+offset_top = 59.0
+offset_right = 136.0
+offset_bottom = 59.0
+script = ExtResource("3_jc2uj")
+merging_offsets = Array[Vector2]([Vector2(5, 8), Vector2(7, 8), Vector2(-2, 8), Vector2(7, 1), Vector2(-2, 1)])
+
+[node name="Drones" type="HBoxContainer" parent="Upgrading" unique_id=1958320033]
+layout_mode = 0
+offset_left = -98.0
+offset_top = -18.0
+offset_right = 159.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Drones" type="NinePatchRect" parent="Upgrading/Drones" unique_id=298433030]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+texture = ExtResource("4_pujn5")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="DroneGrid" parent="Upgrading/Drones/Drones" unique_id=1401418878 instance=ExtResource("5_twk5o")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 85.0
+
+[node name="Merging" type="TextureRect" parent="Upgrading/Drones" unique_id=1537607612]
+layout_mode = 2
+texture = ExtResource("6_5asbv")
+stretch_mode = 3
+
+[node name="MergingInto" type="ReferenceRect" parent="Upgrading/Drones/Merging" unique_id=832850935]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -3.0
+offset_right = 38.0
+offset_bottom = 29.0
+
+[node name="Slots" type="Control" parent="Upgrading/Drones/Merging" unique_id=444183555]
+anchors_preset = 0
+
+[node name="Slot" type="ReferenceRect" parent="Upgrading/Drones/Merging/Slots" unique_id=1120000317]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 37.0
+offset_right = 21.0
+offset_bottom = 63.0
+
+[node name="Slot2" type="ReferenceRect" parent="Upgrading/Drones/Merging/Slots" unique_id=802931852]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 37.0
+offset_right = 48.0
+offset_bottom = 63.0
+
+[node name="TextureRect" type="TextureRect" parent="Upgrading/Drones/Merging/Slots/Slot2" unique_id=1246672623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_e2ltm")
+stretch_mode = 3
+
+[node name="Slot3" type="ReferenceRect" parent="Upgrading/Drones/Merging/Slots" unique_id=782624898]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 64.0
+offset_right = 21.0
+offset_bottom = 90.0
+
+[node name="TextureRect3" type="TextureRect" parent="Upgrading/Drones/Merging/Slots/Slot3" unique_id=1836209639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 1.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_e2ltm")
+stretch_mode = 3
+
+[node name="Slot4" type="ReferenceRect" parent="Upgrading/Drones/Merging/Slots" unique_id=1984516335]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 64.0
+offset_right = 48.0
+offset_bottom = 90.0
+
+[node name="TextureRect2" type="TextureRect" parent="Upgrading/Drones/Merging/Slots/Slot4" unique_id=1157898081]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = -8.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_e2ltm")
+stretch_mode = 3
+
+[node name="Stats" type="VBoxContainer" parent="Upgrading/Drones" unique_id=924276409]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Upgrading/Drones/Stats" unique_id=1538361497]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Upgrading/Drones/Stats/MarginContainer2" unique_id=1346678785]
+layout_mode = 2
+texture = ExtResource("8_l8ssr")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Upgrading/Drones/Stats/MarginContainer2" unique_id=1146853633]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Upgrading/Drones/Stats/MarginContainer2/MarginContainer" unique_id=310113029]
+clip_contents = false
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Title" type="HBoxContainer" parent="Upgrading" unique_id=1166030288]
+layout_mode = 0
+offset_left = -95.0
+offset_top = -51.0
+offset_right = 159.0
+offset_bottom = -23.0
+mouse_filter = 2
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Upgrading/Title" unique_id=1434746005]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Upgrading/Title/MarginContainer2" unique_id=1105150760]
+layout_mode = 2
+texture = ExtResource("4_pujn5")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Upgrading/Title/MarginContainer2" unique_id=825439470]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Upgrading" type="RichTextLabel" parent="Upgrading/Title/MarginContainer2/MarginContainer" unique_id=1162739251]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "[wave]UPGRADING: [color=#9e4539]gunner"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="StartUpgrade" type="Control" parent="Upgrading" unique_id=1088600945]
+anchors_preset = 0
+
+[node name="ReadyIn" type="Control" parent="Upgrading/StartUpgrade" unique_id=1316499060]
+anchors_preset = 0
+offset_left = 142.0
+offset_top = 82.0
+offset_right = 142.0
+offset_bottom = 82.0
+
+[node name="Label" type="Label" parent="Upgrading/StartUpgrade/ReadyIn" unique_id=693619663]
+layout_mode = 0
+offset_left = -34.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 5.0
+text = "ready in"
+
+[node name="TextureRect" type="TextureRect" parent="Upgrading/StartUpgrade/ReadyIn" unique_id=518767359]
+layout_mode = 0
+offset_left = -24.0
+offset_top = 7.0
+offset_right = 4.0
+offset_bottom = 31.0
+texture = ExtResource("9_t4fy5")
+stretch_mode = 3
+
+[node name="Days" type="Label" parent="Upgrading/StartUpgrade/ReadyIn/TextureRect" unique_id=1002429151]
+layout_mode = 0
+offset_top = 9.0
+offset_right = 27.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+text = "22"
+horizontal_alignment = 1
+
+[node name="Start" type="TextureButton" parent="Upgrading/StartUpgrade" unique_id=2017620327]
+visible = false
+material = SubResource("ShaderMaterial_vk62g")
+layout_mode = 0
+offset_left = -67.0
+offset_top = 81.0
+offset_right = 101.0
+offset_bottom = 113.0
+texture_normal = ExtResource("11_ui5xv")
+texture_disabled = ExtResource("12_4pni0")
+
+[node name="Progress" type="Control" parent="Upgrading/StartUpgrade" unique_id=1749628477]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade/Progress" unique_id=1924759890]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 85.0
+offset_right = 132.25049
+offset_bottom = 252.84071
+rotation = 1.5707964
+theme_override_styles/panel = SubResource("StyleBoxFlat_biavi")
+
+[node name="Progress" type="Panel" parent="Upgrading/StartUpgrade/Progress/Progress" unique_id=77389680]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_4km8c")
+layout_mode = 0
+offset_top = 0.86331177
+offset_right = 21.164917
+offset_bottom = 166.54575
+theme_override_styles/panel = SubResource("StyleBoxFlat_biavi")
+
+[node name="Label" type="RichTextLabel" parent="Upgrading/StartUpgrade/Progress" unique_id=1981791627]
+visible = false
+layout_mode = 0
+offset_left = -56.0
+offset_top = 86.0
+offset_right = 108.0
+offset_bottom = 107.0
+mouse_filter = 2
+bbcode_enabled = true
+text = "expedite for 5k [img]res://common/minerals/chromium.png[/img]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Upgrading/StartUpgrade/Progress" unique_id=2034417185]
+visible = false
+layout_mode = 0
+offset_left = -58.0
+offset_top = 86.0
+offset_right = 108.0
+offset_bottom = 108.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vj40q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2sydv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pn4f1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_2h24f")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_8ef8j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_i1nam")
+
+[node name="CloseTab" parent="." unique_id=1859496021 instance=ExtResource("14_bfvkd")]
+layout_mode = 0
+offset_left = 289.0
+offset_top = -1.0
+offset_right = 321.0
+offset_bottom = 31.0
+
+[node name="MergeDrone" type="Sprite2D" parent="." unique_id=1383477595]
+position = Vector2(33, 147)
+texture = ExtResource("15_1wux3")
+
+[node name="DialogueManager" parent="." unique_id=739768547 instance=ExtResource("16_pd0ug")]
+details = Array[ExtResource("17_pladq")]([SubResource("Resource_e2ltm"), SubResource("Resource_l8ssr")])
+state = 24
+
+[node name="SpeechBubbleMerge" parent="." unique_id=366315583 instance=ExtResource("17_o5dlj")]
+visible = false
+layout_mode = 0
+offset_left = 68.0
+offset_top = 29.0
+offset_right = 298.0
+offset_bottom = 93.0
+text_lines = Array[ExtResource("18_deouj")]([SubResource("Resource_d1inm"), SubResource("Resource_4frpu"), SubResource("Resource_6pot2"), SubResource("Resource_ybgdf"), SubResource("Resource_37x1s")])
+flipped = true
+person = 14
+
+[node name="SpeechBubbleExpedite" parent="." unique_id=453116381 instance=ExtResource("17_o5dlj")]
+visible = false
+layout_mode = 0
+offset_left = 66.0
+offset_top = 29.0
+offset_right = 296.0
+offset_bottom = 93.0
+text_lines = Array[ExtResource("18_deouj")]([SubResource("Resource_8122c"), SubResource("Resource_30w2l"), SubResource("Resource_0rbbw"), SubResource("Resource_1me46"), SubResource("Resource_xg0uw")])
+flipped = true
+person = 14
+
+[node name="Next" type="Button" parent="." unique_id=652149310]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 256.0
+offset_top = 152.0
+offset_right = 314.0
+offset_bottom = 173.0
+text = "next >>"
+
+[node name="Reset" type="Button" parent="." unique_id=517196123]
+visible = false
+z_index = 5
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 81.0
+offset_bottom = 22.0
+text = "reset tutorial"

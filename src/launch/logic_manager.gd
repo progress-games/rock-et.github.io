@@ -14,6 +14,7 @@ func _ready() -> void:
 	GameManager.state_changed.connect(func (s):
 		if s == Enums.State.LAUNCH:
 			boost._set_progress(0)
+			GameManager.clear_inventory.emit()
 			GameManager.show_mineral.emit(minerals[GameManager.planet])
 			set_visible_panels()
 	)
@@ -47,12 +48,17 @@ func _ready() -> void:
 func set_visible_panels(_p=0) -> void:
 	for n in panels.keys():
 		var req = panels[n]
-		n.visible = GameManager.planet in req.planets && \
-			(req.requirement == LaunchPanel.PanelRequirement.STATE && \
-			GameManager.player.has_discovered_state(req.required_state)) || \
-			(req.requirement == LaunchPanel.PanelRequirement.BOUGHT_POTION &&
-			(n.visible || GameManager.player.owned_potions.size() > 0))
+		n.visible = GameManager.planet in req.planets
+		if !n.visible: continue
 		
+		match req.requirement:
+			LaunchPanel.PanelRequirement.DRINK:
+				n.visible = DrinksManager.active_drinks.size() != 0
+			LaunchPanel.PanelRequirement.STATE:
+				n.visible = GameManager.player.has_discovered_state(req.required_state)
+			LaunchPanel.PanelRequirement.BOUGHT_POTION:
+				n.visible = GameManager.player.owned_potions.size() > 0 && \
+					GameManager.planet == Enums.Planet.DYRT
 
 func get_boost_price() -> float:
 	return floor((progress * 100) * 15 * (1 - StatManager.get_stat("boost_discount").value))
@@ -72,6 +78,7 @@ func _on_launch_pressed() -> void:
 	
 	GameManager.state_changed.emit(Enums.State.MISSION)
 	
+	AchievementManager.update(AchievementManager.A.ITEMS, GameManager.player.equipped_items.size())
 	
 	var boost_amount: float = \
 		DrinksManager.get_stat(DrinkModifier.ModifyingStat.INITIAL_BOOST) \

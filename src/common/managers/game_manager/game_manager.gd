@@ -83,6 +83,9 @@ var lighten_hits := false
 ## genuienly who gaf at this point 
 var autoclick_potion: float = 0.
 
+## finised scientist dialogue
+var finished_scientist := false
+
 # inventory
 signal clear_inventory()
 signal show_mineral(minerals: Enums.Mineral)
@@ -121,6 +124,8 @@ signal out_of_clicks()
 @warning_ignore("unused_signal")
 signal multi_hit()
 
+signal clicked(strength: float)
+
 # state
 signal state_changed(state: Enums.State)
 signal day_changed(day: int)
@@ -147,6 +152,11 @@ signal game_ended()
 
 signal exit_game()
 
+signal arms_found()
+
+signal bought_pizza(pizza: Pizza)
+var active_pizzas: Array[Pizza]
+
 # pause/play
 signal pause()
 signal play()
@@ -169,11 +179,20 @@ var state_data: Dictionary[Enums.State, Dictionary]
 
 var eruption_progress := INITIAL_ERUPTION
 
+var new_game_plus := false
+
 func _ready() -> void:
 	player = Player.new()
 	
 	pause.connect(func (): if !pause_locked: get_tree().paused = true)
 	play.connect(func (): if !pause_locked: get_tree().paused = false)
+	Settings.setting_updated.connect(
+		func (s, v):
+			if s == Settings.SettingType.UNLOCKED_NG:
+				new_game_plus = v
+	)
+	
+	bought_pizza.connect(active_pizzas.append)
 	
 	state_changed.connect(_state_changed)
 	day_changed.connect(on_day_change)
@@ -184,19 +203,27 @@ func _ready() -> void:
 	
 	click_boosted.connect(click_boost)
 
+func get_pizza_stat(s: String) -> float:
+	var i = active_pizzas.find_custom(func (x): return x.pizza_name == s)
+	if i == -1: 
+		return 0.
+	return active_pizzas[i].value
+
 func read_tutorial(t: Enums.Tutorial) -> void:
 	tutorial_progress.append(t)
 	tutorial_read.emit(t)
 
 func on_day_change(d: int) -> void:
 	day = d
+	active_pizzas.clear()
 	
-	if eruption_progress == INITIAL_ERUPTION && GameManager.player.minerals[Enums.Mineral.AMAZONITE] < 5:
+	if GameManager.player.minerals[Enums.Mineral.AMAZONITE] < 1:
 		return
 	
 	eruption_progress += .4
 	if eruption_progress > 1.:
 		erupted.emit()
+		AchievementManager.unlock(AchievementManager.A.ERUPTION)
 		eruption_progress = 0.
 
 func add_ship_hp(amount: float) -> void:
@@ -204,8 +231,29 @@ func add_ship_hp(amount: float) -> void:
 
 func on_planet_change(p: Enums.Planet) -> void:
 	planet = p
-	#days_taken[p] = day 
 	planet_distance = DISTANCES[p]
+	
+	player.equipped_items.clear()
+	player.equipped_potions.clear()
+	
+	if p != Enums.Planet.DYRT && days_taken[p - 1] == 0: 
+		days_taken[p - 1] = day
+		if p != Enums.Planet.KRUOS:
+			days_taken[p - 1] -= days_taken[p - 2]
+	else:
+		days_taken[p] = day
+	
+	match p:
+		Enums.Planet.KRUOS:
+			if days_taken[Enums.Planet.DYRT] <= 30:
+				AchievementManager.unlock(AchievementManager.A.DIRT_SPEEDRUN)
+		Enums.Planet.VULCAN:
+			if days_taken[Enums.Planet.KRUOS] <= 30:
+				AchievementManager.unlock(AchievementManager.A.KRUOS_SPEEDRUN)
+		Enums.Planet.END:
+			if days_taken[Enums.Planet.VULCAN] <= 30:
+				AchievementManager.unlock(AchievementManager.A.VULCAN_SPEEDRUN)
+	
 
 func click_boost() -> void:
 	var t = Timer.new()
@@ -239,7 +287,7 @@ func _state_changed(new: Enums.State) -> void:
 	if new == Enums.State.MISSION:
 		reset_powerups()
 		using_hitbar = player.has_discovered_state(Enums.State.SCIENTIST) &&\
-			!player.scientist_disabled && planet != Enums.Planet.KRUOS
+			!player.scientist_disabled && planet == Enums.Planet.DYRT
 	
 	state = new
 
